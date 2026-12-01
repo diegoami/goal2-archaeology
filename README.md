@@ -20,8 +20,9 @@ owner's decisions are U14–U20 there.
 - **Layout**: `runtime/` (the DOSBox-X driver), `experiments/`, `runs/`, `evidence/`, `findings/`,
   `spec/`, `artifacts/`, `static/` (derived extracts).
 
-Contributor policy (U17): keep original game files out of commits. This repository and
-the rebuild are publicly readable. U17 still directs contributors to keep original material out of new public distributions.
+The owner's October 20, 2026 decision in [CLAUDE.md, rule 18](CLAUDE.md)
+keeps this repository and its releases public. Keep original game files out
+of commits and verify local copies against the registered hashes.
 
 Codex starts from [AGENTS.md](AGENTS.md); Claude starts from [CLAUDE.md](CLAUDE.md).
 The harness runs the installed OpenCode 2 (audited 2.0.28) through its own private server, the
