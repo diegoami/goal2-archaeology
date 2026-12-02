@@ -291,7 +291,11 @@ def accepted_default_fields(record):
     import hashlib,json
     historical=copy.deepcopy(record)
     calls=historical['result'].get('ports',{}).get('calls',{})
-    for address,name in (('0791:DDCB','DDCB'),('0791:E2E6','E2E6')):
+    from original_match.port import preplay        # T140: the Play action's pre-step ports, never reached by a match
+    later=(('0791:DDCB','DDCB'),('0791:E2E6','E2E6'))+tuple((a,'T140 '+a) for a in sorted(preplay.PORTS.entries))
+    names=historical['result'].get('ports',{}).get('names')
+    if names is not None and 'preplay' in names:names.remove('preplay')   # the module itself, loaded by 'all' since T140
+    for address,name in later:
         if address in calls:
             assert calls[address]==0,'historical default executed '+name
             del calls[address]

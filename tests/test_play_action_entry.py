@@ -265,21 +265,31 @@ class Controls(unittest.TestCase):
 
 
 class PortGap(unittest.TestCase):
-    PORTED = {"000E:54F0", "000E:544D", "1771:1B2E", "1771:4CF7",          # T140a (preplay.py)
-              "000E:50D4",                                                  # T140b
-              "000E:56F3", "000E:57E5",                                     # T140c
-              "000E:5AC5", "000E:5CF4"}                                     # T140d
-    UNPORTED = set()                                                          # T140e replaces this test by the entry's proof
+    """The nine routines T130 found unported are ports now (T140a-d), with the branch itself (T140e); the closure of the
+    pre-step's two entries over calls.tsv holds no routine outside Turbo Pascal's run-time library (214B, 235C, 2382,
+    23E4: reached only on paths the sealed press does not take, as tests/test_play_action_sealed.py shows by running it
+    on a PortMachine, which refuses an unregistered address)."""
+    PORTED = {"000E:57E5", "000E:56F3", "000E:54F0", "000E:544D", "000E:50D4", "000E:5CF4", "000E:5AC5",
+              "1771:1B2E", "1771:4CF7", "000E:772A"}
+    RTL = ("214B", "235C", "2382", "23E4")
 
-    def test_the_port_has_no_pre_step(self):
-        """Records the gap exactly: the leaves T140a ported are registered, and no registered port covers the
-        routines still unported, so the sealed route (PortMachine, which refuses an unregistered address) cannot yet run
-        the Play action's pre-step. Each leaf moves its addresses from UNPORTED to PORTED (T140); T140e empties
-        UNPORTED and replaces this test by the sealed entry's proof."""
+    def test_the_pre_step_has_no_unported_game_routine(self):
         from original_match import port
         registered = {a for reg, _ in port.load(["all"]) for a, e in reg.entries.items() if e.stub is None}
         self.assertEqual(self.PORTED - registered, set())
-        self.assertEqual(self.UNPORTED & registered, set())
+        edges = {}
+        for line in (ROOT / "static/goal-exe/calls.tsv").read_text().splitlines():
+            if line and not line.startswith(";"):
+                caller, callee = line.split("\t")[:2]
+                edges.setdefault(caller, set()).add(callee)
+        seen, todo = set(), ["000E:57E5", "000E:5CF4"]
+        while todo:
+            routine = todo.pop()
+            if routine not in seen:
+                seen.add(routine)
+                todo.extend(edges.get(routine, ()))
+        game = {a for a in seen - registered if not a.startswith(self.RTL)}
+        self.assertEqual(game, set())
 
 
 if __name__ == "__main__":

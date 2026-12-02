@@ -11,7 +11,7 @@ from .geometry import cbw, mul
 from .mem import s16
 from .restarts import _end
 from .runtime import Regs
-from .setup import guest, member, player_of, rb, rw, w8, w16
+from .setup import farg, guest, member, player_of, rb, rw, w8, w16
 from .contests import pop
 from .silent import _ds_far, save_ptr
 
@@ -35,6 +35,8 @@ PORTS.variant('finals-flag-write-dropped', '5AC5 at 5AFC: leave the finals-news 
 PORTS.variant('finals-heading-draw-dropped', '5AC5 at 5B4F: omit the first heading draw')
 PORTS.variant('finals-manager-restore-dropped', '5CF4 at 5D9A: leave the borrowed manager byte')
 PORTS.variant('finals-window-test-inverted', '5CF4 at 5D8A: show the page when the kind is not in the set')
+PORTS.variant('action-next-manager-dropped', '772A at 77C7: do not move to the next manager')
+PORTS.variant('action-finals-before-retirements', '772A: ask the finals news (5CF4) before the retirement scan (57E5)')
 PORTS.variant('news-order-swapped', '544D at 548C: exchange the two texts of the first choice')
 M16 = 0xFFFF
 PLAYERS_FIRST, PLAYERS_LAST = 1, 0xBF3         # [confirmed: code/seg_1771_07.asm 4D2F, 4D6A: the record words wrap at 0xBF4]
@@ -1044,3 +1046,87 @@ def finals_squad_news(mem, variant):
         w8(mem, r, 1, r.al, '000E:5D9A')
     r.al = result                                                  # 5D9E
     return _end(r)
+
+
+ACTION_RETURN_SLOT = 0x3EEC        # the word the entry's caller left: ACTION_SP - 2 (route.py ACTION_SP)
+ACTION_END = 0x77CB                # where every path of the branch ends
+
+
+@PORTS.port('000E:772A', ret='ret')
+def play_action(mem, variant):
+    """772A-77CB, main_menu_loop 000E:7439's Enter branch of menu item 6 (the Play action), entered mid-routine: BP is
+    7439's, [bp - 6] the game record pointer 7440-7447 load, and the branch's own SP is the caller's plus two (the
+    branch pushes no return word: the word at the entry SP is the sealed driver's, so the calls below push where the
+    original's do). One press: 7072 (nonzero: the manager moves on, 7731-7751); else, when the manager's flag game +
+    m + 0x47 is clear, 57E5 (nonzero ends the press, 7788) and 5CF4 (nonzero ends it, 77AC); then at the last manager
+    70B9 play_round (77BF), else m + 1 (77C4). The decisions are the sites ACTION_SITES names (route.py), seen where the
+    original's hooks see them: 7788 and 77AC as the calls return, 77BF and 77C4 fired by the port. The word at the entry SP is put back to ACTION_END (the
+    original leaves its last call's return word there, below SP)."""
+    r = Regs(mem)
+    r.sp = r.sp + 2                                                # no call is pushed (see above)
+
+    def game():
+        farg(mem, r, -6)                                           # `les di, ptr [bp - 6]`
+        return r.es, r.di
+
+    def manager_country():
+        """7753-7784 / 778C-77A8: AL := the manager's country byte DS:A91F[3 * (m + 0x80)]; pushed."""
+        game()
+        r.al = rb(mem, r, 1)
+        r.ah = 0
+        r.ax = (r.ax + 0x80) & M16
+        r.dx = 3
+        mul(r, r.dx)
+        _ds_far(mem, r, 0xA91F)
+        r.di = (r.di + r.ax) & M16
+        r.al = mem.u8(mem.addr(r.es, r.di))
+        r.ah = 0
+        r.push(r.ax)
+
+    def decide(site):
+        r.store(stack=True)
+        mem.site(site)
+
+    r = yield from _callw(mem, r, '000E:7072', 0, 0x772F, False)   # 772A
+    if r.al:                                                       # 772D
+        game()                                                     # 7731-7743
+        count_less = rb(mem, r, 1)
+        game()
+        if count_less < rb(mem, r, 0):                             # 773B jae 7749 not taken
+            w8(mem, r, 1, (count_less + 1) & 0xFF, '000E:7743')
+        else:
+            game()
+            w8(mem, r, 1, 1, '000E:774C')
+        return _action_end(mem, r)
+    game()                                                         # 7753
+    r.al = rb(mem, r, 1)
+    r.ah = 0
+    game()
+    r.di = (r.di + r.ax) & M16
+    if rb(mem, r, 0x47) == 0:                                      # 7761
+        steps = (('000E:57E5', 0x7788), ('000E:5CF4', 0x77AC))
+        if variant == 'action-finals-before-retirements':
+            steps = steps[::-1]
+        for target, ret in steps:
+            manager_country()
+            r = yield from _callw(mem, r, target, 1, ret, False)   # the site 7788 / 77AC fires as the call returns
+            if r.al:
+                return _action_end(mem, r)
+    game()                                                         # 77B0
+    r.al = rb(mem, r, 1)
+    game()
+    if r.al == rb(mem, r, 0):                                      # 77BA jne 77C4 not taken
+        decide('000E:77BF')
+        r = yield from _callw(mem, r, '000E:70B9', 0, 0x77C2, False)
+    else:
+        decide('000E:77C4')
+        if variant != 'action-next-manager-dropped':
+            game()
+            w8(mem, r, 1, (rb(mem, r, 1) + 1) & 0xFF, '000E:77C7')
+    return _action_end(mem, r)
+
+
+def _action_end(mem, r):
+    """77CB: the branch ends; the return word the frame pops is put back."""
+    mem.w16(mem.ss_lin(ACTION_RETURN_SLOT), ACTION_END, '000E:77CB')
+    r.store()

@@ -72,7 +72,4 @@ by `tests/test_play_action_entry.py`). The harness makes no decision of its own:
 presses until one reaches the round's end, and the record carries `("action", name[, AL])` at each decision of the
 original's code ("retirements", "finals_news", "play_round", "next_manager") and `("return", "000E:77CB")`.
 
-**Not in the sealed API.** `play_round()` and `resume_round()` are unchanged and there is no sealed play-action: the
-`PortMachine` refuses an unregistered address, and 000E:57E5, 56F3, 54F0, 544D, 50D4, 5CF4, 5AC5 and 1771:1B2E, 4CF7
-have no port (`tests.test_play_action_entry.PortGap`). The entry exists for the comparison harness, on the original under
-Unicorn.
+**The sealed API (T140).** `play_action(state, tables, keys)` is the same press on the sealed port machine: the branch and the nine routines of its pre-step are ports, proved against this entry (`tests/test_play_action_sealed.py`) and routine by routine (`tests/test_port_preplay.py`); see [427-route-api.md](427-route-api.md). `play_round()` and `resume_round()` are unchanged.

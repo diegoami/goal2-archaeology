@@ -27,9 +27,18 @@ T123's consumer document `427-route.md` explains the delivered API and proof lim
 
 `step.match.configure_route_entry(*, captain=None, substitutions=None, ticks=False, record_draws=False, set_piece=False, live_players=False, substitution_control=False)` configures the same actual F1F6 object exactly once. Supply final choices together before the first event-iterator advancement or replay-origin capture. Creation itself retains the old defaults; failed validation consumes nothing. Exact booleans, a current managed-XI captain and detached0..255 budgets are validated before changes. No guest memory, register, fixture, setup or RNG write occurs during configuration. A deduplicated draw recorder is installed independently of existing hooks when requested. Ordinary/loaded/changed/started/already-configured targets refuse. No seed, delay, player-record, engine or tail option is accepted; no active-round serialization is supplied. Drive normal events/answers and return this exact completed object to resume_round.
 
-## The manager menu's Play action (T130, #705)
+## The manager menu's Play action (T130, T140, #705)
 
-Not part of this seam. `Route(entry="play_action")` (see [427-route.md](427-route.md)) is a comparison-harness entry on the
-original; the sealed `play_round()`/`resume_round()` have no equivalent, because the pre-step of the Play action (000E:57E5
-and what it reaches) has no port. `play_round()`'s site, stack, purity, records, news capture, key policy and return
-contract are unchanged.
+`play_action(state, tables, keys)` runs one press of the manager menu's Play action, in the original's own order, on the sealed port machine (no Unicorn): the retirement scan 000E:57E5, the finals-squad news 000E:5CF4, then, for the last manager, `play_round`'s 000E:70B9, else the next manager (000E:77C4). The branch (000E:772A-77CB) is the registered port `000E:772A` of `port/preplay.py`; 57E5, 56F3, 54F0, 544D, 50D4, 5CF4, 5AC5 and 1771:1B2E, 4CF7 are its ports (T140a-d), each proved equal to the original under Unicorn.
+
+It returns the same `RoundStep` as `play_round`, with these statuses:
+
+| `status` | The press |
+|---|---|
+| `retirements` | replaced a retiree (the retiree's 20 bytes zeroed, a fresh record in the slot, the manager's flag game + m + 0x4D set); no round, no fixture routed. The next press finds the flag set. |
+| `finals_news` | showed the finals-squad page (one entry of `news_pages`) and set game + m + 0x41; no round (goal2's stage-3 cursor 1105 return: the game block and DS:7B62 change). |
+| `match` | reached the managed match of the round: resume it with `resume_round`, as for `play_round`. |
+| `complete`, `deferred-rollover` | played the round (the terminal guard is `play_round`'s: a state at the deferred boundary returns before anything starts). |
+| `next_manager` | moved to the next manager (more than one manager only). |
+
+`step.record` holds the original's decisions as `("action", name[, AL])` (`retirements`, `finals_news`, `play_round`, `next_manager`) and `("return", "000E:77CB")`, as the comparison harness records them. The branch keeps the original's frame (BP 0x3FF6, the calls push at SP 0x3EEC, so `play_round`'s frame and the match entry are the literal ones); the one slot of the memory the two presses do not share is the dead word at SS:3EEC below SP (the sealed press puts its entry word 000E:77CB back there). `play_round()`'s site, stack, purity, records, news capture, key policy and return contract are unchanged.
