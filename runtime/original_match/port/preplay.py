@@ -1,0 +1,346 @@
+"""T140a-d: the manager menu's Play action pre-step routines, ported (upstream #705).
+
+main_menu_loop 000E:7439's Play branch (000E:772A-77CB) calls 57E5 (managed retirement scan, which calls 56F3
+replace_retiree) and 5CF4 (finals squad news) before play_round (T130; route.py). Read named/seg_000E_04.c and
+named/seg_1771_*.c before code/seg_000E_07.asm and seg_1771_03/07.asm. Each routine keeps its listing's return address,
+near/far frame, partial registers, ordered draws and writes; callees that are already ported run as their ports.
+"""
+from . import Registry
+from .contests import ss8, ss16
+from .geometry import cbw, mul
+from .mem import s16
+from .restarts import _end
+from .runtime import Regs
+from .setup import guest, player_of, rb, rw, w8, w16
+from .contests import pop
+from .silent import _ds_far, save_ptr
+
+PORTS = Registry('preplay', "the Play action's retirement and finals-news pre-step routines (T140)")
+PORTS.variant('pick-wrap-limit-off-by-one', '4CF7 at 4D2F: wrap the first scan one slot late')
+PORTS.variant('news-draw-dropped', '544D at 545D: omit the news-choice draw')
+PORTS.variant('rank-compare-inclusive-dropped', '1B2E at 1BB0: insert only above an equal entry (jb for jbe)')
+PORTS.variant('rank-shift-short', '1B2E at 1C06: move one entry less')
+PORTS.variant('replacement-first-draw-dropped', '54F0 at 553D: omit the first of the two rating draws')
+PORTS.variant('replacement-pool-count-dropped', '54F0 at 5654: do not count the pool words')
+PORTS.variant('replacement-count-limit-off-by-one', '54F0 at 56AC: raise the strength only when fewer than 19 are below')
+PORTS.variant('news-order-swapped', '544D at 548C: exchange the two texts of the first choice')
+M16 = 0xFFFF
+PLAYERS_FIRST, PLAYERS_LAST = 1, 0xBF3         # [confirmed: code/seg_1771_07.asm 4D2F, 4D6A: the record words wrap at 0xBF4]
+POOL_BASE = 0xA00                              # [confirmed: 4D06 add ax, 0xa00; the scan starts one above the draw]
+
+
+@PORTS.port('1771:4CF7', ret='retf')
+def pick_unretired_player(mem, variant):
+    """4CF7-4D89: a random player word near the pool's top (0xA00 + rand(0x1F3)); from its successor on, the first
+    word whose record's first byte is nonzero (wrapping from 0xBF4 to 0xA01); when the scan comes back to the draw,
+    a second scan from rand(0xBF3) with 0xBF4 wrapping to 1. Returns the word in AX."""
+    r = Regs(mem)
+    r.enter(6)                                                     # 4CF7
+    r.ax = 0x1F3
+    r = yield from guest(mem, r, '214B:06B1', r.ax, ret='1771:4D06')  # 4CFD-4D01
+    base = (r.ax + POOL_BASE) & M16                                # 4D06
+    r.ax = base
+    r.local16(-4, base)                                            # 4D09
+    word = (base + 1) & M16                                        # 4D0C-4D10
+    r.local16(-6, word)
+    limit = 0xBF4 + (1 if variant == 'pick-wrap-limit-off-by-one' else 0)
+    while True:                                                    # 4D13
+        player_of(mem, r, word)
+        if rb(mem, r, 0) == 0:                                     # 4D21 cmp byte es:[di], 0
+            break
+        if word == base:                                           # 4D2A
+            break
+        word = 0xA01 if word >= limit else (word + 1) & M16       # 4D2F-4D3D
+        r.local16(-6, word)
+    if word == base:                                               # 4D42
+        r.ax = 0xBF3
+        r = yield from guest(mem, r, '214B:06B1', r.ax, ret='1771:4D53')
+        word = r.ax                                                # 4D53
+        r.local16(-6, word)
+        while True:                                                # 4D56
+            player_of(mem, r, word)
+            if rb(mem, r, 0) == 0:                                 # 4D64
+                break
+            word = 1 if word >= 0xBF4 else (word + 1) & M16        # 4D6A-4D78
+            r.local16(-6, word)
+    r.ax = word                                                    # 4D7D
+    r.local16(-2, word)
+    return _end(r)
+
+
+@PORTS.port('000E:544D', ret='ret 2')
+def retirement_news_choice(mem, variant):
+    """544D-54ED, a nested routine of 56F3 (its caller's BP is [bp + 4]): when the parent's flag [parent - 0xC] is set,
+    rand(3) picks one of three news calls 075F: 1 and 2 pair the retiree's name (DS:9B6C + 11 * [parent - 9]) with the
+    texts CS:5429 / CS:5438 and CS:5437, 3 the manager's club name (DS:9B68 + 16 * [parent + 4])."""
+    r = Regs(mem)
+    r.enter(0)                                                     # 544D
+    parent = ss16(mem, r, r.bp + 4)                                # 5450
+    r.di = parent
+    if ss8(mem, r, parent - 0xC) == 0:                             # 5453
+        return _end(r)
+    r.ax = 3
+    if variant != 'news-draw-dropped':
+        r = yield from guest(mem, r, '214B:06B1', r.ax, ret='000E:5466')  # 545D-5461
+    else:
+        r.ax = 1
+    choice = r.ax
+    cs = mem.seg(0x000E)
+    if choice in (1, 2):                                           # 5466 / 548E
+        word = ss16(mem, r, parent - 9)
+        r.ax, r.dx = word, 0xB
+        mul(r, r.dx)
+        name = _ds_far(mem, r, 0x9B6C)
+        r.di = (r.di + r.ax) & M16
+        name = (r.es, r.di)
+        a, b = (0x5429, 0x5437) if choice == 1 else (0x5438, 0x5437)
+        if variant == 'news-order-swapped' and choice == 1:
+            a, b = b, a
+        r.di = b
+        r = yield from guest(mem, r, '000E:075F', *name, cs, a, cs, b, ret='000E:548C' if choice == 1 else '000E:54B4', far=False)
+    elif choice == 3:                                              # 54B6
+        club = ss16(mem, r, parent + 4)
+        r.ax = (club << 4) & M16
+        _ds_far(mem, r, 0x9B68)
+        r.di = (r.di + r.ax) & M16
+        club_ptr = (r.es, r.di)
+        r.di = 0x5447
+        word = ss16(mem, r, parent - 9)
+        r.ax, r.dx = word, 0xB
+        mul(r, r.dx)
+        _ds_far(mem, r, 0x9B6C)
+        r.di = (r.di + r.ax) & M16
+        name = (r.es, r.di)
+        r = yield from guest(mem, r, '000E:075F', *club_ptr, cs, 0x5447, *name, ret='000E:54EA', far=False)
+    return _end(r)
+
+
+@PORTS.port('1771:1B2E', ret='retf 6')
+def rank_table_insert(mem, variant):
+    """1B2E-1C80 (Pascal: the player word [bp + 0xA], the country index [bp + 8], the table flag [bp + 6]): the
+    player's value (the word at +0xA of its record when the flag is set, else +8) goes into the country's ten-entry
+    table (DS:A93B when the flag is set, else DS:A937; 0x8C bytes a country, 14 an entry, the value word first) at
+    the first entry whose value is not above it: the entries from there move up one place (214B:003C), the entry
+    takes the player's name (23E4:0644, 10 characters, from DS:9B6C + 11 * word), its byte DS:9B70[word] and the
+    value (+0xC)."""
+    r = Regs(mem)
+    r.enter(0x10)                                                  # 1B2E
+    word = ss16(mem, r, r.bp + 0xA)
+    player_of(mem, r, word)                                        # 1B34-1B40
+    save_ptr(r, -0xC)                                              # 1B42-1B45
+    flag = ss8(mem, r, r.bp + 6)
+    r.es, r.di = ss16(mem, r, r.bp - 0xA), ss16(mem, r, r.bp - 0xC)
+    r.ax = rw(mem, r, 0xA if flag else 8)                          # 1B4C-1B61
+    value = r.ax
+    r.local16(-4, value)
+    _ds_far(mem, r, 0xA93B if flag else 0xA937)                    # 1B64-1B85
+    r.ax, r.dx = r.di, r.es
+    r.local16(-8, r.ax)
+    r.local16(-6, r.dx)
+    index = 1
+    r.local16(-2, index)                                           # 1B88
+    country = ss16(mem, r, r.bp + 8)
+
+    def entry(k, plus):
+        """`mov ax, k; mov dx, 0xe; mul dx; mov cx, ax; mov ax, [bp + 8]; mov dx, 0x8c; mul dx; les di, [bp - 8];
+        add di, ax; add di, cx; add di, plus`: the entry's address."""
+        r.ax, r.dx = k, 0xE
+        mul(r, r.dx)
+        r.cx = r.ax
+        r.ax, r.dx = country, 0x8C
+        mul(r, r.dx)
+        r.es, r.di = ss16(mem, r, r.bp - 6), ss16(mem, r, r.bp - 8)
+        r.di = (r.di + r.ax) & M16
+        r.di = (r.di + r.cx) & M16
+        r.di = (r.di + plus) & M16
+        return r.es, r.di
+
+    while True:
+        entry(index, 0)                                            # 1B92-1BA9
+        r.ax = mem.u16(mem.addr(r.es, (r.di - 0x8E) & M16))               # 1BAB
+        above = r.ax >= value if variant == 'rank-compare-inclusive-dropped' else r.ax > value
+        if not above:                                              # 1BB0 jbe 1BB8
+            if index < 0xA:                                        # 1BB8
+                src = entry(index, 0xFF66)                         # 1BC4-1BD7, pushed at 1BDB
+                dst = entry(index + 1, 0xFF66)                     # 1BDD-1BF7, pushed at 1BFB
+                r.ax = 0xA - index
+                r.cx = 0xE
+                mul(r, r.cx)                                       # 1BFD-1C06
+                if variant == 'rank-shift-short':
+                    r.ax = (r.ax - 0xE) & M16
+                r = yield from guest(mem, r, '214B:003C', *src, *dst, r.ax, ret='1771:1C0E')
+            ptr = entry(index, 0xFF66)                             # 1C0E-1C27
+            r.local16(-0x10, r.di)
+            r.local16(-0xE, r.es)
+            r.ax, r.dx = word, 0xB                                 # 1C31-1C37
+            mul(r, r.dx)
+            _ds_far(mem, r, 0x9B6C)
+            r.di = (r.di + r.ax) & M16
+            name = (r.es, r.di)
+            r.es, r.di = ptr[0], (ptr[1] + 1) & M16                # 1C41-1C44
+            r.ax = 0xA
+            r = yield from guest(mem, r, '23E4:0644', *name, r.es, r.di, r.ax, ret='1771:1C53')
+            r.ax = word                                            # 1C53-1C5C
+            _ds_far(mem, r, 0x9B70)
+            r.di = (r.di + r.ax) & M16
+            r.al = mem.u8(mem.addr(r.es, r.di))
+            r.es, r.di = ss16(mem, r, r.bp - 0xE), ss16(mem, r, r.bp - 0x10)
+            w8(mem, r, 0, r.al, '1771:1C62')
+            r.ax = ss16(mem, r, r.bp - 4)                          # 1C65-1C6B
+            r.es, r.di = ss16(mem, r, r.bp - 0xE), ss16(mem, r, r.bp - 0x10)
+            w16(mem, r, 0xC, r.ax, '1771:1C6B')
+            index = 0xA
+            r.local16(-2, index)                                   # 1C6F
+        if index == 0xA:                                           # 1C74
+            break
+        index += 1                                                 # 1B8F
+        r.local16(-2, index)
+    return _end(r)
+
+
+def _below(mem, r, es, di):
+    """55F6-561F (also 5676-569D): a record's rating byte +1 against 4 more than DS:0x76[position byte +7 == 0]; the
+    registers the listing leaves (AX the rating, DX the threshold). True when the rating is the lower one (no `jge`)."""
+    r.es, r.di = es, di
+    r.al = 1 if mem.u8(mem.addr(es, (di + 7) & M16)) == 0 else 0
+    cbw(r)
+    r.di = r.ax
+    r.al = mem.ds8((r.di + 0x76) & M16)
+    r.ah = 0
+    r.ax = (r.ax + 4) & M16
+    r.dx = r.ax
+    r.es, r.di = es, di
+    r.al = mem.u8(mem.addr(es, (di + 1) & M16))
+    r.ah = 0
+    return s16(r.ax) < s16(r.dx)
+
+
+@PORTS.port('000E:54F0', ret='ret 4')
+def create_managed_replacement(mem, variant):
+    """54F0-56F0, a nested routine of 56F3 (the parent's BP is [bp + 4]; [bp + 6] the retiree's word; the parent's
+    [-9] the new record's word, [+4] the country, [-7] the manager): 1771:96D3 makes the record in the retiree's
+    position (managed); its rating +1 = DS:0x78[position byte == 0] + b - a for two rand(6) draws a, b; 1771:32EB;
+    caps, goals and status zeroed; a new initial from 1771:0000 in DS:9B70[word]; then the squad's twenty and the
+    manager's eighty pool words are counted whose rating is below DS:0x76[..] + 4 (the new record included) and,
+    below twenty, the rating is set to DS:0x76[..] + rand(3) and 32EB runs again."""
+    r = Regs(mem)
+    r.enter(0x10)                                                  # 54F0
+    parent = ss16(mem, r, r.bp + 4)                                # 54F6
+    word = ss16(mem, r, parent - 9)
+    player_of(mem, r, word)
+    save_ptr(r, -8)                                                # 5508-550B
+    mine = (r.es, r.di)
+    country = ss16(mem, r, parent + 4)                             # 5511-5534: the four arguments of 96D3
+    player_of(mem, r, ss16(mem, r, r.bp + 6))
+    r.al = rb(mem, r, 7)
+    r.ah = 0
+    r = yield from guest(mem, r, '1771:96D3', word, country, r.ax, 1, ret='000E:5539')
+    r.ax = 6
+    if variant != 'replacement-first-draw-dropped':
+        r = yield from guest(mem, r, '214B:06B1', r.ax, ret='000E:5542')
+    else:
+        r.ax = 1
+    r.push(r.ax)                                                   # 5542
+    r.ax = 6
+    r = yield from guest(mem, r, '214B:06B1', r.ax, ret='000E:554C')
+    r.dx = r.ax                                                    # 554C
+    r.es, r.di = mine
+    r.al = 1 if mem.u8(mem.addr(r.es, (r.di + 7) & M16)) == 0 else 0
+    cbw(r)
+    r.di = r.ax
+    r.al = mem.ds8((r.di + 0x78) & M16)
+    r.ah = 0
+    r.ax = (r.ax + r.dx) & M16
+    r.dx = pop(mem, r)
+    r.ax = (r.ax - r.dx) & M16
+    r.es, r.di = mine
+    w8(mem, r, 1, r.al, '000E:556F')
+    r = yield from guest(mem, r, '1771:32EB', ss16(mem, r, parent - 9), ret='000E:557F')
+    r.es, r.di = mine
+    r.ax = 0
+    w16(mem, r, 8, r.ax, '000E:5584')                              # 557F-5591
+    r.es, r.di = mine
+    r.ax = 0
+    w16(mem, r, 0xA, r.ax, '000E:558D')
+    r.es, r.di = mine
+    w8(mem, r, 0x10, 0, '000E:5594')
+    r = yield from guest(mem, r, '1771:0000', ret='000E:559E')
+    r.dx = (r.dx & 0xFF00) | r.al                                  # 559E
+    r.ax = ss16(mem, r, parent - 9)
+    _ds_far(mem, r, 0x9B70)
+    r.di = (r.di + r.ax) & M16
+    w8(mem, r, 0, r.dx & 255, '000E:55AD')
+    r.ax = 0                                                       # 55B0
+    r.local16(-2, 0)
+    count = 0
+    k = 1
+    r.local16(-4, k)
+    while True:                                                    # 55BF: the squad's twenty
+        r.ax = ss16(mem, r, parent + 4)
+        r.dx = 0xBF
+        mul(r, r.dx)
+        _ds_far(mem, r, 0xA917)
+        r.di = (r.di + r.ax) & M16
+        save_ptr(r, -0xC)
+        r.ax = (k << 1) & M16
+        r.es, r.di = ss16(mem, r, r.bp - 0xA), ss16(mem, r, r.bp - 0xC)
+        r.di = (r.di + r.ax) & M16
+        r.ax = mem.u16(mem.addr(r.es, (r.di - 2) & M16))
+        r.dx = 0x14
+        mul(r, r.dx)
+        _ds_far(mem, r, 0xA91B)
+        r.di = (r.di + r.ax) & M16
+        save_ptr(r, -0x10)
+        if _below(mem, r, ss16(mem, r, r.bp - 0xE), ss16(mem, r, r.bp - 0x10)):
+            count += 1
+            r.local16(-2, count)
+        if k == 0x14:
+            break
+        k += 1
+        r.local16(-4, k)
+    r.di = ss16(mem, r, parent - 7)                                # 562A
+    r.di = (r.di << 1) & M16
+    r.ax = (mem.ds16((r.di + 0x6D18) & M16) + 0x4F) & M16
+    limit = r.ax
+    r.local16(-0xA, limit)
+    r.di = ss16(mem, r, parent - 7)
+    r.di = (r.di << 1) & M16
+    r.ax = mem.ds16((r.di + 0x6D18) & M16)
+    if not r.ax > limit:                                           # 564D ja 56AC
+        k = r.ax
+        r.local16(-4, k)
+        while True:                                                # 5657: the manager's pool words
+            r.ax = (k << 1) & M16
+            _ds_far(mem, r, 0xA927)
+            r.di = (r.di + r.ax) & M16
+            r.ax = mem.u16(mem.addr(r.es, r.di))
+            r.dx = 0x14
+            mul(r, r.dx)
+            _ds_far(mem, r, 0xA91B)
+            r.di = (r.di + r.ax) & M16
+            r.local16(-0xE, r.di)
+            r.local16(-0xC, r.es)
+            if _below(mem, r, ss16(mem, r, r.bp - 0xC), ss16(mem, r, r.bp - 0xE)) and variant != 'replacement-pool-count-dropped':
+                count += 1
+                r.local16(-2, count)
+            r.ax = k
+            if k == limit:
+                break
+            k = (k + 1) & M16
+            r.local16(-4, k)
+    below_twenty = count < (0x13 if variant == 'replacement-count-limit-off-by-one' else 0x14)
+    if below_twenty:                                               # 56AC jb 56B4
+        r.ax = 3
+        r = yield from guest(mem, r, '214B:06B1', r.ax, ret='000E:56BD')
+        r.dx = r.ax
+        r.es, r.di = mine
+        r.al = 1 if mem.u8(mem.addr(r.es, (r.di + 7) & M16)) == 0 else 0
+        cbw(r)
+        r.di = r.ax
+        r.al = mem.ds8((r.di + 0x76) & M16)
+        r.ah = 0
+        r.ax = (r.ax + r.dx) & M16
+        r.es, r.di = mine
+        w8(mem, r, 1, r.al, '000E:56DD')
+        r = yield from guest(mem, r, '1771:32EB', ss16(mem, r, parent - 9), ret='000E:56ED')
+    return _end(r)

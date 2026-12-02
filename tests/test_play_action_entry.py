@@ -265,15 +265,18 @@ class Controls(unittest.TestCase):
 
 
 class PortGap(unittest.TestCase):
+    PORTED = {"000E:54F0", "000E:544D", "1771:1B2E", "1771:4CF7"}              # T140a (preplay.py)
+    UNPORTED = {"000E:57E5", "000E:56F3", "000E:50D4", "000E:5CF4", "000E:5AC5"}  # T140b-d port these
+
     def test_the_port_has_no_pre_step(self):
-        """Records the gap Done-when 2 meets: no registered port covers these, so the sealed route (PortMachine, which
-        refuses an unregistered address) cannot run the Play action's pre-step. It fails the day one is ported: then
-        the sealed entry can be built, and this test is replaced by its proof."""
+        """Records the gap exactly: the leaves T140a ported are registered, and no registered port covers the
+        routines still unported, so the sealed route (PortMachine, which refuses an unregistered address) cannot yet run
+        the Play action's pre-step. Each leaf moves its addresses from UNPORTED to PORTED (T140); T140e empties
+        UNPORTED and replaces this test by the sealed entry's proof."""
         from original_match import port
         registered = {a for reg, _ in port.load(["all"]) for a, e in reg.entries.items() if e.stub is None}
-        missing = {"000E:57E5", "000E:56F3", "000E:54F0", "000E:544D", "000E:50D4", "1771:1B2E", "1771:4CF7",
-                   "000E:5CF4", "000E:5AC5"}
-        self.assertEqual(missing & registered, set())
+        self.assertEqual(self.PORTED - registered, set())
+        self.assertEqual(self.UNPORTED & registered, set())
 
 
 if __name__ == "__main__":
