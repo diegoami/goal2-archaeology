@@ -23,6 +23,9 @@ PORTS.variant('rank-shift-short', '1B2E at 1C06: move one entry less')
 PORTS.variant('replacement-first-draw-dropped', '54F0 at 553D: omit the first of the two rating draws')
 PORTS.variant('replacement-pool-count-dropped', '54F0 at 5654: do not count the pool words')
 PORTS.variant('replacement-count-limit-off-by-one', '54F0 at 56AC: raise the strength only when fewer than 19 are below')
+PORTS.variant('retire-news-age-text-dropped', '50D4 at 5186: leave out the age line')
+PORTS.variant('retire-news-draw-dropped', '50D4 at 5142: omit the first of the four choice draws')
+PORTS.variant('retire-news-flag-inverted', '50D4 at 534C: store the opposite verdict in the parent flag')
 PORTS.variant('news-order-swapped', '544D at 548C: exchange the two texts of the first choice')
 M16 = 0xFFFF
 PLAYERS_FIRST, PLAYERS_LAST = 1, 0xBF3         # [confirmed: code/seg_1771_07.asm 4D2F, 4D6A: the record words wrap at 0xBF4]
@@ -343,4 +346,225 @@ def create_managed_replacement(mem, variant):
         r.es, r.di = mine
         w8(mem, r, 1, r.al, '000E:56DD')
         r = yield from guest(mem, r, '1771:32EB', ss16(mem, r, parent - 9), ret='000E:56ED')
+    return _end(r)
+
+
+def _callw(mem, r, target, words, ret, far):
+    """The listing's call: the callee's `words` argument words are the last pushed; its own ret pops them, so earlier
+    pushes (a string result's hidden pointer, the heading number) stay for the next call, as in news.py."""
+    values = [pop(mem, r) for _ in range(words)]
+    r.store(stack=True)
+    from .guest import call
+    yield call(target, *reversed(values), ret_to=f'000E:{ret:04X}', far=far)
+    return Regs(mem, resumed=True)
+
+
+@PORTS.port('000E:50D4', ret='ret 4')
+def retirement_news(mem, variant):
+    """50D4-5426, a nested routine of 56F3 (the parent's BP is [bp + 4], the retiree's word [bp + 6]): the retirement
+    news page (news background, the club and position headings, the name, one of three retiring lines, the age, caps
+    and goals lines when more than one, a manager quote and a left column), then the parent's flag [-0xC] := the
+    player's rating - 0x7F below the country's rating (1771:10E7); with the flag clear a right-column line by caps
+    (none, under eight, else a coin: the club or a name line)."""
+    r = Regs(mem)
+    r.enter(0x204)                                                 # 50D4
+    word = ss16(mem, r, r.bp + 6)
+    player_of(mem, r, word)
+    save_ptr(r, -4)                                                # 50E9-50EC
+    rec = (r.es, r.di)
+    cs = mem.seg(0x000E)
+    a, b = r.bp - 0x104, r.bp - 0x204                              # the two string buffers
+
+    def cs_ptr(off):
+        r.di = off
+        r.push(cs)
+        r.push(off)
+
+    def club_ptr():
+        parent = ss16(mem, r, r.bp + 4)
+        r.di = parent
+        r.ax = ss16(mem, r, parent + 4)
+        r.ax = (r.ax << 4) & M16
+        _ds_far(mem, r, 0x9B68)
+        r.di = (r.di + r.ax) & M16
+        r.push(r.es)
+        r.push(r.di)
+
+    def name_ptr():
+        r.ax = word
+        r.dx = 0xB
+        mul(r, r.dx)
+        _ds_far(mem, r, 0x9B6C)
+        r.di = (r.di + r.ax) & M16
+        r.push(r.es)
+        r.push(r.di)
+
+    def heading_text(n, off, ret):
+        r.ax = n
+        r.push(r.ax)
+        cs_ptr(off)
+
+    r = yield from _callw(mem, r, '000E:038E', 0, 0x50F2, False)
+    r.ax = 1                                                       # 50F2
+    r.push(r.ax)
+    club_ptr()
+    r = yield from _callw(mem, r, '000E:070B', 3, 0x510C, False)
+    r.ax = 2                                                       # 510C
+    r.push(r.ax)
+    r.es, r.di = rec
+    r.al = mem.u8(mem.addr(r.es, (r.di + 6) & M16))
+    r.ah = 0
+    r.dx = 0x13
+    mul(r, r.dx)
+    r.di = (r.ax + 0x69B6) & M16
+    r.push(mem.DS)
+    r.push(r.di)
+    r = yield from _callw(mem, r, '000E:070B', 3, 0x5129, False)
+    r.ax = 3                                                       # 5129
+    r.push(r.ax)
+    r.di = a & M16
+    r.push(r.ss)
+    r.push(r.di)
+    r.push(ss16(mem, r, r.bp + 6))
+    r = yield from _callw(mem, r, '1771:2E93', 1, 0x513B, True)
+    r = yield from _callw(mem, r, '000E:070B', 3, 0x513E, False)
+    r.ax = 3
+    r.push(r.ax)
+    if variant != 'retire-news-draw-dropped':
+        r = yield from _callw(mem, r, '214B:06B1', 1, 0x5147, True)
+    else:
+        pop(mem, r)
+        r.ax = 1
+    choice = r.ax
+    if choice == 1:                                                # 5147
+        heading_text(4, 0x4F99, 0x5158)
+        r = yield from _callw(mem, r, '000E:070B', 3, 0x5158, False)
+        heading_text(5, 0x4FAA, 0x5164)
+        r = yield from _callw(mem, r, '000E:070B', 3, 0x5164, False)
+    elif choice == 2:                                              # 5166
+        heading_text(4, 0x4FBE, 0x5177)
+        r = yield from _callw(mem, r, '000E:070B', 3, 0x5177, False)
+        r.ax = 5
+        r.push(r.ax)
+        r.di = b & M16
+        r.push(r.ss)
+        r.push(r.di)
+        cs_ptr(0x4FCB)
+        if variant != 'retire-news-age-text-dropped':
+            r = yield from _callw(mem, r, '23E4:062A', 2, 0x518B, True)
+        else:
+            pop(mem, r); pop(mem, r)
+        r.di = a & M16
+        r.push(r.ss)
+        r.push(r.di)
+        r.es, r.di = rec
+        r.al = mem.u8(mem.addr(r.es, (r.di + 1) & M16))
+        r.ah = 0
+        r.dx = 0
+        r.push(r.dx)
+        r.push(r.ax)
+        r = yield from _callw(mem, r, '214B:09DA', 2, 0x51A3, True)
+        r = yield from _callw(mem, r, '23E4:06B7', 2, 0x51A8, True)
+        r = yield from _callw(mem, r, '000E:070B', 3, 0x51AB, False)
+    elif choice == 3:                                              # 51AD
+        heading_text(4, 0x4FDA, 0x51BE)
+        r = yield from _callw(mem, r, '000E:070B', 3, 0x51BE, False)
+        heading_text(5, 0x4FEE, 0x51CA)
+        r = yield from _callw(mem, r, '000E:070B', 3, 0x51CA, False)
+    for count_at, number, text, tail, rets in ((8, 6, 0x4FF7, 0x4FFD, (0x51E8, 0x51FE, 0x5203, 0x520D, 0x5210)),
+                                               (0xA, 7, 0x5003, 0x5008, (0x522E, 0x5244, 0x5249, 0x5253, 0x5256))):
+        r.es, r.di = rec                                           # 51CA / 5210
+        if mem.u16(mem.addr(r.es, (r.di + count_at) & M16)) <= 1:
+            continue
+        r.ax = number
+        r.push(r.ax)
+        r.di = b & M16
+        r.push(r.ss)
+        r.push(r.di)
+        cs_ptr(text)
+        r = yield from _callw(mem, r, '23E4:062A', 2, rets[0], True)
+        r.di = a & M16
+        r.push(r.ss)
+        r.push(r.di)
+        r.es, r.di = rec
+        r.ax = mem.u16(mem.addr(r.es, (r.di + count_at) & M16))
+        r.dx = 0
+        r.push(r.dx)
+        r.push(r.ax)
+        r = yield from _callw(mem, r, '214B:09DA', 2, rets[1], True)
+        r = yield from _callw(mem, r, '23E4:06B7', 2, rets[2], True)
+        cs_ptr(tail)
+        r = yield from _callw(mem, r, '23E4:06B7', 2, rets[3], True)
+        r = yield from _callw(mem, r, '000E:070B', 3, rets[4], False)
+    r.ax = 4                                                       # 5256
+    r.push(r.ax)
+    r = yield from _callw(mem, r, '214B:06B1', 1, 0x525F, True)
+    choice = r.ax
+    quotes = {1: (0x500F, 0x5023, 0x5275), 2: (0x5024, 0x5036, 0x528D), 3: (0x503F, 0x5023, 0x52A5),
+              4: (0x5050, 0x5023, 0x52BD)}
+    if choice in quotes:                                           # 525F-52BA
+        first, second, ret = quotes[choice]
+        r.ax = 0xA
+        r.push(r.ax)
+        cs_ptr(first)
+        cs_ptr(second)
+        r = yield from _callw(mem, r, '000E:0868', 5, ret, False)
+    r.ax = 3                                                       # 52BD
+    r.push(r.ax)
+    r = yield from _callw(mem, r, '214B:06B1', 1, 0x52C6, True)
+    choice = r.ax
+    columns = {1: (0x5062, 0x52E8), 2: (0x506D, 0x530C), 3: (0x5078, 0x5330)}
+    if choice in columns:                                          # 52C6-532D
+        text, ret = columns[choice]
+        name_ptr()
+        cs_ptr(text)
+        cs_ptr(0x5023)
+        r = yield from _callw(mem, r, '000E:062F', 6, ret, False)
+    parent = ss16(mem, r, r.bp + 4)                                # 5330
+    r.di = parent
+    r.push(ss16(mem, r, parent + 4))
+    r = yield from _callw(mem, r, '1771:10E7', 1, 0x533C, True)
+    r.dx = r.ax
+    r.es, r.di = rec
+    r.al = mem.u8(mem.addr(r.es, (r.di + 3) & M16))
+    r.ah = 0
+    r.ax = (r.ax + 0xFF81) & M16
+    flag = 1 if s16(r.ax) < s16(r.dx) else 0
+    if variant == 'retire-news-flag-inverted':
+        flag ^= 1
+    r.al = flag
+    r.di = parent
+    r._put((parent - 0xC) & M16, bytes([r.al]))                    # 5354
+    if flag:                                                       # 535E
+        return _end(r)
+    r.es, r.di = rec                                               # 5368
+    caps = mem.u16(mem.addr(r.es, (r.di + 8) & M16))
+    if caps == 0:
+        name_ptr()
+        cs_ptr(0x5089)
+        cs_ptr(0x509A)
+        r = yield from _callw(mem, r, '000E:075F', 6, 0x538F, False)
+    elif caps < 8:                                                 # 5392
+        name_ptr()
+        cs_ptr(0x50A1)
+        cs_ptr(0x50B1)
+        r = yield from _callw(mem, r, '000E:075F', 6, 0x53B9, False)
+    else:                                                          # 53BB
+        r = yield from _callw(mem, r, '214B:06FA', 0, 0x53C0, True)
+        if r.al:
+            club_ptr()
+            cs_ptr(0x50BB)
+            name_ptr()
+            r = yield from _callw(mem, r, '000E:075F', 6, 0x53EF, False)
+        else:                                                      # 53F1
+            cs_ptr(0x50C5)
+            r.di = a & M16
+            r.push(r.ss)
+            r.push(r.di)
+            name_ptr()
+            r = yield from _callw(mem, r, '23E4:062A', 2, 0x5411, True)
+            cs_ptr(0x50D0)
+            r = yield from _callw(mem, r, '23E4:06B7', 2, 0x541B, True)
+            cs_ptr(0x5023)
+            r = yield from _callw(mem, r, '000E:075F', 6, 0x5423, False)
     return _end(r)

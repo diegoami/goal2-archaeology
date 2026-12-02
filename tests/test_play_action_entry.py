@@ -265,8 +265,9 @@ class Controls(unittest.TestCase):
 
 
 class PortGap(unittest.TestCase):
-    PORTED = {"000E:54F0", "000E:544D", "1771:1B2E", "1771:4CF7"}              # T140a (preplay.py)
-    UNPORTED = {"000E:57E5", "000E:56F3", "000E:50D4", "000E:5CF4", "000E:5AC5"}  # T140b-d port these
+    PORTED = {"000E:54F0", "000E:544D", "1771:1B2E", "1771:4CF7",          # T140a (preplay.py)
+              "000E:50D4"}                                                  # T140b
+    UNPORTED = {"000E:57E5", "000E:56F3", "000E:5CF4", "000E:5AC5"}               # T140c, T140d port these
 
     def test_the_port_has_no_pre_step(self):
         """Records the gap exactly: the leaves T140a ported are registered, and no registered port covers the

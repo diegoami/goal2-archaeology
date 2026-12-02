@@ -10,7 +10,7 @@ from tests.test_port_stages import _Calls, RET
 from original_match.match import SS_PARAGRAPH
 from original_match.port import preplay as P
 
-RET.update({'1771:4CF7': '000E:574A', '000E:544D': '000E:57D3', '1771:1B2E': '000E:5733', '000E:54F0': '000E:57A9'})
+RET.update({'1771:4CF7': '000E:574A', '000E:544D': '000E:57D3', '1771:1B2E': '000E:5733', '000E:54F0': '000E:57A9', '000E:50D4': '000E:5721'})
 SEED = 0x7B62
 PARENT = 0x3F00                                    # the caller's frame: its locals and arguments, above the callee's
 
@@ -43,7 +43,7 @@ def choice_of(m):
 class Entries(unittest.TestCase):
     def test_the_two_listing_abis(self):
         self.assertEqual({a: e.ret for a, e in P.PORTS.entries.items()},
-                         {'1771:4CF7': 'retf', '000E:544D': 'ret 2', '1771:1B2E': 'retf 6', '000E:54F0': 'ret 4'})
+                         {'1771:4CF7': 'retf', '000E:544D': 'ret 2', '1771:1B2E': 'retf 6', '000E:54F0': 'ret 4', '000E:50D4': 'ret 4'})
 
 
 class FindFreeSlot(_Calls):
@@ -191,6 +191,58 @@ class CreateManagedReplacement(_Calls):
                               ('replacement-count-limit-off-by-one', (0x0555, 2, 19, 0))):
             with self.subTest(variant=variant), self.assertRaises(ProofError):
                 self.run_case(*args, variant=variant)
+
+
+class RetirementNews(_Calls):
+    WORD, CLUB = 2603, 5
+
+    def run_case(self, seed, caps=0, goals=0, age=34, rating=100, position=2, variant=None):
+        specs = ('preplay',) if variant is None else (f'preplay.{variant}',)
+
+        def before(m):
+            fixture(m, seed)
+            parent_frame(m, 0, 0, self.CLUB)
+            record = m.rd(0xA91D) * 16 + ((m.rd(0xA91B) + 20 * self.WORD) & 0xFFFF)
+            m.write(record + 1, bytes([age]))
+            m.write(record + 3, bytes([rating]))
+            m.write(record + 6, bytes([position]))
+            m.write(record + 8, caps.to_bytes(2, 'little'))
+            m.write(record + 0xA, goals.to_bytes(2, 'little'))
+        m, p = self.call('000E:50D4', (self.WORD, PARENT), specs=specs, before=before, sp=0x3E00, bp=0x3E80)
+        return m, p, m.read(m.seg(SS_PARAGRAPH) * 16 + PARENT - 0xC, 1)[0]
+
+    def test_every_branch_of_the_page_under_many_seeds(self):
+        flags = set()
+        for rating in (100, 255):                  # the flag set (the page only) and clear (the right column too)
+            for caps, goals in ((0, 0), (1, 1), (2, 2), (5, 9), (7, 0), (8, 3), (30, 30)):
+                for seed in range(0, 0x4000, 0x4C3):
+                    with self.subTest(rating=rating, caps=caps, goals=goals, seed=seed):
+                        m, p, flag = self.run_case(seed, caps, goals, rating=rating)
+                        self.proved(p, '000E:50D4')
+                        flags.add(flag)
+        self.assertEqual(flags, {0, 1}, 'both verdicts of the rating test are reached')
+
+    def test_the_flag_follows_the_rating_against_the_country(self):
+        verdicts = set()
+        for rating in (0, 60, 127, 128, 200, 255):
+            with self.subTest(rating=rating):
+                m, p, flag = self.run_case(0x0311, 9, 2, rating=rating)
+                self.proved(p, '000E:50D4')
+                verdicts.add(flag)
+        self.assertEqual(verdicts, {0, 1})
+
+    def test_the_falsifiers_are_caught(self):
+        from original_match.port.prove import ProofError
+        for variant, kw in (('retire-news-draw-dropped', {}), ('retire-news-flag-inverted', {}),
+                            ('retire-news-age-text-dropped', {})):
+            caught = 0
+            for seed in range(0, 0x4000, 0x2C3):
+                try:
+                    self.run_case(seed, 9, 2, variant=variant, **kw)
+                except ProofError:
+                    caught += 1
+            with self.subTest(variant=variant):
+                self.assertGreater(caught, 0)
 
 
 class RetirementNewsChoice(_Calls):
