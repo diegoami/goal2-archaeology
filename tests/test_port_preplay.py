@@ -59,9 +59,10 @@ def choice_of(m):
 
 
 class Entries(unittest.TestCase):
-    def test_the_two_listing_abis(self):
+    def test_the_listing_abis_of_the_ten_ports(self):
         self.assertEqual({a: e.ret for a, e in P.PORTS.entries.items()},
-                         {'1771:4CF7': 'retf', '000E:544D': 'ret 2', '1771:1B2E': 'retf 6', '000E:54F0': 'ret 4', '000E:50D4': 'ret 4', '000E:56F3': 'ret 6', '000E:57E5': 'ret 2', '000E:5AC5': 'ret 2', '000E:5CF4': 'ret 2'})
+                         {'1771:4CF7': 'retf', '000E:544D': 'ret 2', '1771:1B2E': 'retf 6', '000E:54F0': 'ret 4', '000E:50D4': 'ret 4', '000E:56F3': 'ret 6', '000E:57E5': 'ret 2', '000E:5AC5': 'ret 2', '000E:5CF4': 'ret 2',
+                          '000E:772A': 'ret'})
 
 
 class FindFreeSlot(_Calls):
