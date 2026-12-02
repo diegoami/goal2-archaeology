@@ -210,4 +210,4 @@ exists.
 - [T138b](T138b.md): opt-in full match-day bench via declared native inputs; independent Match integration for owner goal2#777 (#727).
 - [T139](T139.md): opt-in SDK pause and explicit Exit at the watched post-match review callback (#730).
 
-- [T140](T140.md): the sealed manager-menu Play action's pre-Play steps on the port (upstream #705); leaves [T140a](T140a.md) (replacement leaves 4CF7, 1B2E, 544D, 54F0), [T140b](T140b.md) (the retirement news 50D4), [T140c](T140c.md) (56F3 replace_retiree, 57E5 managed_retirement_scan).
+- [T140](T140.md): the sealed manager-menu Play action's pre-Play steps on the port (upstream #705); leaves [T140a](T140a.md) (replacement leaves 4CF7, 1B2E, 544D, 54F0), [T140b](T140b.md) (the retirement news 50D4), [T140c](T140c.md) (56F3 replace_retiree, 57E5 managed_retirement_scan), [T140d](T140d.md) (the finals squad news 5AC5, 5CF4).

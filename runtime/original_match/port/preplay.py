@@ -11,7 +11,7 @@ from .geometry import cbw, mul
 from .mem import s16
 from .restarts import _end
 from .runtime import Regs
-from .setup import guest, player_of, rb, rw, w8, w16
+from .setup import guest, member, player_of, rb, rw, w8, w16
 from .contests import pop
 from .silent import _ds_far, save_ptr
 
@@ -31,6 +31,10 @@ PORTS.variant('retirement-announce-dropped', '56F3 at 5712: never run the retire
 PORTS.variant('retiree-record-not-cleared', '56F3 at 57C0: leave the retiree\'s 20 bytes')
 PORTS.variant('scan-pool-start-not-decremented', '57E5 at 58BE: start the pool walk one word late')
 PORTS.variant('scan-squad-ends-early', '57E5 at 589D: stop the squad scan at the nineteenth word')
+PORTS.variant('finals-flag-write-dropped', '5AC5 at 5AFC: leave the finals-news flag clear')
+PORTS.variant('finals-heading-draw-dropped', '5AC5 at 5B4F: omit the first heading draw')
+PORTS.variant('finals-manager-restore-dropped', '5CF4 at 5D9A: leave the borrowed manager byte')
+PORTS.variant('finals-window-test-inverted', '5CF4 at 5D8A: show the page when the kind is not in the set')
 PORTS.variant('news-order-swapped', '544D at 548C: exchange the two texts of the first choice')
 M16 = 0xFFFF
 PLAYERS_FIRST, PLAYERS_LAST = 1, 0xBF3         # [confirmed: code/seg_1771_07.asm 4D2F, 4D6A: the record words wrap at 0xBF4]
@@ -807,4 +811,236 @@ def managed_retirement_scan(mem, variant):
 def _finish(mem, r):
     """594C: AL := the result byte [bp - 1]; leave; ret 2."""
     r.al = ss8(mem, r, r.bp - 1)
+    return _end(r)
+
+
+@PORTS.port('000E:5AC5', ret='ret 2')
+def finals_squad_page(mem, variant):
+    """5AC5-5CD1, a nested routine of 5CF4 (the parent's BP is [bp + 4], its country [parent + 4]): the finals-squad
+    news page. Game + [game + 1] + 0x41 := 1; the other finalist (the continent's, or game +0x36 when game +0x40 is set)
+    [bp - 4]; the news background, the club heading, one of three lines, the host or a rival line with the other
+    club's name, the championship heading 5978, the left column, one of two draws of the 0x14-character text, the
+    manager's name (1771:0947) and the right column, then the key wait 05F6."""
+    r = Regs(mem)
+    r.enter(0x222)                                                 # 5AC5
+    _ds_far(mem, r, 0xA923)
+    save_ptr(r, -0x1D)                                             # 5ACC-5AD3
+    game = (r.es, r.di)
+    parent = ss16(mem, r, r.bp + 4)
+    r.di = parent
+    r.ax = ss16(mem, r, parent + 4)
+    r.dx = 0xBF
+    mul(r, r.dx)
+    _ds_far(mem, r, 0xA917)
+    r.di = (r.di + r.ax) & M16
+    save_ptr(r, -0x21)                                             # 5AE8-5AEB
+    country = (r.es, r.di)
+    r.es, r.di = game                                              # 5AEE
+    r.al = mem.u8(mem.addr(r.es, (r.di + 1) & M16))
+    r.ah = 0
+    r.es, r.di = game
+    r.di = (r.di + r.ax) & M16
+    if variant != 'finals-flag-write-dropped':
+        w8(mem, r, 0x41, 1, '000E:5AFC')
+    r.es, r.di = game                                              # 5B01
+    if mem.u8(mem.addr(r.es, (r.di + 0x40) & M16)):
+        r.ax = mem.u16(mem.addr(r.es, (r.di + 0x36) & M16))        # 5B0B-5B12
+    else:                                                          # 5B17
+        r.es, r.di = country
+        r.al = mem.u8(mem.addr(r.es, (r.di + 0x2C) & M16))
+        r.ah = 0
+        r.ax = (r.ax << 1) & M16
+        r.es, r.di = game
+        r.di = (r.di + r.ax) & M16
+        r.ax = mem.u16(mem.addr(r.es, (r.di + 0x2C) & M16))
+    other = r.ax
+    r.local16(-4, other)
+    cs = mem.seg(0x000E)
+
+    def cs_ptr(off):
+        r.di = off
+        r.push(cs)
+        r.push(off)
+
+    def club(word):
+        r.ax = (word << 4) & M16
+        _ds_far(mem, r, 0x9B68)
+        r.di = (r.di + r.ax) & M16
+        r.push(r.es)
+        r.push(r.di)
+
+    def heading(n, off, ret):
+        r.ax = n
+        r.push(r.ax)
+        cs_ptr(off)
+
+    r = yield from _callw(mem, r, '000E:038E', 0, 0x5B31, False)   # 5B2E
+    r.ax = 1
+    r.push(r.ax)
+    r.di = parent
+    r.ax = ss16(mem, r, parent + 4)
+    club(r.ax)
+    r = yield from _callw(mem, r, '000E:070B', 3, 0x5B4B, False)
+    r.ax = 3
+    r.push(r.ax)
+    if variant != 'finals-heading-draw-dropped':
+        r = yield from _callw(mem, r, '214B:06B1', 1, 0x5B54, True)
+    else:
+        pop(mem, r)
+        r.ax = 1
+    for choice, off, ret in ((1, 0x5A1D, 0x5B65), (2, 0x5A28, 0x5B78), (3, 0x5A35, 0x5B8B)):
+        if r.ax == choice:                                         # 5B54-5B88
+            heading(2, off, ret)
+            r = yield from _callw(mem, r, '000E:070B', 3, ret, False)
+            break
+    r.ax = ss16(mem, r, r.bp - 4)                                  # 5B8B
+    r.di = parent
+    if r.ax == ss16(mem, r, parent + 4):
+        heading(3, 0x5A46, 0x5BA3)
+        r = yield from _callw(mem, r, '000E:070B', 3, 0x5BA3, False)
+        number = 4
+        r.local16(-2, number)                                      # 5BA3
+    else:                                                          # 5BAA
+        r.ax = 3
+        r.push(r.ax)
+        r = yield from _callw(mem, r, '214B:06B1', 1, 0x5BB3, True)
+        for choice, off, ret in ((1, 0x5A4B, 0x5BC4), (2, 0x5A55, 0x5BD7), (3, 0x5A60, 0x5BEA)):
+            if r.ax == choice:
+                heading(3, off, ret)
+                r = yield from _callw(mem, r, '000E:070B', 3, ret, False)
+                break
+        r.ax = 4                                                   # 5BEA
+        r.push(r.ax)
+        r.di = (r.bp - 0x121) & M16
+        r.push(r.ss)
+        r.push(r.di)
+        r.ax = ss16(mem, r, r.bp - 4)
+        club(r.ax)
+        r = yield from _callw(mem, r, '23E4:062A', 2, 0x5C08, True)
+        cs_ptr(0x5A6A)
+        r = yield from _callw(mem, r, '23E4:06B7', 2, 0x5C12, True)
+        r = yield from _callw(mem, r, '000E:070B', 3, 0x5C15, False)
+        number = 5
+        r.local16(-2, number)                                      # 5C15
+    r.push(ss16(mem, r, r.bp - 2))                                 # 5C1A
+    cs_ptr(0x5A6F)
+    r = yield from _callw(mem, r, '000E:070B', 3, 0x5C25, False)
+    r.ax = (ss16(mem, r, r.bp - 2) + 1) & M16                      # 5C25
+    r.push(r.ax)
+    r.di = parent
+    r.push(ss16(mem, r, parent + 4))
+    r = yield from _callw(mem, r, '000E:5978', 2, 0x5C34, False)
+    cs_ptr(0x5A7D)                                                 # 5C34
+    r.ax = ss16(mem, r, r.bp - 4)
+    club(r.ax)
+    cs_ptr(0x5A87)
+    r = yield from _callw(mem, r, '000E:062F', 6, 0x5C50, False)
+    r.ax = 2                                                       # 5C50
+    r.push(r.ax)
+    r = yield from _callw(mem, r, '214B:06B1', 1, 0x5C59, True)
+    for choice, off, ret in ((1, 0x5A97, 0x5C71), (2, 0x5AA9, 0x5C8B)):
+        if r.ax == choice:                                         # 5C59-5C86
+            cs_ptr(off)
+            r.di = (r.bp - 0x19) & M16
+            r.push(r.ss)
+            r.push(r.di)
+            r.ax = 0x14
+            r.push(r.ax)
+            r = yield from _callw(mem, r, '23E4:0644', 5, ret, True)
+            break
+    r.di = (r.bp - 0x221) & M16                                    # 5C8B
+    r.push(r.ss)
+    r.push(r.di)
+    cs_ptr(0x5AB8)
+    r = yield from _callw(mem, r, '23E4:062A', 2, 0x5C9B, True)
+    r.di = (r.bp - 0x121) & M16                                    # 5C9B
+    r.push(r.ss)
+    r.push(r.di)
+    r.es, r.di = country
+    r.al = mem.u8(mem.addr(r.es, (r.di + 0x2E) & M16))
+    r.ah = 0
+    r.push(r.ax)
+    r = yield from _callw(mem, r, '1771:0947', 1, 0x5CB0, True)
+    r = yield from _callw(mem, r, '23E4:06B7', 2, 0x5CB5, True)
+    r.di = (r.bp - 0x19) & M16                                     # 5CB5
+    r.push(r.ss)
+    r.push(r.di)
+    cs_ptr(0x5ABD)
+    r = yield from _callw(mem, r, '000E:075F', 6, 0x5CC2, False)
+    r.al = 0                                                       # 5CC2
+    r.push(r.ax)
+    r.al = 0
+    r.push(r.ax)
+    r.al = 0
+    r.push(r.ax)
+    r = yield from _callw(mem, r, '000E:05F6', 3, 0x5CCE, False)
+    return _end(r)
+
+
+@PORTS.port('000E:5CF4', ret='ret 2')
+def finals_squad_news(mem, variant):
+    """5CF4-5DA4 (the country [bp + 4]): borrows the manager byte game + 1 (the country's +0x2E - 0x80) while the
+    finals flags game + m + 0x13 and game + m + 0x41 are clear and 1771:55FC finds the next managed fixture whose
+    kind (the fixtures table DS:A92B + 8 * DS:9B43, byte -6) is in the set CS:5CD4 (kinds 3 and 7): the finals-squad
+    page 5AC5 and 1 (the manager stays on the menu); the borrowed byte is restored; 0 otherwise."""
+    r = Regs(mem)
+    r.enter(0xC)                                                   # 5CF4
+    r.ax = ss16(mem, r, r.bp + 4)
+    r.dx = 0xBF
+    mul(r, r.dx)
+    _ds_far(mem, r, 0xA917)
+    r.di = (r.di + r.ax) & M16
+    save_ptr(r, -7)                                                # 5D08-5D0B
+    country = (r.es, r.di)
+    _ds_far(mem, r, 0xA923)
+    save_ptr(r, -0xB)                                              # 5D12-5D15
+    game = (r.es, r.di)
+    r.es, r.di = game
+    r.al = mem.u8(mem.addr(r.es, (r.di + 1) & M16))                # 5D18-5D21
+    r.ah = 0
+    r.local16(-3, r.ax)
+    saved = r.al
+    r.es, r.di = country
+    r.al = mem.u8(mem.addr(r.es, (r.di + 0x2E) & M16))             # 5D24-5D2D
+    r.ah = 0
+    r.ax = (r.ax - 0x80) & M16
+    r.es, r.di = game
+    w8(mem, r, 1, r.al, '000E:5D33')
+    result = 0
+    r.local8(-1, result)                                           # 5D37
+
+    def game_flag(k):
+        r.es, r.di = game
+        r.al = mem.u8(mem.addr(r.es, (r.di + 1) & M16))
+        r.ah = 0
+        r.es, r.di = game
+        r.di = (r.di + r.ax) & M16
+        return mem.u8(mem.addr(r.es, (r.di + k) & M16))
+
+    if not game_flag(0x13) and not game_flag(0x41):                # 5D3B-5D63
+        r = yield from _callw(mem, r, '1771:55FC', 0, 0x5D6A, True)
+        if r.al:                                                   # 5D6A
+            r.ax = mem.ds16(0x9B43)
+            r.ax = (r.ax << 3) & M16
+            _ds_far(mem, r, 0xA92B)
+            r.di = (r.di + r.ax) & M16
+            r.al = mem.u8(mem.addr(r.es, (r.di - 6) & M16))
+            r.push(r.ax)
+            r.di = 0x5CD4
+            r.push(mem.seg(0x000E))
+            r.push(r.di)
+            r = yield from _callw(mem, r, '23E4:08DF', 3, 0x5D8A, True)
+            shows = member(mem)
+            if variant == 'finals-window-test-inverted':
+                shows = not shows
+            if shows:                                              # 5D8A je 5D94 not taken
+                r.push(r.bp)
+                r = yield from _callw(mem, r, '000E:5AC5', 1, 0x5D90, False)
+                result = 1
+                r.local8(-1, result)
+    r.al = ss8(mem, r, r.bp - 3)                                   # 5D94
+    r.es, r.di = game
+    if variant != 'finals-manager-restore-dropped':
+        w8(mem, r, 1, r.al, '000E:5D9A')
+    r.al = result                                                  # 5D9E
     return _end(r)

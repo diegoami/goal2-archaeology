@@ -10,7 +10,7 @@ from tests.test_port_stages import _Calls, RET
 from original_match.match import SS_PARAGRAPH
 from original_match.port import preplay as P
 
-RET.update({'1771:4CF7': '000E:574A', '000E:544D': '000E:57D3', '1771:1B2E': '000E:5733', '000E:54F0': '000E:57A9', '000E:50D4': '000E:5721', '000E:56F3': '000E:589A', '000E:57E5': '000E:7788'})
+RET.update({'1771:4CF7': '000E:574A', '000E:544D': '000E:57D3', '1771:1B2E': '000E:5733', '000E:54F0': '000E:57A9', '000E:50D4': '000E:5721', '000E:56F3': '000E:589A', '000E:57E5': '000E:7788', '000E:5AC5': '000E:5D90', '000E:5CF4': '000E:77AC'})
 SEED = 0x7B62
 PARENT = 0x3F00                                    # the caller's frame: its locals and arguments, above the callee's
 
@@ -61,7 +61,7 @@ def choice_of(m):
 class Entries(unittest.TestCase):
     def test_the_two_listing_abis(self):
         self.assertEqual({a: e.ret for a, e in P.PORTS.entries.items()},
-                         {'1771:4CF7': 'retf', '000E:544D': 'ret 2', '1771:1B2E': 'retf 6', '000E:54F0': 'ret 4', '000E:50D4': 'ret 4', '000E:56F3': 'ret 6', '000E:57E5': 'ret 2'})
+                         {'1771:4CF7': 'retf', '000E:544D': 'ret 2', '1771:1B2E': 'retf 6', '000E:54F0': 'ret 4', '000E:50D4': 'ret 4', '000E:56F3': 'ret 6', '000E:57E5': 'ret 2', '000E:5AC5': 'ret 2', '000E:5CF4': 'ret 2'})
 
 
 class FindFreeSlot(_Calls):
@@ -377,6 +377,95 @@ class ManagedRetirementScan(_Calls):
                     caught += 1
             with self.subTest(variant=variant):
                 self.assertGreater(caught, 0)
+
+
+class FinalsSquadPage(_Calls):
+    COUNTRY = 5
+
+    def run_case(self, seed, host_flag=0, other_is_country=False, variant=None):
+        specs = ('preplay',) if variant is None else (f'preplay.{variant}',)
+
+        def before(m):
+            fixture(m, seed)
+            screen_buffers(m)
+            answer_key_waits(m)
+            parent_frame(m, 0, 0, self.COUNTRY)
+            game, country = m.far(0xA923), m.far(0xA917) + 0xBF * self.COUNTRY
+            m.write(game + 1, b'\x01')
+            m.write(game + 0x40, bytes([host_flag]))
+            other = self.COUNTRY if other_is_country else self.COUNTRY + 1
+            if host_flag:
+                m.write(game + 0x36, other.to_bytes(2, 'little'))
+            else:
+                continent = m.read(country + 0x2C, 1)[0]
+                m.write(game + 0x2C + 2 * continent, other.to_bytes(2, 'little'))
+        m, p = self.call('000E:5AC5', (PARENT,), specs=specs, before=before, sp=0x3E00, bp=0x3E80)
+        return m, p, m.read(m.far(0xA923) + 0x41 + 1, 1)[0]
+
+    def test_the_host_and_rival_pages_under_many_seeds(self):
+        for host_flag in (0, 1):
+            for other_is_country in (True, False):
+                for seed in range(0, 0x3000, 0x5A9):
+                    with self.subTest(host_flag=host_flag, other_is_country=other_is_country, seed=seed):
+                        m, p, flag = self.run_case(seed, host_flag, other_is_country)
+                        self.proved(p, '000E:5AC5')
+                        self.assertEqual(flag, 1)
+
+    def test_the_falsifiers_are_caught(self):
+        from original_match.port.prove import ProofError
+        with self.assertRaises(ProofError):
+            self.run_case(0x0555, variant='finals-flag-write-dropped')
+        caught = 0
+        for seed in range(0, 0x3000, 0x5A9):
+            try:
+                self.run_case(seed, variant='finals-heading-draw-dropped')
+            except ProofError:
+                caught += 1
+        self.assertGreater(caught, 0)
+
+
+class FinalsSquadNews(_Calls):
+    COUNTRY, MANAGER = 5, 1
+
+    def run_case(self, seed, kind=3, found=True, f13=0, f41=0, variant=None):
+        specs = ('preplay',) if variant is None else (f'preplay.{variant}',)
+
+        def before(m):
+            fixture(m, seed)
+            screen_buffers(m)
+            answer_key_waits(m)
+            game = m.far(0xA923)
+            m.write(game + 1, b'\x03')
+            m.write(game + 0x13 + self.MANAGER, bytes([f13]))
+            m.write(game + 0x41 + self.MANAGER, bytes([f41]))
+            m.write(m.far(0xA917) + 0xBF * self.COUNTRY + 0x2E, bytes([0x80 + self.MANAGER]))
+            m.wr(0x9B43, 5)
+            m.write(m.far(0xA92B) + 5 * 8 - 6, bytes([kind]))
+
+            def find(replay):
+                m.set_reg('ax', (m.reg('ax') & 0xFF00) | int(found))
+                m.return_from(True)
+            m.at('1771:55FC', find)
+        m, p = self.call('000E:5CF4', (self.COUNTRY,), specs=specs, before=before)
+        return m, p, (m.reg('ax') & 0xFF, m.read(m.far(0xA923) + 1, 1)[0])
+
+    def test_the_kind_set_the_flags_and_the_search(self):
+        outcomes = set()
+        for kind in (3, 7, 0, 1, 2, 4, 5, 6, 8):
+            for found, f13, f41 in ((True, 0, 0), (False, 0, 0), (True, 1, 0), (True, 0, 1)):
+                with self.subTest(kind=kind, found=found, f13=f13, f41=f41):
+                    m, p, out = self.run_case(0x0311, kind, found, f13, f41)
+                    self.proved(p, '000E:5CF4')
+                    outcomes.add(out[0])
+                    self.assertEqual(out[1], 3, 'the borrowed manager byte is put back')
+        self.assertEqual(outcomes, {0, 1})
+
+    def test_the_falsifiers_are_caught(self):
+        from original_match.port.prove import ProofError
+        with self.assertRaises(ProofError):
+            self.run_case(0x0311, variant='finals-manager-restore-dropped')
+        with self.assertRaises(ProofError):
+            self.run_case(0x0311, kind=3, variant='finals-window-test-inverted')
 
 
 class RetirementNewsChoice(_Calls):
