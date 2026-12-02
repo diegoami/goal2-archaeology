@@ -10,7 +10,7 @@ from tests.test_port_stages import _Calls, RET
 from original_match.match import SS_PARAGRAPH
 from original_match.port import preplay as P
 
-RET.update({'1771:4CF7': '000E:574A', '000E:544D': '000E:57D3', '1771:1B2E': '000E:5733', '000E:54F0': '000E:57A9', '000E:50D4': '000E:5721'})
+RET.update({'1771:4CF7': '000E:574A', '000E:544D': '000E:57D3', '1771:1B2E': '000E:5733', '000E:54F0': '000E:57A9', '000E:50D4': '000E:5721', '000E:56F3': '000E:589A', '000E:57E5': '000E:7788'})
 SEED = 0x7B62
 PARENT = 0x3F00                                    # the caller's frame: its locals and arguments, above the callee's
 
@@ -23,6 +23,24 @@ def fixture(m, seed, active=None):
     m.wr(SEED, seed)
     for word, value in (active or {}).items():
         player_byte(m, word, value)
+
+
+def screen_buffers(m):
+    """DS:A96A and DS:A96E: the two 4000-byte screen buffers 000E:05F6 copies between, in free guest memory (the
+    published match state has none set)."""
+    m.wr(0xA96A, 0x0000)
+    m.wr(0xA96C, 0x6000)
+    m.wr(0xA96E, 0x0000)
+    m.wr(0xA970, 0x6100)
+
+
+def answer_key_waits(m):
+    """214B:08DD (the news key wait) answered at its first poll with Esc, the kit's policy (T59 attach): the same site
+    fires in the original and the port, so it is compared."""
+    def read(replay):
+        m.wr(0xA976, 0x1B1B)
+        m.return_from(True)
+    m.at('214B:08DD', read)
 
 
 def parent_frame(m, flag, word, club):
@@ -43,7 +61,7 @@ def choice_of(m):
 class Entries(unittest.TestCase):
     def test_the_two_listing_abis(self):
         self.assertEqual({a: e.ret for a, e in P.PORTS.entries.items()},
-                         {'1771:4CF7': 'retf', '000E:544D': 'ret 2', '1771:1B2E': 'retf 6', '000E:54F0': 'ret 4', '000E:50D4': 'ret 4'})
+                         {'1771:4CF7': 'retf', '000E:544D': 'ret 2', '1771:1B2E': 'retf 6', '000E:54F0': 'ret 4', '000E:50D4': 'ret 4', '000E:56F3': 'ret 6', '000E:57E5': 'ret 2'})
 
 
 class FindFreeSlot(_Calls):
@@ -239,6 +257,122 @@ class RetirementNews(_Calls):
             for seed in range(0, 0x4000, 0x2C3):
                 try:
                     self.run_case(seed, 9, 2, variant=variant, **kw)
+                except ProofError:
+                    caught += 1
+            with self.subTest(variant=variant):
+                self.assertGreater(caught, 0)
+
+
+def squad_words(m, country):
+    countries = m.far(0xA917) + 0xBF * country
+    return [m.word_at(countries + 2 * k) for k in range(20)]
+
+
+def pool_words(m, manager):
+    seg, off, first = m.rd(0xA929), m.rd(0xA927), m.rd(0x6D18 + 2 * manager)
+    return [m.word_at(seg * 16 + ((off + 2 * (first + k)) & 0xFFFF)) for k in range(80)]
+
+
+def set_record(m, word, **fields):
+    base = m.rd(0xA91D) * 16 + ((m.rd(0xA91B) + 20 * word) & 0xFFFF)
+    for name, value in fields.items():
+        offset = int(name[1:], 16)
+        m.write(base + offset, int(value).to_bytes(2 if name == 'p8' or name == 'pA' else 1, 'little'))
+
+
+def retire(m, word):
+    """Make 1771:7F40 retire the record: its age far past the limit with no caps."""
+    set_record(m, word, p1=250, p8=0)
+
+
+def keep(m, word):
+    set_record(m, word, p1=20, p2=28, p8=1)
+
+
+class ReplaceRetiree(_Calls):
+    RETIREE, NEW, COUNTRY, MANAGER, SLOT = 2603, 2729, 5, 1, 7
+
+    def frame(self, m, pool):
+        base = m.seg(SS_PARAGRAPH) * 16 + PARENT
+        m.write(base - 1, b'\x00')
+        m.write(base - 3, self.SLOT.to_bytes(2, 'little'))
+        m.write(base - 7, self.MANAGER.to_bytes(2, 'little'))
+        m.write(base - 9, self.NEW.to_bytes(2, 'little'))
+        m.write(base - 0xC, b'\x00')
+        m.write(base - 0xD, bytes([pool]))
+        m.write(base + 4, self.COUNTRY.to_bytes(2, 'little'))
+
+    def run_case(self, seed, announced, pool, position=2, variant=None):
+        specs = ('preplay',) if variant is None else (f'preplay.{variant}',)
+
+        def before(m):
+            fixture(m, seed)
+            screen_buffers(m)
+            answer_key_waits(m)
+            self.frame(m, pool)
+            set_record(m, self.RETIREE, p7=position)
+        return self.call('000E:56F3', (self.RETIREE, announced, PARENT), specs=specs, before=before,
+                         sp=0x3E00, bp=0x3E80)
+
+    def test_every_branch_equals_the_original(self):
+        for announced in (0, 1):
+            for pool in (0, 1):
+                for seed in range(0, 0x3000, 0x6A1):
+                    with self.subTest(announced=announced, pool=pool, seed=seed):
+                        m, p = self.run_case(seed, announced, pool)
+                        self.proved(p, '000E:56F3')
+
+    def test_the_falsifiers_are_caught(self):
+        from original_match.port.prove import ProofError
+        for variant in ('retirement-flag-write-dropped', 'retirement-announce-dropped', 'retiree-record-not-cleared'):
+            with self.subTest(variant=variant), self.assertRaises(ProofError):
+                self.run_case(0x0555, 1, 0, variant=variant)
+
+
+class ManagedRetirementScan(_Calls):
+    COUNTRY, MANAGER = 5, 1
+
+    def run_case(self, seed, squad_retiree=None, pool_retiree=None, year=1, flag=0, variant=None):
+        specs = ('preplay',) if variant is None else (f'preplay.{variant}',)
+
+        def before(m):
+            fixture(m, seed)
+            screen_buffers(m)
+            answer_key_waits(m)
+            game = m.far(0xA923)
+            m.write(game + 0x38, year.to_bytes(2, 'little'))
+            m.write(game + 0x4D + self.MANAGER, bytes([flag]))
+            m.write(game + 0x13 + self.MANAGER, b'\x00')
+            m.write(m.far(0xA917) + 0xBF * self.COUNTRY + 0x2E, bytes([0x80 + self.MANAGER]))
+            for word in squad_words(m, self.COUNTRY) + pool_words(m, self.MANAGER):
+                keep(m, word)
+            if squad_retiree is not None:
+                retire(m, squad_words(m, self.COUNTRY)[squad_retiree])
+            if pool_retiree == 'all':
+                for word in pool_words(m, self.MANAGER):
+                    retire(m, word)
+            elif pool_retiree is not None:
+                retire(m, pool_words(m, self.MANAGER)[pool_retiree])
+        return self.call('000E:57E5', (self.COUNTRY,), specs=specs, before=before)
+
+    def test_the_three_outcomes_and_the_two_returns_to_zero(self):
+        cases = [dict(), dict(year=0), dict(flag=1), dict(squad_retiree=0), dict(squad_retiree=19),
+                 dict(squad_retiree=7, pool_retiree=3), dict(pool_retiree=0), dict(pool_retiree=79),
+                 dict(pool_retiree=40), dict(squad_retiree=3, flag=1)]
+        for case in cases:
+            for seed in (0x0101, 0x3333):
+                with self.subTest(case=case, seed=seed):
+                    m, p = self.run_case(seed, **case)
+                    self.proved(p, '000E:57E5')
+
+    def test_the_falsifiers_are_caught(self):
+        from original_match.port.prove import ProofError
+        for variant, case in (('scan-squad-ends-early', dict(squad_retiree=19)),
+                              ('scan-pool-start-not-decremented', dict(pool_retiree='all'))):
+            caught = 0
+            for seed in range(0, 0x4000, 0x4C7):
+                try:
+                    self.run_case(seed, variant=variant, **case)
                 except ProofError:
                     caught += 1
             with self.subTest(variant=variant):

@@ -26,6 +26,11 @@ PORTS.variant('replacement-count-limit-off-by-one', '54F0 at 56AC: raise the str
 PORTS.variant('retire-news-age-text-dropped', '50D4 at 5186: leave out the age line')
 PORTS.variant('retire-news-draw-dropped', '50D4 at 5142: omit the first of the four choice draws')
 PORTS.variant('retire-news-flag-inverted', '50D4 at 534C: store the opposite verdict in the parent flag')
+PORTS.variant('retirement-flag-write-dropped', '56F3 at 570D: leave the manager\'s retirement flag clear')
+PORTS.variant('retirement-announce-dropped', '56F3 at 5712: never run the retirement news')
+PORTS.variant('retiree-record-not-cleared', '56F3 at 57C0: leave the retiree\'s 20 bytes')
+PORTS.variant('scan-pool-start-not-decremented', '57E5 at 58BE: start the pool walk one word late')
+PORTS.variant('scan-squad-ends-early', '57E5 at 589D: stop the squad scan at the nineteenth word')
 PORTS.variant('news-order-swapped', '544D at 548C: exchange the two texts of the first choice')
 M16 = 0xFFFF
 PLAYERS_FIRST, PLAYERS_LAST = 1, 0xBF3         # [confirmed: code/seg_1771_07.asm 4D2F, 4D6A: the record words wrap at 0xBF4]
@@ -567,4 +572,239 @@ def retirement_news(mem, variant):
             r = yield from _callw(mem, r, '23E4:06B7', 2, 0x541B, True)
             cs_ptr(0x5023)
             r = yield from _callw(mem, r, '000E:075F', 6, 0x5423, False)
+    return _end(r)
+
+
+@PORTS.port('000E:56F3', ret='ret 6')
+def replace_retiree(mem, variant):
+    """56F3-57E2, a nested routine of 57E5 (the parent's BP is [bp + 4]; [bp + 6] announced; [bp + 8] the retiree's
+    word): the parent's result byte [-1] := announced; the manager's retirement flag [A923] + m + 0x4D (m = [-7]) set;
+    the retirement news 50D4 when announced; the two ranking-table inserts 1B2E (flags 1 and 0); a fresh record word
+    from 4CF7 into the parent's [-9] and into the retiree's pool slot ([-0xD] set: DS:A927[[-3]]) or squad slot (the
+    country's word [-3]); the replacement made by 54F0; the retiree's 20 bytes zeroed (214B:0018); and, when
+    announced, the news choice 544D and 05F6 with three zero words."""
+    r = Regs(mem)
+    r.enter(0)                                                     # 56F3
+    parent = ss16(mem, r, r.bp + 4)
+    r.al = ss8(mem, r, r.bp + 6)                                   # 56F6-56FC
+    r._put((parent - 1) & M16, bytes([r.al]))
+    r.di = parent
+    r.ax = ss16(mem, r, parent - 7)                                # 5700-5707
+    _ds_far(mem, r, 0xA923)
+    r.di = (r.di + r.ax) & M16
+    if variant != 'retirement-flag-write-dropped':
+        w8(mem, r, 0x4D, 1, '000E:570D')
+    announced = ss8(mem, r, r.bp + 6)
+    if announced and variant != 'retirement-announce-dropped':     # 5712
+        r.push(ss16(mem, r, r.bp + 8))
+        r.push(ss16(mem, r, r.bp + 4))
+        r = yield from _callw(mem, r, '000E:50D4', 2, 0x5721, False)
+    r.push(ss16(mem, r, r.bp + 8))                                 # 5721
+    r.di = parent
+    r.push(ss16(mem, r, parent - 7))
+    r.al = 1
+    r.push(r.ax)
+    r = yield from _callw(mem, r, '1771:1B2E', 3, 0x5733, True)
+    r.push(ss16(mem, r, r.bp + 8))                                 # 5733
+    r.di = parent
+    r.push(ss16(mem, r, parent - 7))
+    r.al = 0
+    r.push(r.ax)
+    r = yield from _callw(mem, r, '1771:1B2E', 3, 0x5745, True)
+    r = yield from _callw(mem, r, '1771:4CF7', 0, 0x574A, True)    # 5745
+    r.di = parent
+    r._put((parent - 9) & M16, (r.ax & M16).to_bytes(2, 'little'))  # 574A-574D
+    r.di = parent
+    if ss8(mem, r, parent - 0xD):                                  # 5754
+        r.dx = ss16(mem, r, parent - 9)
+        r.ax = ss16(mem, r, parent - 3)
+        r.ax = (r.ax << 1) & M16
+        _ds_far(mem, r, 0xA927)
+        r.di = (r.di + r.ax) & M16
+        mem.w16(mem.addr(r.es, r.di), r.dx, '000E:5771')
+    else:                                                          # 5776
+        r.bx = ss16(mem, r, parent - 9)
+        r.ax = ss16(mem, r, parent - 3)
+        r.ax = (r.ax << 1) & M16
+        r.cx = r.ax
+        r.ax = ss16(mem, r, parent + 4)
+        r.dx = 0xBF
+        mul(r, r.dx)
+        _ds_far(mem, r, 0xA917)
+        r.di = (r.di + r.ax) & M16
+        r.di = (r.di + r.cx) & M16
+        mem.w16(mem.addr(r.es, (r.di - 2) & M16), r.bx, '000E:579C')
+    r.push(ss16(mem, r, r.bp + 8))                                 # 57A0
+    r.push(ss16(mem, r, r.bp + 4))
+    r = yield from _callw(mem, r, '000E:54F0', 2, 0x57A9, False)
+    r.ax = ss16(mem, r, r.bp + 8)                                  # 57A9
+    r.dx = 0x14
+    mul(r, r.dx)
+    _ds_far(mem, r, 0xA91B)
+    r.di = (r.di + r.ax) & M16
+    r.push(r.es)
+    r.push(r.di)
+    r.ax = 0x14
+    r.push(r.ax)
+    r.ax = 0
+    r.push(r.ax)
+    if variant != 'retiree-record-not-cleared':
+        r = yield from _callw(mem, r, '214B:0018', 4, 0x57C5, True)
+    else:
+        for _ in range(4):
+            pop(mem, r)
+    if announced:                                                  # 57C5
+        r.push(ss16(mem, r, r.bp + 4))
+        r = yield from _callw(mem, r, '000E:544D', 1, 0x57D3, False)
+        r.al = 0
+        r.push(r.ax)
+        r.al = 0
+        r.push(r.ax)
+        r.al = 0
+        r.push(r.ax)
+        r = yield from _callw(mem, r, '000E:05F6', 3, 0x57DF, False)
+    return _end(r)
+
+
+@PORTS.port('000E:57E5', ret='ret 2')
+def managed_retirement_scan(mem, variant):
+    """57E5-5952 (the country [bp + 4]): returns 0 in year 0 (game +0x38) or when the manager's flag game + m + 0x4D
+    is set (m = country +0x2E - 0x80); else, unless game + m + 0x13 or 0791:DB38 is nonzero, the first of the
+    squad's twenty words that 1771:7F40 retires is replaced at once by 56F3(word, 1); else the manager's 80 pool
+    words (DS:A927) are walked cyclically from DS:6D18[m] - 1 + rand(0x50) and the first retiree is replaced by
+    56F3(word, caps > 0); 1 after a replacement, else 0."""
+    r = Regs(mem)
+    r.enter(0x16)                                                  # 57E5
+    r.ax = ss16(mem, r, r.bp + 4)
+    r.dx = 0xBF
+    mul(r, r.dx)
+    _ds_far(mem, r, 0xA917)
+    r.di = (r.di + r.ax) & M16
+    save_ptr(r, -0x11)                                             # 57F9-57FC
+    country = (r.es, r.di)
+    _ds_far(mem, r, 0xA923)
+    save_ptr(r, -0x15)                                             # 5803-5806
+    game = (r.es, r.di)
+
+    def result(value):
+        r.local8(-1, value)
+
+    def manager():
+        """`mov al, es:[di + 0x2E]; xor ah, ah; sub ax, 0x80` of the country record: m."""
+        r.es, r.di = country
+        r.al = mem.u8(mem.addr(r.es, (r.di + 0x2E) & M16))
+        r.ah = 0
+        r.ax = (r.ax - 0x80) & M16
+        return r.ax
+
+    def game_byte(k):
+        r.es, r.di = game
+        r.di = (r.di + r.ax) & M16
+        return mem.u8(mem.addr(r.es, (r.di + k) & M16))
+
+    r.es, r.di = game
+    year0 = mem.u16(mem.addr(r.es, (r.di + 0x38) & M16)) == 0     # 5809-580C
+    blocked = year0
+    if not year0:
+        manager()
+        blocked = game_byte(0x4D) != 0                             # 581F-5824
+    if blocked:                                                    # 582B
+        result(0)
+        return _finish(mem, r)
+    m = manager()                                                  # 5832
+    r.local16(-7, m)
+    result(1)
+    r.local8(-0xD, 0)
+    r.ax = ss16(mem, r, r.bp - 7)                                  # 5849
+    skip_squad = game_byte(0x13) != 0
+    if not skip_squad:
+        r.push(ss16(mem, r, r.bp + 4))
+        r = yield from _callw(mem, r, '0791:DB38', 1, 0x5860, True)  # 5858-585B
+        skip_squad = r.al != 0                                     # 5860
+    if not skip_squad:
+        k = 1
+        r.local16(-3, k)                                           # 5864
+        while True:
+            r.ax = (k << 1) & M16                                  # 586E
+            r.es, r.di = ss16(mem, r, r.bp - 0xF), ss16(mem, r, r.bp - 0x11)
+            r.di = (r.di + r.ax) & M16
+            r.push(mem.u16(mem.addr(r.es, (r.di - 2) & M16)))
+            r = yield from _callw(mem, r, '1771:7F40', 1, 0x5881, True)
+            if r.al:                                               # 5883
+                r.ax = (k << 1) & M16
+                r.es, r.di = ss16(mem, r, r.bp - 0xF), ss16(mem, r, r.bp - 0x11)
+                r.di = (r.di + r.ax) & M16
+                r.push(mem.u16(mem.addr(r.es, (r.di - 2) & M16)))
+                r.al = 1
+                r.push(r.ax)
+                r.push(r.bp)
+                r = yield from _callw(mem, r, '000E:56F3', 3, 0x589A, False)
+                return _finish(mem, r)
+            if k == (0x13 if variant == 'scan-squad-ends-early' else 0x14):   # 589D
+                break
+            k += 1
+            r.local16(-3, k)
+    r.local8(-0xD, 1)                                              # 58A3
+    r.ax = 0x50
+    r.push(r.ax)
+    r = yield from _callw(mem, r, '214B:06B1', 1, 0x58B0, True)
+    r.dx = 0xFFFF if r.ax & 0x8000 else 0                          # 58B0 cdq
+    r.cx, r.bx = r.ax, r.dx
+    r.di = (ss16(mem, r, r.bp - 7) << 1) & M16
+    r.ax = mem.ds16((r.di + 0x6D18) & M16)
+    if variant != 'scan-pool-start-not-decremented':
+        r.ax = (r.ax - 1) & M16
+    r.dx = 0
+    total = r.ax + r.cx
+    r.ax = total & M16
+    r.dx = (r.dx + r.bx + (total >> 16)) & M16                     # 58C3 adc
+    limit = r.ax
+    r.local16(-0xB, limit)                                         # 58C5
+    r.ax = limit
+    k = limit
+    r.local16(-3, k)                                               # 58CB
+    while True:
+        r.ax = (k << 1) & M16                                      # 58CE
+        _ds_far(mem, r, 0xA927)
+        r.di = (r.di + r.ax) & M16
+        word = mem.u16(mem.addr(r.es, r.di))
+        r.push(word)
+        r = yield from _callw(mem, r, '1771:7F40', 1, 0x58E1, True)
+        if r.al:                                                   # 58E3
+            r.ax = (k << 1) & M16
+            _ds_far(mem, r, 0xA927)
+            r.di = (r.di + r.ax) & M16
+            r.push(mem.u16(mem.addr(r.es, r.di)))
+            r.ax = (k << 1) & M16
+            _ds_far(mem, r, 0xA927)
+            r.di = (r.di + r.ax) & M16
+            r.ax = mem.u16(mem.addr(r.es, r.di))
+            r.dx = 0x14
+            mul(r, r.dx)
+            _ds_far(mem, r, 0xA91B)
+            r.di = (r.di + r.ax) & M16
+            r.al = 1 if mem.u16(mem.addr(r.es, (r.di + 8) & M16)) > 0 else 0
+            r.push(r.ax)
+            r.push(r.bp)
+            r = yield from _callw(mem, r, '000E:56F3', 3, 0x591E, False)
+            return _finish(mem, r)
+        k = (k + 1) & M16                                          # 5920
+        r.local16(-3, k)
+        r.di = (ss16(mem, r, r.bp - 7) << 1) & M16
+        r.ax = (mem.ds16((r.di + 0x6D18) & M16) + 0x4F) & M16
+        if not r.ax >= k:                                          # 592F jae 5940
+            r.di = (ss16(mem, r, r.bp - 7) << 1) & M16
+            r.ax = mem.ds16((r.di + 0x6D18) & M16)
+            k = r.ax
+            r.local16(-3, k)
+        r.ax = k                                                   # 5940
+        if k == limit:
+            break
+    result(0)                                                      # 5948
+    return _finish(mem, r)
+
+
+def _finish(mem, r):
+    """594C: AL := the result byte [bp - 1]; leave; ret 2."""
+    r.al = ss8(mem, r, r.bp - 1)
     return _end(r)
