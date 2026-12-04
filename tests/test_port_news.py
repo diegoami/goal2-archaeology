@@ -447,6 +447,9 @@ class HeadlineSack(Case):
 
 
 class Statistics(Case):
+    # [#688] the queued-key proof alone takes ~13 s on an idle machine; the 20 s default fails on a loaded one.
+    BUDGET_S = 120
+
     def frame(self,kind=2,winner=0,goals=(1,0),side=0):
         r=Rig();pages=0x2900;news=0x2800;country=3 if side==0 else 4
         r.lin16(pages+4,news);r.lin16(news+4,FXOFF);r.lin16(news+6,FXSEG);r.lin16(news+8,country);r.lin8(news-1,side)
@@ -608,3 +611,17 @@ print('self-contained pure reader OK')
         self.assertEqual(record['status'],'completed',record['error']);self.assertTrue(record['positive_crowd_arming_check'])
         self.assertGreaterEqual(record['calls']['000E:045D'],1);self.assertGreater(record['actual_crowd_conditional_third_draws'],0)
         self.assertEqual(record['note_calls'],0);self.assertEqual(record['news_history'][0]['waiting_key'],13)
+
+
+class Budget(Case):
+    """[#688] the alarm budget comes from the class, so a proof can ask for minutes."""
+    BUDGET_S = 120
+
+    def test_the_alarm_budget_comes_from_the_class(self):
+        import signal
+        if not hasattr(signal,'SIGALRM'):self.skipTest('no SIGALRM on this platform')
+        signal.alarm(0)
+        self.setUp()
+        pending=signal.alarm(0)                     # what the setUp left pending, in seconds
+        self.assertGreaterEqual(pending,119)
+        self.assertLessEqual(pending,120)
