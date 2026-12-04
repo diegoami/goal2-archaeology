@@ -254,8 +254,6 @@ class StageEightTerminalGuard(unittest.TestCase):
         entered=[]
         def _wrong_ageing(replay):
             entered.append(True);m.stop('1771:8208 entered')
-        m.at('1771:8208',_wrong_ageing)
-        m.at('000E:70D4',lambda replay:m.stop('terminal hand-back'))   # the near 6CA7 call's return site
         loaded=[]
         for reg,variant in port.load(['all']):                  # the whole candidate kit, as the route loads it
             real=port.Registry(reg.name,reg.doc)
@@ -263,5 +261,8 @@ class StageEightTerminalGuard(unittest.TestCase):
                 if entry.stub is None:real._add(entry)
             if real.entries:loaded.append((real,variant))
         port.install(m,loaded)
+        # [#689 M4] the observers go in after install: install replaces a site's handlers with its port.
+        m.at('1771:8208',_wrong_ageing)
+        m.at('000E:70D4',lambda replay:m.stop('terminal hand-back'))   # the near 6CA7 call's return site
         self.assertEqual(m.run(m.lin('1771:8208'),fresh=True),'terminal hand-back')
         self.assertEqual(entered,[])
