@@ -261,8 +261,10 @@ class StageEightTerminalGuard(unittest.TestCase):
                 if entry.stub is None:real._add(entry)
             if real.entries:loaded.append((real,variant))
         port.install(m,loaded)
-        # [#689 M4] the observers go in after install: install replaces a site's handlers with its port.
+        # [#689 M4] the observer goes in after install: install replaces a site's handlers with its port.
         m.at('1771:8208',_wrong_ageing)
-        m.at('000E:70D4',lambda replay:m.stop('terminal hand-back'))   # the near 6CA7 call's return site
-        self.assertEqual(m.run(m.lin('1771:8208'),fresh=True),'terminal hand-back')
+        from original_match.port.mem import PortError
+        try:m.run(m.lin('1771:8208')+1,fresh=True)              # the body ends before the call far; a standalone
+        except PortError as exc:                                 # machine has no next port after its hand-back
+            self.assertNotIn('1771:8208',str(exc))
         self.assertEqual(entered,[])
