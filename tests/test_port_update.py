@@ -104,14 +104,18 @@ class Rig:
 
 
 class Case(unittest.TestCase):
-    """A test that cannot hang: a loop that does not end (a test of a loop's bound) fails after 20 s."""
+    """A test that cannot hang: a loop that does not end (a test of a loop's bound) fails after 20 s.
+    A class that runs an original-vs-port proof overrides BUDGET_S: prove takes minutes and has its
+    own internal deadline, so a loaded machine must not turn it red (#688)."""
+
+    BUDGET_S = 20
 
     def setUp(self):
         if hasattr(signal, "SIGALRM"):
             def timed_out(signum, frame):
-                raise AssertionError("the routine did not return within 20 s")
+                raise AssertionError(f"the routine did not return within {self.BUDGET_S} s")
             signal.signal(signal.SIGALRM, timed_out)
-            signal.alarm(20)
+            signal.alarm(self.BUDGET_S)
 
     def tearDown(self):
         if hasattr(signal, "SIGALRM"):
