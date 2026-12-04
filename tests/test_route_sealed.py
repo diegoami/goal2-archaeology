@@ -127,7 +127,21 @@ def _entry_report(state,table_record):
         except ValueError:pass
         else:raise AssertionError('foreign/incomplete resume accepted')
     assert hashlib.sha256(step.continuation.m.read(0,MEM_SIZE)).hexdigest()==before
-    return {'status':step.status,'normal_match':True,'no_autopick':not hasattr(step.match,'team_choices'),'invalid_resume_pure':True,'denials':True}
+    while not step.match.over:                                  # [#689 M1] the denials left the pending usable
+        for _ in step.match.events():pass
+    kept=hashlib.sha256(step.continuation.m.read(0,MEM_SIZE)).hexdigest()
+    frame=step.match.m.reg('sp')
+    step.match.m.set_reg('sp',frame-16)                         # [#689 M2] a completed match, moved return frame
+    try:R.resume_round(step.continuation,step.match)
+    except ValueError as exc:
+        assert 'wrong actual return frame' in str(exc), exc
+    else:raise AssertionError('a completed match with a moved actual return frame was accepted')
+    assert hashlib.sha256(step.continuation.m.read(0,MEM_SIZE)).hexdigest()==kept
+    step.match.m.set_reg('sp',frame)
+    resumed=R.resume_round(step.continuation,step.match)
+    assert type(resumed) is R.RoundStep, resumed
+    return {'status':step.status,'normal_match':True,'no_autopick':not hasattr(step.match,'team_choices'),'invalid_resume_pure':True,'denials':True,
+            'wrong_frame_refused':True,'resumed_after_denials':True}
 
 
 def _fixtures():
@@ -168,6 +182,7 @@ class MatchEntry(unittest.TestCase):
         image=_fixtures().image()
         result=call_in_pypy('test_route_sealed','_entry_report',args=(image.state(image.tables),to_record(image.tables)))
         self.assertTrue(result['normal_match']);self.assertTrue(result['no_autopick']);self.assertTrue(result['invalid_resume_pure'])
+        self.assertTrue(result['wrong_frame_refused']);self.assertTrue(result['resumed_after_denials'])
 
 
 def _boundary_report(state,table_record,repeat):
