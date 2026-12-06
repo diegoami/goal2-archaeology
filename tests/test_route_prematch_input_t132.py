@@ -389,5 +389,121 @@ class Driven(unittest.TestCase):
         m2._flush()                                         # no GuestError: the baseline takes the line-up
 
 
+
+def _drive_to(m, flow):
+    """Drive a configured route-entry Match to its second pre-match decision through one flow
+    ('tactics': toggle element 8; 'swap': the last starter for a bench player of his position)."""
+    def decision():
+        for ev in m.events():
+            if ev.kind == 'decision':
+                return ev.data
+        raise AssertionError('no decision')
+    first = decision()
+    if flow == 'tactics':
+        m.answer(edit_only=True, tactics={8: not bool(first['tactics'] >> 7 & 1)})
+    else:
+        pos = dict((w, c) for w, c in first['positions'])
+        off = first['eleven'][-1]
+        m.answer(edit_only=True, substitutions=[[off, next(w for w in first['bench'] if w and pos.get(w) == pos[off])]])
+    return first, decision()
+
+
+class OriginalArm(unittest.TestCase):
+    """[T132 Done-when 2, #709] from_route_entry's engine/ports/prove passthrough: the same entry
+    on the original under Unicorn, with the constructor's own rules, publishes the same pre-match
+    decision as the port arm."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.image, cls.context, cls.fixture = _fixtures().entry()
+
+    def make(self, **kw):
+        m = Match.from_route_entry(self.image, Fixture(**self.fixture), self.context, **kw)
+        m.configure_route_entry(pre_match_edits=True)
+        return m
+
+    def test_the_original_arm_agrees_with_the_port_arm_at_the_pre_match_decision(self):
+        from original_match.machine import Machine
+        from original_match.port.engine import PortMachine
+        decisions = {}
+        for engine in ('port', 'original'):
+            m = self.make(engine=engine)
+            self.assertIs(type(m.m), PortMachine if engine == 'port' else Machine)
+            self.assertEqual(m.ports is not None, engine == 'port')
+            for ev in m.events():
+                if ev.kind == 'decision':
+                    decisions[engine] = ev.data
+                    break
+        fields = ('context', 'eleven', 'bench', 'positions', 'tactics', 'pool')
+        self.assertEqual({k: decisions['original'][k] for k in fields}, {k: decisions['port'][k] for k in fields})
+
+    def test_the_passthrough_keeps_the_constructors_rules(self):
+        for kw in (dict(engine='unicorn'), dict(engine='port', prove=0), dict(prove_sites=['0791:DEA6']),
+                   dict(engine='original', prove_sites=['0791:DEA6']), dict(engine='original', prove=0),
+                   dict(engine='original', ports=['all'], prove=-1),
+                   dict(engine='original', ports=['all'], prove=1)):           # > 0 needs record_draws
+            with self.subTest(**{k: str(v) for k, v in kw.items()}):
+                with self.assertRaises(ValueError):
+                    Match.from_route_entry(self.image, Fixture(**self.fixture), self.context, **kw)
+        m = Match.from_route_entry(self.image, Fixture(**self.fixture), self.context)
+        self.assertEqual((m.engine, m.opts['engine'], m.prover), ('port', 'port', None))
+        o = Match.from_route_entry(self.image, Fixture(**self.fixture), self.context, engine='original')
+        self.assertEqual((o.engine, 'engine' in o.opts, o.ports, o.prover), ('original', False, None, None))
+        o.configure_route_entry()                           # the same configure discipline holds on it
+
+
+class ArmedBySite(unittest.TestCase):
+    """[designed: owner, 2026-12-05, #738] The Prover armed by site: a call of a routine outside the
+    declared sites runs as its port, unproved, so a key read its port answers itself passes; a
+    declared routine's call is proved, and a key read inside it is still refused."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.image, cls.context, cls.fixture = _fixtures().entry()
+
+    def make(self, sites, ports=('all',)):
+        m = Match.from_route_entry(self.image, Fixture(**self.fixture), self.context, engine='original',
+                                   ports=list(ports), prove=0, prove_sites=sites)
+        m.configure_route_entry(pre_match_edits=True)
+        return m
+
+    def test_sites_must_be_installed_routine_entries(self):
+        from original_match.port import PortError
+        for sites in ([], '0791:DEA6', ['0791:DEAD'], ['0791:DEA6', '9999:0000'], 7):
+            with self.subTest(sites=sites):
+                with self.assertRaises(PortError):
+                    self.make(sites)
+        with self.assertRaises(PortError):                  # installed elsewhere is not enough: in this proof's ports
+            self.make(['1771:1981'], ports=['selection'])
+
+    def test_every_routine_armed_refuses_the_pre_match_menus_own_key_read(self):
+        """The fail-before of the filter: armed everywhere (prove_sites None, the T59 proof), the
+        route entry's port runs proved and the pre-match menu's key read (menu_read_move 214B:1560,
+        its guest call of 08DD returning to 157C) is the port's own: refused, #738."""
+        from original_match.port import PortError
+        m = Match.from_route_entry(self.image, Fixture(**self.fixture), self.context, engine='original',
+                                   ports=['all'], prove=0)
+        m.configure_route_entry(pre_match_edits=True)
+        with self.assertRaisesRegex(PortError, '214B:157C'):
+            _drive_to(m, 'tactics')
+
+    def test_a_key_read_outside_the_sites_passes_unproved_and_inside_an_armed_site_refuses(self):
+        from original_match.port import PortError
+        # 214B:0CF4 (the bit toggle the editor calls at 1771:1A4C) armed: the editor 1771:1981 and
+        # menu_read_move 214B:1560 run unarmed, their key reads pass; the toggle is proved.
+        m = self.make(['214B:0CF4'])
+        first, second = _drive_to(m, 'tactics')
+        self.assertEqual(second['tactics'], first['tactics'] ^ 0x80)
+        summary = m.prover.summary()
+        self.assertEqual(summary['214B:0CF4']['proved'], 1)
+        self.assertGreaterEqual(summary['1771:1981']['unarmed'], 1)
+        self.assertGreaterEqual(summary['214B:1560']['unarmed'], 2)
+        self.assertEqual({a for a, v in summary.items() if v['proved'] or v['nested'] or v['before']}, {'214B:0CF4'})
+        # 1771:1981 armed: the editor's own key read (its 1560 call, 157C) is inside a proved call.
+        m = self.make(['1771:1981'])
+        with self.assertRaisesRegex(PortError, 'a proved port answers a key read itself at 214B:157C'):
+            _drive_to(m, 'tactics')
+
+
 if __name__ == '__main__':
     unittest.main()

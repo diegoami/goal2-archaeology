@@ -322,7 +322,7 @@ class Match:
             self.st["national_roster"]=extended
         self._call(RUN_MATCH, RUN_MATCH_RETURN)
 
-    def _initialize_session(self, fixture, ports, prove):
+    def _initialize_session(self, fixture, ports, prove, prove_sites=None):
         """Shared Python bookkeeping only; caller owns all entry/setup effects."""
         self.st = fresh_state(self._players_now([fixture.first, fixture.second]))
         self._queue = []
@@ -331,20 +331,34 @@ class Match:
         self._names = None
         self._hooks()
         self._install_ports(ports)
-        self._install_proof(prove)
+        self._install_proof(prove, prove_sites)
 
     @classmethod
-    def from_route_entry(cls, image, fixture, context, *, managed=None, timeout_s=600):
+    def from_route_entry(cls, image, fixture, context, *, managed=None, timeout_s=600,
+                         engine='port', ports=None, prove=None, prove_sites=None):
         """Ordinary port Match at an already-prepared F1F6 entry, without setup.
 
         Validates the actual full CPU/far-call/fixture context before creating
         any mutable machine. Manager identities, all memory and RNG are kept.
         Defaults and setup of the normal constructor remain unchanged.
+        engine, ports, prove [T132 Done-when 2, #709]: the constructor's own
+        modes, with its own rules (engine='port' runs ['all'] plus `ports` and
+        refuses a proof; engine='original' runs the original's code under
+        Unicorn, with `ports` if given, and may prove them), so the same entry
+        can be driven on the original as the original-backed control.
+        prove_sites [designed: owner, 2026-12-05, #738]: with prove, the
+        routines armed by site (port/prove.py Prover's `sites`); None arms all.
         """
         from .machine import REGS
         from .port.engine import PortMachine
         if cls is not Match:
             raise ValueError('route entry creates an ordinary Match only')
+        if engine not in ('original', 'port'):
+            raise ValueError('engine: original or port')
+        if engine == 'port' and prove is not None:
+            raise ValueError('engine=port cannot run an inline original proof; compare backends externally')
+        if prove_sites is not None and prove is None:
+            raise ValueError('prove_sites: only with prove')
         if set(context) != set(REGS) or any(type(v) is not int for v in context.values()):
             raise ValueError('route entry requires the complete16-register context')
         if image.build_problems():
@@ -380,15 +394,20 @@ class Match:
         if type(managed) is not int or not 1<=managed<=128 or (humans and managed!=humans[0]):
             raise ValueError('route entry managed country does not match its existing manager')
         self=cls.__new__(cls)
-        self.engine='port';self.timeout_s=timeout_s;self.m=PortMachine(image.memory,image.load)
+        self.engine=engine;self.timeout_s=timeout_s
+        if engine=='port':
+            self.m=PortMachine(image.memory,image.load);ports=['all']+list(ports or ())
+        else:
+            self.m=Machine(image.memory,image.load)
         self.image_header=image.header;self.image_tail=bytes(image.memory[MEM_SIZE:]);self.image_sha256=image.sha256()
         self.tables=getattr(image,'tables',None);self.inputs=[]
         self.fixture_ptr=(segment,offset)
         self.opts={'first':fixture.first,'second':fixture.second,'index':index,'managed':managed,
                    'captain':None,'seed':None,'ticks':False,'record_draws':False,'delay_byte':None,
                    'kind':fixture.kind,'substitutions':None,'engine':'port','tail':False}
+        if engine!='port':del self.opts['engine']   # as the constructor: only the port engine is named
         self.side=(0 if managed==fixture.first else 1) if managed in (fixture.first,fixture.second) else None
-        self._initialize_session(fixture,['all'],None)
+        self._initialize_session(fixture,ports,prove,prove_sites)
         for name,value in regs.items():self.m.set_reg(name,value)
         self.end_lin=self.m.lin(RUN_MATCH_RETURN);self.st['fresh']=True
         if self.m.read(0,MEM_SIZE)!=bytes(data[:MEM_SIZE]) or any(self.m.reg(k)!=v for k,v in regs.items()):
@@ -452,10 +471,13 @@ class Match:
             self._install_draw_recorder()
         self._route_entry_configured = True
 
-    def _install_proof(self, prove):
-        """The proof mode (T59, port/prove.py): the ports' calls from the draw `prove` on, side by side."""
+    def _install_proof(self, prove, sites=None):
+        """The proof mode (T59, port/prove.py): the ports' calls from the draw `prove` on, side by side; `sites`
+        (#738): only the declared routines' calls (Prover's sites)."""
         self.prover = None
         if prove is None:
+            if sites is not None:
+                raise ValueError("prove_sites: only with prove")
             return
         if not self.ports:
             raise ValueError("prove: a proof needs ports")
@@ -465,7 +487,8 @@ class Match:
             raise ValueError("prove: from a draw > 0 needs record_draws")
         from .port.prove import Prover
         self.prover = Prover(self.m, self.ports, armed=lambda: len(self.st["draws"]) >= prove,
-                             where=lambda: f"minute {self.m.rd(MINUTE)}, after draw {len(self.st['draws'])}")
+                             where=lambda: f"minute {self.m.rd(MINUTE)}, after draw {len(self.st['draws'])}",
+                             sites=sites)
 
     def port_frames(self):
         """The port frames waiting on a call of the original's code now, outermost first (port/guest.py): a

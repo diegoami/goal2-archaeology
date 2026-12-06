@@ -1,0 +1,50 @@
+### X=1 experiments/E040-route-fixture-writes/out/T132/arm_by_site_probe.py site tactics 0791:DEA6,0791:EA09,0791:DBFA,1771:1981,1771:4B61
+original_match.port.mem.PortError: a proved port answers a key read itself at 214B:157C: such a port cannot be proved yet
+ERR PortError a proved port answers a key read itself at 214B:157C: such a port cannot be proved yet 2.08774995803833
+{'0791:DBFA': {'proved': 0, 'nested': 0, 'unarmed': 0}, '1771:1981': {'proved': 0, 'nested': 0, 'unarmed': 0}, '1771:4B61': {'proved': 0, 'nested': 0, 'unarmed': 0}, '0791:DEA6': {'proved': 0, 'nested': 0, 'unarmed': 0}, '0791:EA09': {'proved': 0, 'nested': 0, 'unarmed': 0}}
+### X=1 experiments/E040-route-fixture-writes/out/T132/arm_by_site_probe.py site swap 0791:DEA6,0791:EA09,0791:DBFA,1771:1981,1771:4B61
+original_match.port.prove.ProofError: 0791:DEA6 (selection), call #2 from 0791:E672, minute 0, after draw 0: ported call #5 inside: the original's call of 214B:0C57 from 1771:324D returned, the port's run's of 1771:3216 from 0791:2374
+ERR ProofError 0791:DEA6 (selection), call #2 from 0791:E672, minute 0, after draw 0: ported call #5 inside: the original's call of 214B:0C57 from 1771:324D returned, the port's run's of 1771:3216 from 0791:2374 5.190577745437622
+{'0791:DBFA': {'proved': 0, 'nested': 0, 'unarmed': 0}, '1771:1981': {'proved': 0, 'nested': 0, 'unarmed': 0}, '1771:4B61': {'proved': 0, 'nested': 0, 'unarmed': 0}, '0791:DEA6': {'proved': 1, 'nested': 0, 'unarmed': 0}, '0791:EA09': {'proved': 0, 'nested': 0, 'unarmed': 0}}
+### X=1 experiments/E040-route-fixture-writes/out/T132/arm_by_site_probe.py site pool 0791:DEA6,0791:EA09,0791:DBFA,1771:1981,1771:4B61
+original_match.port.prove.ProofError: 0791:DEA6 (selection), call #2 from 0791:E672, minute 0, after draw 0: ported call #5 inside: the original's call of 214B:0C57 from 1771:324D returned, the port's run's of 1771:3216 from 0791:2374
+ERR ProofError 0791:DEA6 (selection), call #2 from 0791:E672, minute 0, after draw 0: ported call #5 inside: the original's call of 214B:0C57 from 1771:324D returned, the port's run's of 1771:3216 from 0791:2374 14.107699871063232
+{'0791:DBFA': {'proved': 0, 'nested': 1, 'unarmed': 0}, '1771:1981': {'proved': 0, 'nested': 0, 'unarmed': 0}, '1771:4B61': {'proved': 0, 'nested': 0, 'unarmed': 0}, '0791:DEA6': {'proved': 1, 'nested': 0, 'unarmed': 0}, '0791:EA09': {'proved': 0, 'nested': 0, 'unarmed': 0}}
+### X=1 experiments/E040-route-fixture-writes/out/T132/arm_by_site_probe.py site swap 0791:EA09
+second pre_match True None [121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 139] 139 6.474134206771851
+original_match.port.prove.ProofError: 0791:EA09 (selection), call #1 from 0791:F067, minute 0, after draw 0: ported call #5 inside: the original's call of 214B:0C57 from 1771:324D returned, the port's run's of 1771:3216 from 0791:EAE9
+ERR ProofError 0791:EA09 (selection), call #1 from 0791:F067, minute 0, after draw 0: ported call #5 inside: the original's call of 214B:0C57 from 1771:324D returned, the port's run's of 1771:3216 from 0791:EAE9 7.2864885330200195
+{'0791:EA09': {'proved': 0, 'nested': 0, 'unarmed': 0}}
+### PORTS=ageing,assistant,attributes,ball,contests,discipline,display,duels,entrypoints,frame,geometry,menus,motion,news,pilot,positioning,postmatch,preplay,quick,rare,real,restarts,route,selection,setup,silent,stages,takers,update experiments/E040-route-fixture-writes/out/T132/arm_by_site_probe.py site swap 0791:DEA6,0791:EA09,0791:DBFA
+original_match.port.prove.ProofError: 0791:DEA6 (selection), call #2 from 0791:E672, minute 0, after draw 0: ported call #585 inside, 0791:1F3C (positioning) from 0791:213D: register DX at its return: the original 0x0000, the port 0x001D
+ERR ProofError 0791:DEA6 (selection), call #2 from 0791:E672, minute 0, after draw 0: ported call #585 inside, 0791:1F3C (positioning) from 0791:213D: register DX at its return: the original 0x0000, the port 0x001D 4.351991891860962
+{'0791:DBFA': {'proved': 0, 'nested': 0, 'unarmed': 0}, '0791:DEA6': {'proved': 1, 'nested': 0, 'unarmed': 0}, '0791:EA09': {'proved': 0, 'nested': 0, 'unarmed': 0}}
+### PORTS=menus experiments/E040-route-fixture-writes/out/T132/arm_by_site_probe.py site tactics 1771:1981
+original_match.port.mem.PortError: a proved port answers a key read itself at 214B:157C: such a port cannot be proved yet
+ERR PortError a proved port answers a key read itself at 214B:157C: such a port cannot be proved yet 0.21471786499023438
+{'1771:1981': {'proved': 0, 'nested': 0, 'unarmed': 0}}
+### PORTS=selection,assistant experiments/E040-route-fixture-writes/out/T132/arm_by_site_probe.py site swap 0791:DEA6,0791:EA09,0791:DBFA
+second pre_match True None [121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 139] 139 0.7960059642791748
+kicked off 1 1.4167373180389404
+{'0791:DEA6': {'proved': 2, 'nested': 0, 'unarmed': 0}, '0791:EA09': {'proved': 1, 'nested': 0, 'unarmed': 0}, '0791:DBFA': {'proved': 0, 'nested': 0, 'unarmed': 0}}
+### PORTS=selection,assistant experiments/E040-route-fixture-writes/out/T132/arm_by_site_probe.py site pool 0791:DEA6,0791:EA09,0791:DBFA
+second pre_match True None [121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 2614] 139 1.7559967041015625
+kicked off 1 2.4174976348876953
+{'0791:DEA6': {'proved': 2, 'nested': 0, 'unarmed': 0}, '0791:EA09': {'proved': 1, 'nested': 0, 'unarmed': 0}, '0791:DBFA': {'proved': 0, 'nested': 1, 'unarmed': 0}}
+### X=1 experiments/E040-route-fixture-writes/out/T132/arm_by_site_probe.py site tactics 214B:0CF4
+second pre_match True None [121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131] 11 3.4910202026367188
+kicked off 1 9.555899858474731
+{'214B:0CF4': {'proved': 1, 'nested': 0, 'unarmed': 0}}
+### X=1 experiments/E040-route-fixture-writes/out/T132/port_vs_original_probe.py tactics
+t 3.9070656299591064
+second memdiff 13 ['0x3c39e', '0x3c39f', '0x3c3a0', '0x3c3a1', '0x3c3a2', '0x3c3a3', '0x3c3a4', '0x3c3a5', '0x3c3a6', '0x3c3a7'] regs eq True {} writes 204647 237249
+minute memdiff 204 ['0x3c5a6', '0x3c5a7', '0x3c5a8', '0x3c5a9', '0x3c5aa', '0x3c5ab', '0x3c5ac', '0x3c5ad', '0x3c5ae', '0x3c5af'] regs eq False {'EBX': (31421, 3329), 'ECX': (4, 65534), 'EDI': (33524, 158), 'EFLAGS': (2, 3), 'ES': (11684, 47104)} writes 458157 717552
+keys eq True 20
+bytewrites 897039 1209511 False
+first diff 18 [(226676, 7), (226677, 0), (226678, 27)] [(247275, 22), (247276, 0), (247277, 180)]
+### X=1 experiments/E040-route-fixture-writes/out/T132/port_vs_original_probe.py none
+t 3.0674679279327393
+minute memdiff 204 ['0x3c5a6', '0x3c5a7', '0x3c5a8', '0x3c5a9', '0x3c5aa', '0x3c5ab', '0x3c5ac', '0x3c5ad', '0x3c5ae', '0x3c5af'] regs eq False {'EBX': (31421, 3329), 'ECX': (4, 65534), 'EDI': (33524, 158), 'EFLAGS': (2, 3), 'ES': (11684, 47104)} writes 248116 489650
+keys eq True 2
+bytewrites 575808 880218 False
+first diff 18 [(226676, 7), (226677, 0), (226678, 27)] [(247275, 22), (247276, 0), (247277, 180)]
