@@ -389,5 +389,367 @@ class Driven(unittest.TestCase):
         m2._flush()                                         # no GuestError: the baseline takes the line-up
 
 
+
+def _drive_to(m, flow):
+    """Drive a configured route-entry Match to its second pre-match decision through one flow
+    ('tactics': toggle element 8; 'swap': the last starter for a bench player of his position)."""
+    def decision():
+        for ev in m.events():
+            if ev.kind == 'decision':
+                return ev.data
+        raise AssertionError('no decision')
+    first = decision()
+    if flow == 'tactics':
+        m.answer(edit_only=True, tactics={8: not bool(first['tactics'] >> 7 & 1)})
+    else:
+        pos = dict((w, c) for w, c in first['positions'])
+        off = first['eleven'][-1]
+        m.answer(edit_only=True, substitutions=[[off, next(w for w in first['bench'] if w and pos.get(w) == pos[off])]])
+    return first, decision()
+
+
+class OriginalArm(unittest.TestCase):
+    """[T132 Done-when 2, #709] from_route_entry's engine/ports/prove passthrough: the same entry
+    on the original under Unicorn, with the constructor's own rules, publishes the same pre-match
+    decision as the port arm."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.image, cls.context, cls.fixture = _fixtures().entry()
+
+    def make(self, **kw):
+        m = Match.from_route_entry(self.image, Fixture(**self.fixture), self.context, **kw)
+        m.configure_route_entry(pre_match_edits=True)
+        return m
+
+    def test_the_original_arm_agrees_with_the_port_arm_at_the_pre_match_decision(self):
+        from original_match.machine import Machine
+        from original_match.port.engine import PortMachine
+        decisions = {}
+        for engine in ('port', 'original'):
+            m = self.make(engine=engine)
+            self.assertIs(type(m.m), PortMachine if engine == 'port' else Machine)
+            self.assertEqual(m.ports is not None, engine == 'port')
+            for ev in m.events():
+                if ev.kind == 'decision':
+                    decisions[engine] = ev.data
+                    break
+        fields = ('context', 'eleven', 'bench', 'positions', 'tactics', 'pool')
+        self.assertEqual({k: decisions['original'][k] for k in fields}, {k: decisions['port'][k] for k in fields})
+
+    def test_the_passthrough_keeps_the_constructors_rules(self):
+        for kw in (dict(engine='unicorn'), dict(engine='port', prove=0), dict(prove_sites=['0791:DEA6']),
+                   dict(engine='original', prove_sites=['0791:DEA6']), dict(engine='original', prove=0),
+                   dict(engine='original', ports=['all'], prove=-1),
+                   dict(engine='original', ports=['all'], prove=1)):           # > 0 needs record_draws
+            with self.subTest(**{k: str(v) for k, v in kw.items()}):
+                with self.assertRaises(ValueError):
+                    Match.from_route_entry(self.image, Fixture(**self.fixture), self.context, **kw)
+        m = Match.from_route_entry(self.image, Fixture(**self.fixture), self.context)
+        self.assertEqual((m.engine, m.opts['engine'], m.prover), ('port', 'port', None))
+        o = Match.from_route_entry(self.image, Fixture(**self.fixture), self.context, engine='original')
+        self.assertEqual((o.engine, 'engine' in o.opts, o.ports, o.prover), ('original', False, None, None))
+        o.configure_route_entry()                           # the same configure discipline holds on it
+
+
+class ArmedBySite(unittest.TestCase):
+    """[designed: owner, 2026-12-05, #738] The Prover armed by site: a call of a routine outside the
+    declared sites runs as its port, unproved, so a key read its port answers itself passes; a
+    declared routine's call is proved, and a key read inside it is still refused."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.image, cls.context, cls.fixture = _fixtures().entry()
+
+    def make(self, sites, ports=('all',)):
+        m = Match.from_route_entry(self.image, Fixture(**self.fixture), self.context, engine='original',
+                                   ports=list(ports), prove=0, prove_sites=sites)
+        m.configure_route_entry(pre_match_edits=True)
+        return m
+
+    def test_sites_must_be_installed_routine_entries(self):
+        from original_match.port import PortError
+        for sites in ([], '0791:DEA6', ['0791:DEAD'], ['0791:DEA6', '9999:0000'], 7):
+            with self.subTest(sites=sites):
+                with self.assertRaises(PortError):
+                    self.make(sites)
+        with self.assertRaises(PortError):                  # installed elsewhere is not enough: in this proof's ports
+            self.make(['1771:1981'], ports=['selection'])
+
+    def test_every_routine_armed_refuses_the_pre_match_menus_own_key_read(self):
+        """The fail-before of the filter: armed everywhere (prove_sites None, the T59 proof), the
+        route entry's port runs proved and the pre-match menu's key read (menu_read_move 214B:1560,
+        its guest call of 08DD returning to 157C) is the port's own: refused, #738."""
+        from original_match.port import PortError
+        m = Match.from_route_entry(self.image, Fixture(**self.fixture), self.context, engine='original',
+                                   ports=['all'], prove=0)
+        m.configure_route_entry(pre_match_edits=True)
+        with self.assertRaisesRegex(PortError, '214B:157C'):
+            _drive_to(m, 'tactics')
+
+    def test_a_key_read_outside_the_sites_passes_unproved_and_inside_an_armed_site_refuses(self):
+        from original_match.port import PortError
+        # 214B:0CF4 (the bit toggle the editor calls at 1771:1A4C) armed: the editor 1771:1981 and
+        # menu_read_move 214B:1560 run unarmed, their key reads pass; the toggle is proved.
+        m = self.make(['214B:0CF4'])
+        first, second = _drive_to(m, 'tactics')
+        self.assertEqual(second['tactics'], first['tactics'] ^ 0x80)
+        summary = m.prover.summary()
+        self.assertEqual(summary['214B:0CF4']['proved'], 1)
+        self.assertGreaterEqual(summary['1771:1981']['unarmed'], 1)
+        self.assertGreaterEqual(summary['214B:1560']['unarmed'], 2)
+        self.assertEqual({a for a, v in summary.items() if v['proved'] or v['nested'] or v['before']}, {'214B:0CF4'})
+        # 1771:1981 armed: the editor's own key read (its 1560 call, 157C) is inside a proved call.
+        m = self.make(['1771:1981'])
+        with self.assertRaisesRegex(PortError, 'a proved port answers a key read itself at 214B:157C'):
+            _drive_to(m, 'tactics')
+
+
+
+# [designed: owner, 2026-12-05 and 2026-12-07, #738; T132 Done-when 2 as amended] The proved arm installs only
+# the ports whose armed calls the Prover can compare today: selection (DEA6, EA09, the SELECT TEAM screen) and
+# assistant (DBFA), armed at DEA6/EA09/DBFA; with every module, DEA6/EA09 fail on kit limits #740 (3216's port
+# inlines 0C57) and #741 (1F3C's DX). The tactics toggle is armed at 214B:0CF4 (runtime), the bit toggle the editor
+# makes at 1771:1A47: 1771:1981 reads its own key through 214B:1560 (call 0x8dd at 214B:1579, return 157C) and
+# cannot be armed. Everything else runs as the original's code under Unicorn in both arms.
+PROVEN_SELECT = dict(ports=['selection', 'assistant'], sites=['0791:DEA6', '0791:EA09', '0791:DBFA'])
+PROVEN_TACTICS = dict(ports=['runtime'], sites=['214B:0CF4'])
+PROVEN_FLOWS = {
+    'two_swaps': PROVEN_SELECT,     # two consumer (outgoing, incoming) pairs within the twenty, in one answer
+    'pool': PROVEN_SELECT,          # a squad<->pool exchange (F011's made pool; DBFA asked)
+    'tactics': PROVEN_TACTICS,      # team tactic element 8 toggled before kick-off
+    'none': PROVEN_SELECT,          # the no-input default: an unconfigured entry plays the menu unseen
+}
+# The proved calls each flow must make by its decision (DEA6: two per swap, the mark and the completion; DBFA
+# asked once by the pool pane's Enter, nested in DEA6; EA09 at the default's Play) and, for the edit flows, by
+# the kick-off after it (EA09 at Play).
+PROVEN_COUNTS = {
+    'two_swaps': ({'0791:DEA6': (4, 0)}, {'0791:EA09': (1, 0)}),
+    'pool': ({'0791:DEA6': (2, 0), '0791:DBFA': (0, 1)}, {'0791:EA09': (1, 0)}),
+    'tactics': ({'214B:0CF4': (1, 0)}, None),
+    'none': ({'0791:EA09': (1, 0)}, None),
+}
+
+
+def _proven_drive(image, context, fixture, flow, proved, ports=None):
+    """One flow from the sealed entry to the decision after it, on the proved arm (proved=True) or the original
+    (engine='original', no ports). Returns the key sequence, the complete memory and ALL16 there, the decision."""
+    from original_match.machine import MEM_SIZE, REGS
+    kw = dict(engine='original')
+    if proved:
+        kw.update(ports=list(ports or PROVEN_FLOWS[flow]['ports']), prove=0,
+                  prove_sites=list(PROVEN_FLOWS[flow]['sites']))
+    m = Match.from_route_entry(image, Fixture(**fixture), context, **kw)
+    m.configure_route_entry(pre_match_edits=flow != 'none')
+    keys, read = [], m._key_for
+
+    def key(site):
+        value = read(site)
+        if value is not None:
+            keys.append([site, value])
+        return value
+    m._key_for = key
+
+    def decision():
+        for ev in m.events():
+            if ev.kind == 'decision':
+                return ev.data
+        raise AssertionError(f'{flow}: no decision')
+    d = decision()
+    answer = None
+    if flow != 'none':
+        pos = dict((w, c) for w, c in d['positions'])
+        if flow == 'tactics':
+            answer = dict(tactics={8: not bool(d['tactics'] >> 7 & 1)})
+        elif flow == 'two_swaps':
+            pairs, used = [], set()
+            for off in reversed(d['eleven']):
+                on = next((w for w in d['bench'] if w and w not in used and pos.get(w) == pos[off]), None)
+                if on is not None:
+                    pairs.append([off, on]); used.add(on)
+                if len(pairs) == 2:
+                    break
+            answer = dict(substitutions=pairs)
+        else:
+            off = d['eleven'][-1]
+            answer = dict(substitutions=[[off, next(w for w in d['pool'] if m._player(w, PLAYER_POSITION) == pos[off])]])
+        m.answer(edit_only=True, **answer)
+        d = decision()
+    record = dict(flow=flow, arm='proved' if proved else 'original', answer=answer, keys=[list(k) for k in keys],
+                  memory=m.m.read(0, MEM_SIZE), regs={k: m.m.reg(k) for k in REGS},
+                  decision={k: d.get(k) for k in ('context', 'edited', 'refused', 'eleven', 'bench', 'pool',
+                                                  'positions', 'tactics')})
+    if proved:
+        record['summary_at_decision'] = m.prover.summary()
+        if PROVEN_COUNTS[flow][1] is not None:          # on to the kick-off: EA09's proved call at Play
+            m.answer()
+            for ev in m.events():
+                if ev.kind == 'minute':
+                    break
+            record['summary_at_kickoff'] = m.prover.summary()
+    return record
+
+
+def _proven_excluded(regs):
+    """[designed: T132 Done-when 2] The one declared exclusion: the stack segment below SP at the decision, the
+    linear range [SS*16, SS*16 + SP). The guest's live frames are at SP and above; what lies below SP was written by
+    calls that have returned (or never), and nothing reads it before writing it again (a push writes before SP moves
+    onto it; the decision stops at a kit site, not inside a routine's frame)."""
+    base = regs['SS'] * 16
+    return base, base + (regs['ESP'] & 0xFFFF)
+
+
+def _proven_compare(records):
+    """The four-flow comparison: every flow present on both arms; per flow, the key sequence, ALL16 and the complete
+    memory outside the declared exclusion equal, the decision equal, and the proved arm's per-call proofs (ordered
+    writes inside the Prover's boundary) counted as PROVEN_COUNTS says. Returns {flow: facts}; raises on the first
+    difference."""
+    out = {}
+    if set(records) != set(PROVEN_FLOWS):
+        raise AssertionError(f'flows {sorted(records)} are not the four {sorted(PROVEN_FLOWS)}')
+    for flow, (original, proved) in records.items():
+        if (original['flow'], original['arm'], proved['flow'], proved['arm']) != (flow, 'original', flow, 'proved'):
+            raise AssertionError(f'{flow}: the arms are not original and proved of this flow')
+        if not original['keys'] or original['keys'] != proved['keys']:
+            raise AssertionError(f'{flow}: the key sequences differ (or are empty)')
+        if original['regs'] != proved['regs']:
+            raise AssertionError(f'{flow}: ALL16 at the decision differs')
+        if original['decision'] != proved['decision']:
+            raise AssertionError(f'{flow}: the decision after the flow differs')
+        lo, hi = _proven_excluded(original['regs'])
+        a, b = original['memory'], proved['memory']
+        if len(a) != len(b) or a[:lo] != b[:lo] or a[hi:] != b[hi:]:
+            first = next(i for i in range(min(len(a), len(b))) if a[i] != b[i] and not lo <= i < hi)
+            raise AssertionError(f'{flow}: memory differs outside the excluded stack at linear 0x{first:05X}')
+        for summary, want in ((proved.get('summary_at_decision'), PROVEN_COUNTS[flow][0]),
+                              (proved.get('summary_at_kickoff'), PROVEN_COUNTS[flow][1])):
+            if want is None:
+                continue
+            got = {a: (summary[a]['proved'], summary[a]['nested']) for a in want} if summary else None
+            if got != want:
+                raise AssertionError(f'{flow}: proved/nested calls {got}, expected {want}')
+        out[flow] = dict(keys=len(original['keys']), excluded=[lo, hi],
+                         excluded_bytes_differing=sum(a[i] != b[i] for i in range(lo, hi)),
+                         full_memory_equal=a == b, decision_context=original['decision']['context'])
+    return out
+
+
+class Proven(unittest.TestCase):
+    """[T132 Done-when 2, amended 2026-12-07] The original-backed control under the Prover armed by site, for the
+    four flows; an immutable receipt (out/T132/proven-*.json) binds the original image, the port sources, the
+    fixtures and this test's source, and keeps a failure as it came."""
+
+    @classmethod
+    def setUpClass(cls):
+        import copy, hashlib, json, os, time
+        root = Path(__file__).resolve().parents[1]
+        cls.image, cls.context, cls.fixture = _fixtures().entry()
+        cls.records, errors = {}, {}
+        for flow in PROVEN_FLOWS:
+            try:
+                cls.records[flow] = (_proven_drive(cls.image, cls.context, cls.fixture, flow, False),
+                                     _proven_drive(cls.image, cls.context, cls.fixture, flow, True))
+            except Exception as error:                  # kept in the receipt, then failed by the test
+                errors[flow] = f'{type(error).__name__}: {error}'
+        try:
+            cls.result, cls.failure = _proven_compare(cls.records), None
+        except AssertionError as error:
+            cls.result, cls.failure = None, str(error)
+        cls.errors = errors
+
+        def sha(path):
+            return hashlib.sha256(path.read_bytes()).hexdigest()
+        fixtures_py = root / 'experiments/E040-route-fixture-writes/out/T123/fixtures.py'
+        receipt = dict(
+            schema='t132-proven/1', task='T132 Done-when 2 (#709; #738 option A, 2026-12-07; kit limits #740, #741)',
+            passed=cls.failure is None and not errors, failure=cls.failure, errors=errors, flows=cls.result,
+            arms=dict(original="Match.from_route_entry(engine='original'): the original's code under Unicorn, no ports",
+                      proved={f: dict(engine='original', **v) for f, v in PROVEN_FLOWS.items()}),
+            exclusion='the stack segment below SP at the decision: linear [SS*16, SS*16+SP)',
+            per_flow={f: dict(answer=o['answer'], keys_sha256=hashlib.sha256(json.dumps(o['keys']).encode()).hexdigest(),
+                              key_count=len(o['keys']), regs=o['regs'],
+                              original_memory_sha256=hashlib.sha256(o['memory']).hexdigest(),
+                              proved_memory_sha256=hashlib.sha256(p['memory']).hexdigest(),
+                              keys_equal=o['keys'] == p['keys'], decision=o['decision'],
+                              summary_at_decision={a: v for a, v in p.get('summary_at_decision', {}).items()
+                                                   if v['proved'] or v['nested']},
+                              summary_at_kickoff={a: v for a, v in (p.get('summary_at_kickoff') or {}).items()
+                                                  if v['proved'] or v['nested']})
+                      for f, (o, p) in cls.records.items()},
+            original=dict(entry_image_sha256=cls.image.sha256(), fixture=cls.fixture,
+                          context=cls.context),
+            fixtures={str(fixtures_py.relative_to(root)): sha(fixtures_py)},
+            port={str(q.relative_to(root)): sha(q) for q in sorted((root / 'runtime/original_match').rglob('*.py'))},
+            source={str(Path(__file__).resolve().relative_to(root)): sha(Path(__file__).resolve())},
+            implementation=sys.implementation.name)
+        stamp = time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
+        cls.receipt_path = root / 'experiments/E040-route-fixture-writes/out/T132' / f'proven-{stamp}-{os.getpid()}.json'
+        with cls.receipt_path.open('x') as f:
+            json.dump(receipt, f, indent=1, sort_keys=True, default=str)
+            f.write('\n')
+        cls.copy = copy
+
+    def test_the_four_flows_agree_with_the_original_under_the_armed_prover(self):
+        self.assertEqual(self.errors, {})
+        self.assertIsNone(self.failure)
+        self.assertEqual(set(self.result), set(PROVEN_FLOWS))
+        two = self.records['two_swaps'][0]['decision']
+        self.assertEqual(len(self.records['two_swaps'][0]['answer']['substitutions']), 2)
+        for off, on in self.records['two_swaps'][0]['answer']['substitutions']:
+            self.assertTrue(on in two['eleven'] and off not in two['eleven'])
+        (off, on), = self.records['pool'][0]['answer']['substitutions']
+        self.assertTrue(on in self.records['pool'][0]['decision']['eleven'] and off in self.records['pool'][0]['decision']['pool'])
+        self.assertEqual(self.records['tactics'][0]['decision']['tactics'] ^ 0x80, self.records['none'][0]['decision']['tactics'])
+        self.assertEqual([self.result[f]['decision_context'] for f in PROVEN_FLOWS],
+                         ['pre_match', 'pre_match', 'pre_match', 'half_time'])
+
+    def test_sensitive_controls_fail(self):
+        records = self.records
+        omitted = {f: r for f, r in records.items() if f != 'pool'}
+        with self.assertRaisesRegex(AssertionError, 'not the four'):
+            _proven_compare(omitted)
+        for flow in PROVEN_FLOWS:
+            with self.subTest(flow=flow):
+                original, proved = records[flow]
+                lo, hi = _proven_excluded(original['regs'])
+                for at in (lo - 1, hi, self.image.DS * 16 + 0x0C1B):       # either side of the exclusion, a DS byte
+                    corrupt = bytearray(proved['memory']); corrupt[at] ^= 0xFF
+                    with self.assertRaisesRegex(AssertionError, f'outside the excluded stack at linear 0x{at:05X}'):
+                        _proven_compare(dict(records, **{flow: (original, dict(proved, memory=bytes(corrupt)))}))
+                keys = self.copy.deepcopy(proved['keys']); keys[-1][1] ^= 1
+                with self.assertRaisesRegex(AssertionError, 'key sequences differ'):
+                    _proven_compare(dict(records, **{flow: (original, dict(proved, keys=keys))}))
+                with self.assertRaisesRegex(AssertionError, 'key sequences differ'):
+                    _proven_compare(dict(records, **{flow: (original, dict(proved, keys=proved['keys'][:-1]))}))
+                summary = self.copy.deepcopy(proved['summary_at_decision'])
+                site = next(iter(PROVEN_COUNTS[flow][0]))
+                summary[site]['proved'] += 1
+                with self.assertRaisesRegex(AssertionError, 'proved/nested calls'):
+                    _proven_compare(dict(records, **{flow: (original, dict(proved, summary_at_decision=summary))}))
+        # The declared exclusion is the only tolerance, and the run did not need it: the memory is equal throughout.
+        self.assertTrue(all(v['full_memory_equal'] and v['excluded_bytes_differing'] == 0 for v in self.result.values()))
+
+    def test_the_armed_proof_catches_a_wrong_port_at_each_select_site(self):
+        """The per-call boundary bites: a seeded port defect at DEA6 (the swap) or at its pool gate (DBFA's call)
+        raises ProofError in the flows that reach it."""
+        from original_match.port.prove import ProofError
+        for flow, variant in (('two_swaps', 'squad-mark-clear-omitted'), ('two_swaps', 'squad-word-swap-omitted'),
+                              ('pool', 'pool-gate-omitted')):
+            with self.subTest(flow=flow, variant=variant):
+                with self.assertRaisesRegex(ProofError, '0791:DEA6'):
+                    _proven_drive(self.image, self.context, self.fixture, flow, True,
+                                  ports=[f'selection.{variant}', 'assistant'])
+
+    def test_the_receipt_is_written_once_and_binds_its_inputs(self):
+        import json
+        receipt = json.loads(self.receipt_path.read_text())
+        self.assertTrue(receipt['passed'])
+        self.assertIn('runtime/original_match/port/prove.py', receipt['port'])
+        self.assertIn('tests/test_route_prematch_input_t132.py', receipt['source'])
+        self.assertEqual(receipt['original']['entry_image_sha256'], self.image.sha256())
+        with self.assertRaises(FileExistsError):
+            self.receipt_path.open('x')
+
+
 if __name__ == '__main__':
     unittest.main()
