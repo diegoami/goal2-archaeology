@@ -1,0 +1,124 @@
+{
+ "argv": [
+  "diff",
+  ".cache/e041/menu-1990.json",
+  "--presses",
+  "6",
+  "--out",
+  "experiments/E041-new-game-port/out/diff-1990.json"
+ ],
+ "menu": {
+  "ss": 14453,
+  "sp": 16106,
+  "stop": "keys done",
+  "date": "1990-10-04",
+  "time": "10:00:59.89"
+ },
+ "presses": [
+  {
+   "press": 1,
+   "statuses": [
+    "complete",
+    "complete"
+   ],
+   "memory_differing": 28950,
+   "by_region": {
+    "leftovers": 2,
+    "stack": 180,
+    "screen": 28768
+   },
+   "other_ranges": [],
+   "leftovers_differing": [
+    "DS:7C3C",
+    "DS:7C3D"
+   ],
+   "initialised_equal": true,
+   "code_data_equal": true
+  },
+  {
+   "press": 2,
+   "statuses": [
+    "complete",
+    "complete"
+   ],
+   "memory_differing": 28873,
+   "by_region": {
+    "leftovers": 2,
+    "stack": 103,
+    "screen": 28768
+   },
+   "other_ranges": [],
+   "leftovers_differing": [
+    "DS:7C3C",
+    "DS:7C3D"
+   ],
+   "initialised_equal": true,
+   "code_data_equal": true
+  },
+  {
+   "press": 3,
+   "statuses": [
+    "complete",
+    "complete"
+   ],
+   "memory_differing": 28873,
+   "by_region": {
+    "leftovers": 2,
+    "stack": 103,
+    "screen": 28768
+   },
+   "other_ranges": [],
+   "leftovers_differing": [
+    "DS:7C3C",
+    "DS:7C3D"
+   ],
+   "initialised_equal": true,
+   "code_data_equal": true
+  },
+  {
+   "press": 4,
+   "statuses": [
+    "complete",
+    "complete"
+   ],
+   "memory_differing": 28873,
+   "by_region": {
+    "leftovers": 2,
+    "stack": 103,
+    "screen": 28768
+   },
+   "other_ranges": [],
+   "leftovers_differing": [
+    "DS:7C3C",
+    "DS:7C3D"
+   ],
+   "initialised_equal": true,
+   "code_data_equal": true
+  },
+  {
+   "press": 5,
+   "statuses": [
+    "complete",
+    "complete"
+   ],
+   "memory_differing": 28870,
+   "by_region": {
+    "leftovers": 2,
+    "stack": 100,
+    "screen": 28768
+   },
+   "other_ranges": [],
+   "leftovers_differing": [
+    "DS:7C3C",
+    "DS:7C3D"
+   ],
+   "initialised_equal": true,
+   "code_data_equal": true
+  },
+  {
+   "press": 6,
+   "stopped": "the original refuses goal2's eleven: Denmark has an ineligible player in the first team",
+   "side": 0
+  }
+ ]
+}

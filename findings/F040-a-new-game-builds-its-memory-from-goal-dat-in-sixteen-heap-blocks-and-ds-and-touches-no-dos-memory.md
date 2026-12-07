@@ -79,10 +79,22 @@
   runs reads one before writing it: the routines that reference DS:7B7E..85xx are the match engine's (`0791`,
   `000E`; `datarefs.tsv`), which suggests the match initialises them, but that is not yet shown.
 
-## Open (T143a continues)
+- **The sealed port never touches DOS memory, and what it reads unwritten does not reach the game.** Through one
+  sealed round from the menu (`play_action`, a match consumed to its end), with every access to PortMachine's memory
+  recorded, the port neither reads nor writes the IVT, the BIOS data area, DOS, the PSP, the VGA planes or the ROMs.
+  It reads before writing the whole text screen (a 4,000-byte save), 66 bytes of dead stack below the menu's SP 3EEA,
+  and 109 bytes of DS:7B70..8655. measured:experiments/E041-new-game-port/out/rbw-1990-p1.json Played again from the
+  same menu with DS:7B70..8655 (but for DS:7C16..7C29 and 8336..8337, which the new game writes), the stack below
+  SP and the text screen set to zero, the states after each press differ only inside those three regions: the word
+  DS:7C3C..7C3D (never written by the presses), the dead stack, and the screen's undrawn pages. Every other byte of
+  memory, the initialised bytes and the code-data bytes are equal, press after press: six presses from DOS 1992,
+  five from DOS 1990 (the sixth stops at the original's refusal of Denmark's eleven, which the season proofs
+  repair). measured:experiments/E041-new-game-port/out/diff-1992.json, diff-1990.json So a port may leave the LZEXE
+  leftovers, the dead stack and the screen zero, and need carry no byte of GOAL.EXE beyond the vendored tables.
+  The presses do not reach every routine of a season, so this holds for what they ran: T143d's longer comparison
+  is the wider check.
 
-- Read-before-write over DS:7B70..8655 and the stack: from the menu, through presses of the Play action, does any
-  read of a leftover byte precede a write to it? This decides whether the port may leave them zero.
+## Open (T143a continues)
 
 - The start-up before the date call: the 2,864 nonzero bytes of DS:7B70 up to SS:0000 that the date-call state
   already holds (System `23E4:0000`, CRT `2382:0000` and `214B:206A` above), and whether the port reads DS:A9FF.

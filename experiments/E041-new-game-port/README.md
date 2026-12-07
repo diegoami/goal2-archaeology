@@ -78,3 +78,6 @@ game writes), the stack below the menu's SP and the text screen zeroed, and comp
   five presses with the same result as 1992, then at press 6 the original refuses Denmark's eleven (an ineligible
   player, the refusal the T170 season proofs repair) and the run ended without writing its JSON. `rbw.py diff` now
   writes after each press and stops at a refusal; `out/diff-1990.json` and `.log` are its rerun.
+- `out/diff-1990.json`, `out/diff-1990.log` (the rerun): presses 1..5 as in 1992 (`other_ranges` empty, initialised
+  and code-data equal); the two differing bytes of DS:7B70..8655 are DS:7C3C..7C3D on every press, a word the
+  presses never write; press 6 stops at the original's refusal of Denmark's eleven.
