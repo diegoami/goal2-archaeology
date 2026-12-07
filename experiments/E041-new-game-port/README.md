@@ -25,3 +25,23 @@ Copied from the task's contract when the experiment is created. After the first 
   Bytes differing: 1990 module 10, DS:7B70.. 8708, heap 78075, screen 3199; 1992 module 10, DS 8693, heap 77651,
   screen 3097. **None** in the IVT, the BIOS data area, DOS or the PSP. The module's ten are DS:7966, 7968, 7B44,
   7B46..7B47, 7B62..7B65 (the two RNG words), 7B68.
+
+## Amendment 1 (2026-12-07, after the first records)
+
+The first records' region "ds-bss" ran to DS:FFFF, which overlaps the stack segment: at the date call SS = 3875
+(load + 0x3052) and SP = 3DDA, so DS:E434..FCB0 is Turbo Pascal's 16 KB stack (SS:0000..3FFF) and the heap after
+it, not DS data (no static reference falls there: `datarefs.tsv` lists none in DS:E434..FCB0). `writeset.py` now
+labels by SS: "ds-bss" is DS:7B70 up to SS:0000, "stack" SS:0000..3FFF, "heap" from SS:4000 to A0000. The first
+records stay as they were; the relabelled runs are `out/writeset-<year>-v2.json`.
+
+## Records, continued
+
+- 2026-12-07, at the relabelling: `out/writeset-1990-v2.json`, `out/writeset-1992-v2.json`: SS 3875 on both. 1990
+  ds-bss 3292, stack 5416, heap 78075, screen 3199, module 10; 1992 ds-bss 3293, stack 5400, heap 77651, screen 3097,
+  module 10.
+- `out/objects-1990.json`: the first `objects.py`, which scanned DS for heap-looking pointers; ordinary data matched,
+  so its object list is not a heap map (kept, not cited).
+- `out/objects-1990-v2.json`, `out/objects-1992-v2.json`: the sixteen blocks `u2139_alloc_arrays` (2139:0000) asks
+  `214B:0A62` for, at their pointers' values at the menu, laid out one after another from 3E69:0000 with normalised
+  pointers. **Every changed heap byte is inside one of them** (`changed_outside_blocks` 0 on both dates). The
+  first block starts 0x1F40 bytes above SS:4000 (3C750): an earlier allocation, before 2139:0000, to be read.

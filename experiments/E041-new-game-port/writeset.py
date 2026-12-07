@@ -7,7 +7,8 @@ The oracle is E039's `DateTrace` (experiments/E039-start-year/trace.py) with its
 original under Unicorn from 235C:0071 (the DOS date call) through the title and the one-manager new game to the first
 manager menu. Every linear byte of the guest's first 1 MiB + 64 KiB that differs between the start and the end is
 listed as maximal ranges, each labelled by where it lies relative to the program's load segment: below the load
-(the PSP and DOS), the load module (GOAL.EXE's code and DS:0000..7B6F), DS:7B70..FFFF, the heap above DS, the colour
+(the PSP and DOS), the load module (GOAL.EXE's code and DS:0000..7B6F), DS:7B70 up to the stack segment, the
+stack (SS:0000..3FFF), the heap above it, the colour
 text screen B8000..BFFFF, the BIOS data area 400..4FF, the IVT 0..3FF. `--check F040.json` (T143a Done-when 1)
 reports the bytes outside a list of ranges."""
 import argparse
@@ -33,26 +34,32 @@ KEY_POLLS = "214B:0DB9"
 SIZE = 0x110000
 
 
-def region(addr, load):
-    from runtime.original_match.port.tables import MODULE_SIZE, DS_PARAGRAPH
-    module, ds = load * 16, (load + DS_PARAGRAPH) * 16
+STACK = 0x4000      # [measured: E041, the date-call state] SS = load + 0x3052, SP 3DDA: Turbo Pascal's 16 KB stack
+
+
+def region(addr, load, ss):
+    """[measured: E041] DS:7B70 up to the stack segment is the program's uninitialised data; SS:0000..3FFF the
+    stack; the heap from SS:4000 to A0000."""
+    from runtime.original_match.port.tables import MODULE_SIZE
+    module = load * 16
     if addr < 0x400: return "ivt"
     if addr < 0x500: return "bios"
     if addr < module: return "dos-psp"
     if addr < module + MODULE_SIZE: return "module"
-    if addr < ds + 0x10000: return "ds-bss"
-    if 0xB8000 <= addr < 0xC0000: return "screen"
+    if addr < ss * 16: return "ds-bss"
+    if addr < ss * 16 + STACK: return "stack"
     if addr < 0xA0000: return "heap"
+    if 0xB8000 <= addr < 0xC0000: return "screen"
     return "upper"
 
 
-def ranges(before, after, load):
+def ranges(before, after, load, ss):
     out, start = [], None
     for i in range(SIZE + 1):
         diff = i < SIZE and before[i] != after[i]
         if diff and start is None: start = i
         if not diff and start is not None:
-            out.append([start, i, region(start, load)]); start = None
+            out.append([start, i, region(start, load, ss)]); start = None
     return out
 
 
@@ -61,9 +68,9 @@ def run(state, date, time, keys=KEYS):
     t = E039.DateTrace(Path(state).read_bytes(), [int(k, 16) for k in keys.split(",")],
                        tuple(int(x) for x in hms.split(":")), tuple(int(x) for x in date.split("-")),
                        key_polls=[KEY_POLLS], hundredths=int(hh or 0))
-    before = bytes(t.mu.mem_read(0, SIZE))
+    before, ss = bytes(t.mu.mem_read(0, SIZE)), t.r("SS")
     t.run()
-    return t, before, bytes(t.mu.mem_read(0, SIZE))
+    return t, before, bytes(t.mu.mem_read(0, SIZE)), ss
 
 
 def main(argv=None):
@@ -75,12 +82,12 @@ def main(argv=None):
     ap.add_argument("--out")
     ap.add_argument("--check")
     a = ap.parse_args(argv)
-    t, before, after = run(a.savestate, a.date, a.time)
+    t, before, after, ss = run(a.savestate, a.date, a.time)
     load = find_load_segment(bytearray(after))
-    found = ranges(before, after, load)
+    found = ranges(before, after, load, ss)
     by = {}
     for s, e, r in found: by[r] = by.get(r, 0) + e - s
-    result = {"argv": list(sys.argv[1:] if argv is None else argv), "stop": t.stop, "load": f"{load:04X}",
+    result = {"argv": list(sys.argv[1:] if argv is None else argv), "stop": t.stop, "load": f"{load:04X}", "ss": f"{ss:04X}",
               "bytes_by_region": by, "ranges": [[f"{s:05X}", f"{e:05X}", r] for s, e, r in found]}
     print(json.dumps({k: v for k, v in result.items() if k != "ranges"}), len(found), "ranges")
     if a.check:

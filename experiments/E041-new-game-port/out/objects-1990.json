@@ -1,0 +1,3692 @@
+{
+ "argv": [
+  "/home/user/goal2/.cache/e039-r0005-date-call.sav",
+  "--date",
+  "1990-10-04",
+  "--out",
+  "experiments/E041-new-game-port/out/objects-1990.json"
+ ],
+ "stop": "keys done",
+ "load": "0823",
+ "ss": "3875",
+ "heap_from": "3C750",
+ "changed_before_first_object": 0,
+ "objects": [
+  {
+   "start": "3C750",
+   "pointers": [
+    "DS:7C1A",
+    "DS:A96E"
+   ],
+   "changed": 0,
+   "extent_to_next": 481
+  },
+  {
+   "start": "3C931",
+   "pointers": [
+    "DS:83F6"
+   ],
+   "changed": 0,
+   "extent_to_next": 478
+  },
+  {
+   "start": "3CB0F",
+   "pointers": [
+    "DS:9D24"
+   ],
+   "changed": 0,
+   "extent_to_next": 27
+  },
+  {
+   "start": "3CB2A",
+   "pointers": [
+    "DS:9C6E"
+   ],
+   "changed": 0,
+   "extent_to_next": 1140
+  },
+  {
+   "start": "3CF9E",
+   "pointers": [
+    "DS:805C"
+   ],
+   "changed": 0,
+   "extent_to_next": 70
+  },
+  {
+   "start": "3CFE4",
+   "pointers": [
+    "DS:82E6"
+   ],
+   "changed": 0,
+   "extent_to_next": 504
+  },
+  {
+   "start": "3D1DC",
+   "pointers": [
+    "DS:851C"
+   ],
+   "changed": 0,
+   "extent_to_next": 1087
+  },
+  {
+   "start": "3D61B",
+   "pointers": [
+    "DS:80B8"
+   ],
+   "changed": 0,
+   "extent_to_next": 213
+  },
+  {
+   "start": "3D6F0",
+   "pointers": [
+    "DS:7C22",
+    "DS:A972"
+   ],
+   "changed": 0,
+   "extent_to_next": 75
+  },
+  {
+   "start": "3D73B",
+   "pointers": [
+    "DS:7DF2"
+   ],
+   "changed": 0,
+   "extent_to_next": 131
+  },
+  {
+   "start": "3D7BE",
+   "pointers": [
+    "DS:7BF0"
+   ],
+   "changed": 0,
+   "extent_to_next": 51
+  },
+  {
+   "start": "3D7F1",
+   "pointers": [
+    "DS:8252"
+   ],
+   "changed": 0,
+   "extent_to_next": 528
+  },
+  {
+   "start": "3DA01",
+   "pointers": [
+    "DS:855C"
+   ],
+   "changed": 0,
+   "extent_to_next": 67
+  },
+  {
+   "start": "3DA44",
+   "pointers": [
+    "DS:806C"
+   ],
+   "changed": 0,
+   "extent_to_next": 433
+  },
+  {
+   "start": "3DBF5",
+   "pointers": [
+    "DS:7ECA"
+   ],
+   "changed": 0,
+   "extent_to_next": 609
+  },
+  {
+   "start": "3DE56",
+   "pointers": [
+    "DS:862C"
+   ],
+   "changed": 0,
+   "extent_to_next": 960
+  },
+  {
+   "start": "3E216",
+   "pointers": [
+    "DS:80C0"
+   ],
+   "changed": 0,
+   "extent_to_next": 1146
+  },
+  {
+   "start": "3E690",
+   "pointers": [
+    "DS:9B68"
+   ],
+   "changed": 24,
+   "extent_to_next": 63
+  },
+  {
+   "start": "3E6CF",
+   "pointers": [
+    "DS:9C5A"
+   ],
+   "changed": 60,
+   "extent_to_next": 107
+  },
+  {
+   "start": "3E73A",
+   "pointers": [
+    "DS:82E8"
+   ],
+   "changed": 61,
+   "extent_to_next": 133
+  },
+  {
+   "start": "3E7BF",
+   "pointers": [
+    "DS:82CC"
+   ],
+   "changed": 98,
+   "extent_to_next": 169
+  },
+  {
+   "start": "3E868",
+   "pointers": [
+    "DS:80D8"
+   ],
+   "changed": 352,
+   "extent_to_next": 663
+  },
+  {
+   "start": "3EAFF",
+   "pointers": [
+    "DS:82A0"
+   ],
+   "changed": 482,
+   "extent_to_next": 929
+  },
+  {
+   "start": "3EEA0",
+   "pointers": [
+    "DS:9B6C"
+   ],
+   "changed": 406,
+   "extent_to_next": 570
+  },
+  {
+   "start": "3F0DA",
+   "pointers": [
+    "DS:807E"
+   ],
+   "changed": 697,
+   "extent_to_next": 882
+  },
+  {
+   "start": "3F44C",
+   "pointers": [
+    "DS:9C66"
+   ],
+   "changed": 323,
+   "extent_to_next": 442
+  },
+  {
+   "start": "3F606",
+   "pointers": [
+    "DS:8130"
+   ],
+   "changed": 201,
+   "extent_to_next": 249
+  },
+  {
+   "start": "3F6FF",
+   "pointers": [
+    "DS:82A4"
+   ],
+   "changed": 420,
+   "extent_to_next": 552
+  },
+  {
+   "start": "3F927",
+   "pointers": [
+    "DS:8160"
+   ],
+   "changed": 358,
+   "extent_to_next": 439
+  },
+  {
+   "start": "3FADE",
+   "pointers": [
+    "DS:9D34"
+   ],
+   "changed": 576,
+   "extent_to_next": 700
+  },
+  {
+   "start": "3FD9A",
+   "pointers": [
+    "DS:9D2E"
+   ],
+   "changed": 183,
+   "extent_to_next": 234
+  },
+  {
+   "start": "3FE84",
+   "pointers": [
+    "DS:8026"
+   ],
+   "changed": 18,
+   "extent_to_next": 35
+  },
+  {
+   "start": "3FEA7",
+   "pointers": [
+    "DS:8542"
+   ],
+   "changed": 603,
+   "extent_to_next": 720
+  },
+  {
+   "start": "40177",
+   "pointers": [
+    "DS:9CB2"
+   ],
+   "changed": 714,
+   "extent_to_next": 921
+  },
+  {
+   "start": "40510",
+   "pointers": [
+    "DS:847C"
+   ],
+   "changed": 13,
+   "extent_to_next": 14
+  },
+  {
+   "start": "4051E",
+   "pointers": [
+    "DS:9C4C"
+   ],
+   "changed": 97,
+   "extent_to_next": 118
+  },
+  {
+   "start": "40594",
+   "pointers": [
+    "DS:9BC8"
+   ],
+   "changed": 214,
+   "extent_to_next": 285
+  },
+  {
+   "start": "406B1",
+   "pointers": [
+    "DS:81CA"
+   ],
+   "changed": 8,
+   "extent_to_next": 9
+  },
+  {
+   "start": "406BA",
+   "pointers": [
+    "DS:9C0A"
+   ],
+   "changed": 86,
+   "extent_to_next": 142
+  },
+  {
+   "start": "40748",
+   "pointers": [
+    "DS:7D64"
+   ],
+   "changed": 176,
+   "extent_to_next": 219
+  },
+  {
+   "start": "40823",
+   "pointers": [
+    "DS:7CA2"
+   ],
+   "changed": 224,
+   "extent_to_next": 279
+  },
+  {
+   "start": "4093A",
+   "pointers": [
+    "DS:9CA6"
+   ],
+   "changed": 1277,
+   "extent_to_next": 1783
+  },
+  {
+   "start": "41031",
+   "pointers": [
+    "DS:7E6E"
+   ],
+   "changed": 472,
+   "extent_to_next": 649
+  },
+  {
+   "start": "412BA",
+   "pointers": [
+    "DS:9B9E"
+   ],
+   "changed": 656,
+   "extent_to_next": 902
+  },
+  {
+   "start": "41640",
+   "pointers": [
+    "DS:85D4"
+   ],
+   "changed": 405,
+   "extent_to_next": 596
+  },
+  {
+   "start": "41894",
+   "pointers": [
+    "DS:7F20"
+   ],
+   "changed": 372,
+   "extent_to_next": 546
+  },
+  {
+   "start": "41AB6",
+   "pointers": [
+    "DS:9CA0"
+   ],
+   "changed": 568,
+   "extent_to_next": 753
+  },
+  {
+   "start": "41DA7",
+   "pointers": [
+    "DS:84CA"
+   ],
+   "changed": 381,
+   "extent_to_next": 510
+  },
+  {
+   "start": "41FA5",
+   "pointers": [
+    "DS:9C22"
+   ],
+   "changed": 149,
+   "extent_to_next": 206
+  },
+  {
+   "start": "42073",
+   "pointers": [
+    "DS:7BB8"
+   ],
+   "changed": 206,
+   "extent_to_next": 293
+  },
+  {
+   "start": "42198",
+   "pointers": [
+    "DS:7E94"
+   ],
+   "changed": 1822,
+   "extent_to_next": 2562
+  },
+  {
+   "start": "42B9A",
+   "pointers": [
+    "DS:7E54"
+   ],
+   "changed": 1137,
+   "extent_to_next": 1739
+  },
+  {
+   "start": "43265",
+   "pointers": [
+    "DS:7FEA"
+   ],
+   "changed": 113,
+   "extent_to_next": 139
+  },
+  {
+   "start": "432F0",
+   "pointers": [
+    "DS:7FB8"
+   ],
+   "changed": 681,
+   "extent_to_next": 1000
+  },
+  {
+   "start": "436D8",
+   "pointers": [
+    "DS:9BE2"
+   ],
+   "changed": 456,
+   "extent_to_next": 712
+  },
+  {
+   "start": "439A0",
+   "pointers": [
+    "DS:82D6"
+   ],
+   "changed": 641,
+   "extent_to_next": 957
+  },
+  {
+   "start": "43D5D",
+   "pointers": [
+    "DS:9D26"
+   ],
+   "changed": 146,
+   "extent_to_next": 206
+  },
+  {
+   "start": "43E2B",
+   "pointers": [
+    "DS:7FEE"
+   ],
+   "changed": 218,
+   "extent_to_next": 308
+  },
+  {
+   "start": "43F5F",
+   "pointers": [
+    "DS:7D96"
+   ],
+   "changed": 304,
+   "extent_to_next": 426
+  },
+  {
+   "start": "44109",
+   "pointers": [
+    "DS:8248"
+   ],
+   "changed": 98,
+   "extent_to_next": 124
+  },
+  {
+   "start": "44185",
+   "pointers": [
+    "DS:7B8E"
+   ],
+   "changed": 87,
+   "extent_to_next": 120
+  },
+  {
+   "start": "441FD",
+   "pointers": [
+    "DS:9BBA"
+   ],
+   "changed": 486,
+   "extent_to_next": 740
+  },
+  {
+   "start": "444E1",
+   "pointers": [
+    "DS:821A"
+   ],
+   "changed": 287,
+   "extent_to_next": 447
+  },
+  {
+   "start": "446A0",
+   "pointers": [
+    "DS:8066"
+   ],
+   "changed": 12,
+   "extent_to_next": 21
+  },
+  {
+   "start": "446B5",
+   "pointers": [
+    "DS:8060"
+   ],
+   "changed": 367,
+   "extent_to_next": 472
+  },
+  {
+   "start": "4488D",
+   "pointers": [
+    "DS:8044"
+   ],
+   "changed": 1250,
+   "extent_to_next": 1775
+  },
+  {
+   "start": "44F7C",
+   "pointers": [
+    "DS:8632"
+   ],
+   "changed": 162,
+   "extent_to_next": 265
+  },
+  {
+   "start": "45085",
+   "pointers": [
+    "DS:82FA"
+   ],
+   "changed": 348,
+   "extent_to_next": 445
+  },
+  {
+   "start": "45242",
+   "pointers": [
+    "DS:83F0"
+   ],
+   "changed": 743,
+   "extent_to_next": 940
+  },
+  {
+   "start": "455EE",
+   "pointers": [
+    "DS:9C14"
+   ],
+   "changed": 582,
+   "extent_to_next": 845
+  },
+  {
+   "start": "4593B",
+   "pointers": [
+    "DS:9C5E"
+   ],
+   "changed": 381,
+   "extent_to_next": 472
+  },
+  {
+   "start": "45B13",
+   "pointers": [
+    "DS:83F2"
+   ],
+   "changed": 1256,
+   "extent_to_next": 1798
+  },
+  {
+   "start": "46219",
+   "pointers": [
+    "DS:8002"
+   ],
+   "changed": 349,
+   "extent_to_next": 518
+  },
+  {
+   "start": "4641F",
+   "pointers": [
+    "DS:7F38"
+   ],
+   "changed": 138,
+   "extent_to_next": 210
+  },
+  {
+   "start": "464F1",
+   "pointers": [
+    "DS:8054"
+   ],
+   "changed": 118,
+   "extent_to_next": 189
+  },
+  {
+   "start": "465AE",
+   "pointers": [
+    "DS:7E52"
+   ],
+   "changed": 744,
+   "extent_to_next": 1123
+  },
+  {
+   "start": "46A11",
+   "pointers": [
+    "DS:849E"
+   ],
+   "changed": 398,
+   "extent_to_next": 588
+  },
+  {
+   "start": "46C5D",
+   "pointers": [
+    "DS:7E4C"
+   ],
+   "changed": 524,
+   "extent_to_next": 760
+  },
+  {
+   "start": "46F55",
+   "pointers": [
+    "DS:8396"
+   ],
+   "changed": 83,
+   "extent_to_next": 125
+  },
+  {
+   "start": "46FD2",
+   "pointers": [
+    "DS:9C34"
+   ],
+   "changed": 265,
+   "extent_to_next": 411
+  },
+  {
+   "start": "4716D",
+   "pointers": [
+    "DS:7F16"
+   ],
+   "changed": 130,
+   "extent_to_next": 186
+  },
+  {
+   "start": "47227",
+   "pointers": [
+    "DS:9B70"
+   ],
+   "changed": 637,
+   "extent_to_next": 638
+  },
+  {
+   "start": "474A5",
+   "pointers": [
+    "DS:9CC4"
+   ],
+   "changed": 37,
+   "extent_to_next": 37
+  },
+  {
+   "start": "474CA",
+   "pointers": [
+    "DS:85D0"
+   ],
+   "changed": 63,
+   "extent_to_next": 63
+  },
+  {
+   "start": "47509",
+   "pointers": [
+    "DS:7BEE"
+   ],
+   "changed": 2323,
+   "extent_to_next": 2323
+  },
+  {
+   "start": "47E1C",
+   "pointers": [
+    "DS:9B74"
+   ],
+   "changed": 33,
+   "extent_to_next": 57
+  },
+  {
+   "start": "47E55",
+   "pointers": [
+    "DS:9D58"
+   ],
+   "changed": 771,
+   "extent_to_next": 1214
+  },
+  {
+   "start": "48313",
+   "pointers": [
+    "DS:7FB0"
+   ],
+   "changed": 280,
+   "extent_to_next": 484
+  },
+  {
+   "start": "484F7",
+   "pointers": [
+    "DS:9B78"
+   ],
+   "changed": 20,
+   "extent_to_next": 21
+  },
+  {
+   "start": "4850C",
+   "pointers": [
+    "DS:9CCA"
+   ],
+   "changed": 224,
+   "extent_to_next": 932
+  },
+  {
+   "start": "488B0",
+   "pointers": [
+    "DS:7C76"
+   ],
+   "changed": 30,
+   "extent_to_next": 276
+  },
+  {
+   "start": "489C4",
+   "pointers": [
+    "DS:9C52"
+   ],
+   "changed": 87,
+   "extent_to_next": 569
+  },
+  {
+   "start": "48BFD",
+   "pointers": [
+    "DS:7E50"
+   ],
+   "changed": 149,
+   "extent_to_next": 948
+  },
+  {
+   "start": "48FB1",
+   "pointers": [
+    "DS:9CBE"
+   ],
+   "changed": 392,
+   "extent_to_next": 1591
+  },
+  {
+   "start": "495E8",
+   "pointers": [
+    "DS:826A"
+   ],
+   "changed": 440,
+   "extent_to_next": 1593
+  },
+  {
+   "start": "49C21",
+   "pointers": [
+    "DS:82EA"
+   ],
+   "changed": 49,
+   "extent_to_next": 250
+  },
+  {
+   "start": "49D1B",
+   "pointers": [
+    "DS:7C34"
+   ],
+   "changed": 343,
+   "extent_to_next": 1391
+  },
+  {
+   "start": "4A28A",
+   "pointers": [
+    "DS:7C6A"
+   ],
+   "changed": 146,
+   "extent_to_next": 521
+  },
+  {
+   "start": "4A493",
+   "pointers": [
+    "DS:7BF4"
+   ],
+   "changed": 49,
+   "extent_to_next": 157
+  },
+  {
+   "start": "4A530",
+   "pointers": [
+    "DS:7C72"
+   ],
+   "changed": 49,
+   "extent_to_next": 236
+  },
+  {
+   "start": "4A61C",
+   "pointers": [
+    "DS:7D56"
+   ],
+   "changed": 36,
+   "extent_to_next": 90
+  },
+  {
+   "start": "4A676",
+   "pointers": [
+    "DS:9CC6"
+   ],
+   "changed": 55,
+   "extent_to_next": 197
+  },
+  {
+   "start": "4A73B",
+   "pointers": [
+    "DS:8040"
+   ],
+   "changed": 154,
+   "extent_to_next": 711
+  },
+  {
+   "start": "4AA02",
+   "pointers": [
+    "DS:85FC"
+   ],
+   "changed": 147,
+   "extent_to_next": 569
+  },
+  {
+   "start": "4AC3B",
+   "pointers": [
+    "DS:7DD6"
+   ],
+   "changed": 48,
+   "extent_to_next": 81
+  },
+  {
+   "start": "4AC8C",
+   "pointers": [
+    "DS:9D4A"
+   ],
+   "changed": 258,
+   "extent_to_next": 1093
+  },
+  {
+   "start": "4B0D1",
+   "pointers": [
+    "DS:82E0"
+   ],
+   "changed": 475,
+   "extent_to_next": 1759
+  },
+  {
+   "start": "4B7B0",
+   "pointers": [
+    "DS:7EEC"
+   ],
+   "changed": 273,
+   "extent_to_next": 1120
+  },
+  {
+   "start": "4BC10",
+   "pointers": [
+    "DS:829E"
+   ],
+   "changed": 600,
+   "extent_to_next": 2305
+  },
+  {
+   "start": "4C511",
+   "pointers": [
+    "DS:841A"
+   ],
+   "changed": 205,
+   "extent_to_next": 845
+  },
+  {
+   "start": "4C85E",
+   "pointers": [
+    "DS:8346"
+   ],
+   "changed": 48,
+   "extent_to_next": 228
+  },
+  {
+   "start": "4C942",
+   "pointers": [
+    "DS:7DCE"
+   ],
+   "changed": 392,
+   "extent_to_next": 1553
+  },
+  {
+   "start": "4CF53",
+   "pointers": [
+    "DS:9CD6"
+   ],
+   "changed": 65,
+   "extent_to_next": 215
+  },
+  {
+   "start": "4D02A",
+   "pointers": [
+    "DS:9C32"
+   ],
+   "changed": 33,
+   "extent_to_next": 123
+  },
+  {
+   "start": "4D0A5",
+   "pointers": [
+    "DS:85E2"
+   ],
+   "changed": 293,
+   "extent_to_next": 1116
+  },
+  {
+   "start": "4D501",
+   "pointers": [
+    "DS:9D48"
+   ],
+   "changed": 193,
+   "extent_to_next": 701
+  },
+  {
+   "start": "4D7BE",
+   "pointers": [
+    "DS:7B74"
+   ],
+   "changed": 3,
+   "extent_to_next": 98
+  },
+  {
+   "start": "4D820",
+   "pointers": [
+    "DS:84E2"
+   ],
+   "changed": 342,
+   "extent_to_next": 1353
+  },
+  {
+   "start": "4DD69",
+   "pointers": [
+    "DS:832A"
+   ],
+   "changed": 226,
+   "extent_to_next": 825
+  },
+  {
+   "start": "4E0A2",
+   "pointers": [
+    "DS:9C68"
+   ],
+   "changed": 4,
+   "extent_to_next": 4
+  },
+  {
+   "start": "4E0A6",
+   "pointers": [
+    "DS:7EEE"
+   ],
+   "changed": 18,
+   "extent_to_next": 160
+  },
+  {
+   "start": "4E146",
+   "pointers": [
+    "DS:9CBC"
+   ],
+   "changed": 8,
+   "extent_to_next": 8
+  },
+  {
+   "start": "4E14E",
+   "pointers": [
+    "DS:A91E"
+   ],
+   "changed": 102,
+   "extent_to_next": 386
+  },
+  {
+   "start": "4E2D0",
+   "pointers": [
+    "DS:8628"
+   ],
+   "changed": 83,
+   "extent_to_next": 320
+  },
+  {
+   "start": "4E410",
+   "pointers": [
+    "DS:7E44"
+   ],
+   "changed": 107,
+   "extent_to_next": 465
+  },
+  {
+   "start": "4E5E1",
+   "pointers": [
+    "DS:7D3C"
+   ],
+   "changed": 963,
+   "extent_to_next": 1444
+  },
+  {
+   "start": "4EB85",
+   "pointers": [
+    "DS:9D44"
+   ],
+   "changed": 584,
+   "extent_to_next": 868
+  },
+  {
+   "start": "4EEE9",
+   "pointers": [
+    "DS:7EE8"
+   ],
+   "changed": 971,
+   "extent_to_next": 1458
+  },
+  {
+   "start": "4F49B",
+   "pointers": [
+    "DS:862A"
+   ],
+   "changed": 244,
+   "extent_to_next": 367
+  },
+  {
+   "start": "4F60A",
+   "pointers": [
+    "DS:7F46"
+   ],
+   "changed": 19,
+   "extent_to_next": 29
+  },
+  {
+   "start": "4F627",
+   "pointers": [
+    "DS:9D50"
+   ],
+   "changed": 1937,
+   "extent_to_next": 2896
+  },
+  {
+   "start": "50177",
+   "pointers": [
+    "DS:7E4A"
+   ],
+   "changed": 116,
+   "extent_to_next": 173
+  },
+  {
+   "start": "50224",
+   "pointers": [
+    "DS:7F2E"
+   ],
+   "changed": 667,
+   "extent_to_next": 1000
+  },
+  {
+   "start": "5060C",
+   "pointers": [
+    "DS:8384"
+   ],
+   "changed": 915,
+   "extent_to_next": 1367
+  },
+  {
+   "start": "50B63",
+   "pointers": [
+    "DS:9D4C"
+   ],
+   "changed": 503,
+   "extent_to_next": 749
+  },
+  {
+   "start": "50E50",
+   "pointers": [
+    "DS:7FD2"
+   ],
+   "changed": 809,
+   "extent_to_next": 1216
+  },
+  {
+   "start": "51310",
+   "pointers": [
+    "DS:860A"
+   ],
+   "changed": 153,
+   "extent_to_next": 230
+  },
+  {
+   "start": "513F6",
+   "pointers": [
+    "DS:7FEC"
+   ],
+   "changed": 43,
+   "extent_to_next": 66
+  },
+  {
+   "start": "51438",
+   "pointers": [
+    "DS:824E"
+   ],
+   "changed": 48,
+   "extent_to_next": 67
+  },
+  {
+   "start": "5147B",
+   "pointers": [
+    "DS:8194"
+   ],
+   "changed": 987,
+   "extent_to_next": 1474
+  },
+  {
+   "start": "51A3D",
+   "pointers": [
+    "DS:8594"
+   ],
+   "changed": 1546,
+   "extent_to_next": 2307
+  },
+  {
+   "start": "52340",
+   "pointers": [
+    "DS:8482"
+   ],
+   "changed": 96,
+   "extent_to_next": 150
+  },
+  {
+   "start": "523D6",
+   "pointers": [
+    "DS:85AE"
+   ],
+   "changed": 941,
+   "extent_to_next": 1400
+  },
+  {
+   "start": "5294E",
+   "pointers": [
+    "DS:84FC"
+   ],
+   "changed": 14,
+   "extent_to_next": 19
+  },
+  {
+   "start": "52961",
+   "pointers": [
+    "DS:8012"
+   ],
+   "changed": 400,
+   "extent_to_next": 599
+  },
+  {
+   "start": "52BB8",
+   "pointers": [
+    "DS:7CC6"
+   ],
+   "changed": 892,
+   "extent_to_next": 1336
+  },
+  {
+   "start": "530F0",
+   "pointers": [
+    "DS:9CD2"
+   ],
+   "changed": 196,
+   "extent_to_next": 288
+  },
+  {
+   "start": "53210",
+   "pointers": [
+    "DS:7F60"
+   ],
+   "changed": 816,
+   "extent_to_next": 1223
+  },
+  {
+   "start": "536D7",
+   "pointers": [
+    "DS:9D5C"
+   ],
+   "changed": 729,
+   "extent_to_next": 1083
+  },
+  {
+   "start": "53B12",
+   "pointers": [
+    "DS:9CC8"
+   ],
+   "changed": 13,
+   "extent_to_next": 21
+  },
+  {
+   "start": "53B27",
+   "pointers": [
+    "DS:9BF4"
+   ],
+   "changed": 265,
+   "extent_to_next": 398
+  },
+  {
+   "start": "53CB5",
+   "pointers": [
+    "DS:7ED2"
+   ],
+   "changed": 53,
+   "extent_to_next": 78
+  },
+  {
+   "start": "53D03",
+   "pointers": [
+    "DS:806E"
+   ],
+   "changed": 62,
+   "extent_to_next": 97
+  },
+  {
+   "start": "53D64",
+   "pointers": [
+    "DS:9D46"
+   ],
+   "changed": 13,
+   "extent_to_next": 17
+  },
+  {
+   "start": "53D75",
+   "pointers": [
+    "DS:7C5A"
+   ],
+   "changed": 13,
+   "extent_to_next": 19
+  },
+  {
+   "start": "53D88",
+   "pointers": [
+    "DS:829A"
+   ],
+   "changed": 649,
+   "extent_to_next": 964
+  },
+  {
+   "start": "5414C",
+   "pointers": [
+    "DS:9B8A"
+   ],
+   "changed": 1265,
+   "extent_to_next": 1886
+  },
+  {
+   "start": "548AA",
+   "pointers": [
+    "DS:7E7C"
+   ],
+   "changed": 57,
+   "extent_to_next": 83
+  },
+  {
+   "start": "548FD",
+   "pointers": [
+    "DS:8098"
+   ],
+   "changed": 428,
+   "extent_to_next": 645
+  },
+  {
+   "start": "54B82",
+   "pointers": [
+    "DS:7C44"
+   ],
+   "changed": 484,
+   "extent_to_next": 719
+  },
+  {
+   "start": "54E51",
+   "pointers": [
+    "DS:7B84"
+   ],
+   "changed": 1,
+   "extent_to_next": 1
+  },
+  {
+   "start": "54E52",
+   "pointers": [
+    "DS:823C"
+   ],
+   "changed": 181,
+   "extent_to_next": 271
+  },
+  {
+   "start": "54F61",
+   "pointers": [
+    "DS:7B86"
+   ],
+   "changed": 406,
+   "extent_to_next": 609
+  },
+  {
+   "start": "551C2",
+   "pointers": [
+    "DS:9D4E"
+   ],
+   "changed": 685,
+   "extent_to_next": 1017
+  },
+  {
+   "start": "555BB",
+   "pointers": [
+    "DS:9BAC"
+   ],
+   "changed": 189,
+   "extent_to_next": 277
+  },
+  {
+   "start": "556D0",
+   "pointers": [
+    "DS:9D5A"
+   ],
+   "changed": 314,
+   "extent_to_next": 474
+  },
+  {
+   "start": "558AA",
+   "pointers": [
+    "DS:8106"
+   ],
+   "changed": 129,
+   "extent_to_next": 194
+  },
+  {
+   "start": "5596C",
+   "pointers": [
+    "DS:7C0C"
+   ],
+   "changed": 357,
+   "extent_to_next": 532
+  },
+  {
+   "start": "55B80",
+   "pointers": [
+    "DS:9CD8"
+   ],
+   "changed": 430,
+   "extent_to_next": 641
+  },
+  {
+   "start": "55E01",
+   "pointers": [
+    "DS:808E"
+   ],
+   "changed": 1251,
+   "extent_to_next": 1872
+  },
+  {
+   "start": "56551",
+   "pointers": [
+    "DS:7CEC"
+   ],
+   "changed": 2447,
+   "extent_to_next": 3661
+  },
+  {
+   "start": "5739E",
+   "pointers": [
+    "DS:7C6E"
+   ],
+   "changed": 270,
+   "extent_to_next": 400
+  },
+  {
+   "start": "5752E",
+   "pointers": [
+    "DS:9C2A"
+   ],
+   "changed": 155,
+   "extent_to_next": 226
+  },
+  {
+   "start": "57610",
+   "pointers": [
+    "DS:81C8"
+   ],
+   "changed": 684,
+   "extent_to_next": 1024
+  },
+  {
+   "start": "57A10",
+   "pointers": [
+    "DS:7CB4"
+   ],
+   "changed": 158,
+   "extent_to_next": 241
+  },
+  {
+   "start": "57B01",
+   "pointers": [
+    "DS:7E78"
+   ],
+   "changed": 519,
+   "extent_to_next": 780
+  },
+  {
+   "start": "57E0D",
+   "pointers": [
+    "DS:A916"
+   ],
+   "changed": 429,
+   "extent_to_next": 648
+  },
+  {
+   "start": "58095",
+   "pointers": [
+    "DS:7D08"
+   ],
+   "changed": 50,
+   "extent_to_next": 69
+  },
+  {
+   "start": "580DA",
+   "pointers": [
+    "DS:824C"
+   ],
+   "changed": 390,
+   "extent_to_next": 583
+  },
+  {
+   "start": "58321",
+   "pointers": [
+    "DS:7C74"
+   ],
+   "changed": 257,
+   "extent_to_next": 386
+  },
+  {
+   "start": "584A3",
+   "pointers": [
+    "DS:9C76"
+   ],
+   "changed": 122,
+   "extent_to_next": 182
+  },
+  {
+   "start": "58559",
+   "pointers": [
+    "DS:8544"
+   ],
+   "changed": 880,
+   "extent_to_next": 1303
+  },
+  {
+   "start": "58A70",
+   "pointers": [
+    "DS:7C36"
+   ],
+   "changed": 257,
+   "extent_to_next": 382
+  },
+  {
+   "start": "58BEE",
+   "pointers": [
+    "DS:9BA6"
+   ],
+   "changed": 199,
+   "extent_to_next": 303
+  },
+  {
+   "start": "58D1D",
+   "pointers": [
+    "DS:7C46"
+   ],
+   "changed": 263,
+   "extent_to_next": 394
+  },
+  {
+   "start": "58EA7",
+   "pointers": [
+    "DS:7F2C"
+   ],
+   "changed": 89,
+   "extent_to_next": 132
+  },
+  {
+   "start": "58F2B",
+   "pointers": [
+    "DS:9D54"
+   ],
+   "changed": 63,
+   "extent_to_next": 99
+  },
+  {
+   "start": "58F8E",
+   "pointers": [
+    "DS:9BE8"
+   ],
+   "changed": 238,
+   "extent_to_next": 354
+  },
+  {
+   "start": "590F0",
+   "pointers": [
+    "DS:9C6C"
+   ],
+   "changed": 850,
+   "extent_to_next": 1274
+  },
+  {
+   "start": "595EA",
+   "pointers": [
+    "DS:83AA"
+   ],
+   "changed": 91,
+   "extent_to_next": 138
+  },
+  {
+   "start": "59674",
+   "pointers": [
+    "DS:9BEC"
+   ],
+   "changed": 120,
+   "extent_to_next": 171
+  },
+  {
+   "start": "5971F",
+   "pointers": [
+    "DS:7E7A"
+   ],
+   "changed": 484,
+   "extent_to_next": 726
+  },
+  {
+   "start": "599F5",
+   "pointers": [
+    "DS:80A4"
+   ],
+   "changed": 20,
+   "extent_to_next": 29
+  },
+  {
+   "start": "59A12",
+   "pointers": [
+    "DS:7EC2"
+   ],
+   "changed": 2171,
+   "extent_to_next": 3248
+  },
+  {
+   "start": "5A6C2",
+   "pointers": [
+    "DS:9CDA"
+   ],
+   "changed": 270,
+   "extent_to_next": 402
+  },
+  {
+   "start": "5A854",
+   "pointers": [
+    "DS:8224"
+   ],
+   "changed": 25,
+   "extent_to_next": 43
+  },
+  {
+   "start": "5A87F",
+   "pointers": [
+    "DS:811E"
+   ],
+   "changed": 333,
+   "extent_to_next": 488
+  },
+  {
+   "start": "5AA67",
+   "pointers": [
+    "DS:82F2"
+   ],
+   "changed": 88,
+   "extent_to_next": 135
+  },
+  {
+   "start": "5AAEE",
+   "pointers": [
+    "DS:7D9C"
+   ],
+   "changed": 278,
+   "extent_to_next": 413
+  },
+  {
+   "start": "5AC8B",
+   "pointers": [
+    "DS:7B82"
+   ],
+   "changed": 1281,
+   "extent_to_next": 2897
+  },
+  {
+   "start": "5B7DC",
+   "pointers": [
+    "DS:9CCC"
+   ],
+   "changed": 0,
+   "extent_to_next": 21
+  },
+  {
+   "start": "5B7F1",
+   "pointers": [
+    "DS:9C60"
+   ],
+   "changed": 0,
+   "extent_to_next": 852
+  },
+  {
+   "start": "5BB45",
+   "pointers": [
+    "DS:9BCC"
+   ],
+   "changed": 0,
+   "extent_to_next": 515
+  },
+  {
+   "start": "5BD48",
+   "pointers": [
+    "DS:A91A"
+   ],
+   "changed": 0,
+   "extent_to_next": 1218
+  },
+  {
+   "start": "5C20A",
+   "pointers": [
+    "DS:8320"
+   ],
+   "changed": 0,
+   "extent_to_next": 293
+  },
+  {
+   "start": "5C32F",
+   "pointers": [
+    "DS:8084"
+   ],
+   "changed": 0,
+   "extent_to_next": 101
+  },
+  {
+   "start": "5C394",
+   "pointers": [
+    "DS:9D42"
+   ],
+   "changed": 0,
+   "extent_to_next": 1104
+  },
+  {
+   "start": "5C7E4",
+   "pointers": [
+    "DS:9C26"
+   ],
+   "changed": 0,
+   "extent_to_next": 1068
+  },
+  {
+   "start": "5CC10",
+   "pointers": [
+    "DS:80CE"
+   ],
+   "changed": 0,
+   "extent_to_next": 1216
+  },
+  {
+   "start": "5D0D0",
+   "pointers": [
+    "DS:7E84"
+   ],
+   "changed": 0,
+   "extent_to_next": 191
+  },
+  {
+   "start": "5D18F",
+   "pointers": [
+    "DS:7EF8"
+   ],
+   "changed": 0,
+   "extent_to_next": 19
+  },
+  {
+   "start": "5D1A2",
+   "pointers": [
+    "DS:7E6C"
+   ],
+   "changed": 442,
+   "extent_to_next": 1787
+  },
+  {
+   "start": "5D89D",
+   "pointers": [
+    "DS:9D56"
+   ],
+   "changed": 0,
+   "extent_to_next": 378
+  },
+  {
+   "start": "5DA17",
+   "pointers": [
+    "DS:8062"
+   ],
+   "changed": 0,
+   "extent_to_next": 104
+  },
+  {
+   "start": "5DA7F",
+   "pointers": [
+    "DS:830A"
+   ],
+   "changed": 1008,
+   "extent_to_next": 2059
+  },
+  {
+   "start": "5E28A",
+   "pointers": [
+    "DS:9CD4"
+   ],
+   "changed": 311,
+   "extent_to_next": 576
+  },
+  {
+   "start": "5E4CA",
+   "pointers": [
+    "DS:9B92"
+   ],
+   "changed": 329,
+   "extent_to_next": 610
+  },
+  {
+   "start": "5E72C",
+   "pointers": [
+    "DS:80B4"
+   ],
+   "changed": 1293,
+   "extent_to_next": 2273
+  },
+  {
+   "start": "5F00D",
+   "pointers": [
+    "DS:9D52"
+   ],
+   "changed": 515,
+   "extent_to_next": 867
+  },
+  {
+   "start": "5F370",
+   "pointers": [
+    "DS:8528"
+   ],
+   "changed": 0,
+   "extent_to_next": 19
+  },
+  {
+   "start": "5F383",
+   "pointers": [
+    "DS:7E48"
+   ],
+   "changed": 0,
+   "extent_to_next": 112
+  },
+  {
+   "start": "5F3F3",
+   "pointers": [
+    "DS:7E4E"
+   ],
+   "changed": 0,
+   "extent_to_next": 557
+  },
+  {
+   "start": "5F620",
+   "pointers": [
+    "DS:8332"
+   ],
+   "changed": 0,
+   "extent_to_next": 1952
+  },
+  {
+   "start": "5FDC0",
+   "pointers": [
+    "DS:81EA"
+   ],
+   "changed": 0,
+   "extent_to_next": 391
+  },
+  {
+   "start": "5FF47",
+   "pointers": [
+    "DS:9C6A"
+   ],
+   "changed": 0,
+   "extent_to_next": 2261
+  },
+  {
+   "start": "6081C",
+   "pointers": [
+    "DS:7BD8"
+   ],
+   "changed": 0,
+   "extent_to_next": 178
+  },
+  {
+   "start": "608CE",
+   "pointers": [
+    "DS:7D9E"
+   ],
+   "changed": 0,
+   "extent_to_next": 334
+  },
+  {
+   "start": "60A1C",
+   "pointers": [
+    "DS:9BBE"
+   ],
+   "changed": 0,
+   "extent_to_next": 2094
+  },
+  {
+   "start": "6124A",
+   "pointers": [
+    "DS:9CD0"
+   ],
+   "changed": 0,
+   "extent_to_next": 391
+  },
+  {
+   "start": "613D1",
+   "pointers": [
+    "DS:9D3E"
+   ],
+   "changed": 0,
+   "extent_to_next": 861
+  },
+  {
+   "start": "6172E",
+   "pointers": [
+    "DS:8100"
+   ],
+   "changed": 0,
+   "extent_to_next": 2259
+  },
+  {
+   "start": "62001",
+   "pointers": [
+    "DS:9B50"
+   ],
+   "changed": 0,
+   "extent_to_next": 820
+  },
+  {
+   "start": "62335",
+   "pointers": [
+    "DS:845A"
+   ],
+   "changed": 174,
+   "extent_to_next": 1620
+  },
+  {
+   "start": "62989",
+   "pointers": [
+    "DS:9CC0"
+   ],
+   "changed": 74,
+   "extent_to_next": 242
+  },
+  {
+   "start": "62A7B",
+   "pointers": [
+    "DS:839A"
+   ],
+   "changed": 102,
+   "extent_to_next": 365
+  },
+  {
+   "start": "62BE8",
+   "pointers": [
+    "DS:9CCE"
+   ],
+   "changed": 158,
+   "extent_to_next": 597
+  },
+  {
+   "start": "62E3D",
+   "pointers": [
+    "DS:7CC2"
+   ],
+   "changed": 253,
+   "extent_to_next": 968
+  },
+  {
+   "start": "63205",
+   "pointers": [
+    "DS:85F2"
+   ],
+   "changed": 289,
+   "extent_to_next": 1068
+  },
+  {
+   "start": "63631",
+   "pointers": [
+    "DS:7E6A"
+   ],
+   "changed": 313,
+   "extent_to_next": 1146
+  },
+  {
+   "start": "63AAB",
+   "pointers": [
+    "DS:7C7C"
+   ],
+   "changed": 181,
+   "extent_to_next": 613
+  },
+  {
+   "start": "63D10",
+   "pointers": [
+    "DS:7F48"
+   ],
+   "changed": 259,
+   "extent_to_next": 933
+  },
+  {
+   "start": "640B5",
+   "pointers": [
+    "DS:7BB0"
+   ],
+   "changed": 1,
+   "extent_to_next": 23
+  },
+  {
+   "start": "640CC",
+   "pointers": [
+    "DS:7C3C"
+   ],
+   "changed": 649,
+   "extent_to_next": 2252
+  },
+  {
+   "start": "64998",
+   "pointers": [
+    "DS:85F0"
+   ],
+   "changed": 306,
+   "extent_to_next": 778
+  },
+  {
+   "start": "64CA2",
+   "pointers": [
+    "DS:7C4C"
+   ],
+   "changed": 510,
+   "extent_to_next": 1143
+  },
+  {
+   "start": "65119",
+   "pointers": [
+    "DS:9C28"
+   ],
+   "changed": 97,
+   "extent_to_next": 370
+  },
+  {
+   "start": "6528B",
+   "pointers": [
+    "DS:9D40"
+   ],
+   "changed": 0,
+   "extent_to_next": 25
+  },
+  {
+   "start": "652A4",
+   "pointers": [
+    "DS:9CC2"
+   ],
+   "changed": 0,
+   "extent_to_next": 3324
+  },
+  {
+   "start": "65FA0",
+   "pointers": [
+    "DS:85A0"
+   ],
+   "changed": 0,
+   "extent_to_next": 1147
+  },
+  {
+   "start": "6641B",
+   "pointers": [
+    "DS:82C8"
+   ],
+   "changed": 0,
+   "extent_to_next": 547
+  },
+  {
+   "start": "6663E",
+   "pointers": [
+    "DS:9C44"
+   ],
+   "changed": 0,
+   "extent_to_next": 1619
+  },
+  {
+   "start": "66C91",
+   "pointers": [
+    "DS:9C46"
+   ],
+   "changed": 0,
+   "extent_to_next": 328
+  },
+  {
+   "start": "66DD9",
+   "pointers": [
+    "DS:7E04"
+   ],
+   "changed": 0,
+   "extent_to_next": 179
+  },
+  {
+   "start": "66E8C",
+   "pointers": [
+    "DS:851E"
+   ],
+   "changed": 0,
+   "extent_to_next": 186
+  },
+  {
+   "start": "66F46",
+   "pointers": [
+    "DS:7C1E"
+   ],
+   "changed": 0,
+   "extent_to_next": 1815
+  },
+  {
+   "start": "6765D",
+   "pointers": [
+    "DS:A922"
+   ],
+   "changed": 0,
+   "extent_to_next": 4300
+  },
+  {
+   "start": "68729",
+   "pointers": [
+    "DS:85C6"
+   ],
+   "changed": 0,
+   "extent_to_next": 77
+  },
+  {
+   "start": "68776",
+   "pointers": [
+    "DS:80C2"
+   ],
+   "changed": 0,
+   "extent_to_next": 66
+  },
+  {
+   "start": "687B8",
+   "pointers": [
+    "DS:9C48"
+   ],
+   "changed": 0,
+   "extent_to_next": 1360
+  },
+  {
+   "start": "68D08",
+   "pointers": [
+    "DS:9C78"
+   ],
+   "changed": 0,
+   "extent_to_next": 341
+  },
+  {
+   "start": "68E5D",
+   "pointers": [
+    "DS:A92E"
+   ],
+   "changed": 0,
+   "extent_to_next": 1432
+  },
+  {
+   "start": "693F5",
+   "pointers": [
+    "DS:9D74"
+   ],
+   "changed": 0,
+   "extent_to_next": 392
+  },
+  {
+   "start": "6957D",
+   "pointers": [
+    "DS:812E"
+   ],
+   "changed": 0,
+   "extent_to_next": 1512
+  },
+  {
+   "start": "69B65",
+   "pointers": [
+    "DS:9B86"
+   ],
+   "changed": 0,
+   "extent_to_next": 1058
+  },
+  {
+   "start": "69F87",
+   "pointers": [
+    "DS:8196"
+   ],
+   "changed": 0,
+   "extent_to_next": 654
+  },
+  {
+   "start": "6A215",
+   "pointers": [
+    "DS:9CFA"
+   ],
+   "changed": 0,
+   "extent_to_next": 1482
+  },
+  {
+   "start": "6A7DF",
+   "pointers": [
+    "DS:9D78"
+   ],
+   "changed": 0,
+   "extent_to_next": 93
+  },
+  {
+   "start": "6A83C",
+   "pointers": [
+    "DS:7BEA"
+   ],
+   "changed": 0,
+   "extent_to_next": 76
+  },
+  {
+   "start": "6A888",
+   "pointers": [
+    "DS:834E"
+   ],
+   "changed": 0,
+   "extent_to_next": 727
+  },
+  {
+   "start": "6AB5F",
+   "pointers": [
+    "DS:7C64"
+   ],
+   "changed": 0,
+   "extent_to_next": 430
+  },
+  {
+   "start": "6AD0D",
+   "pointers": [
+    "DS:9C70"
+   ],
+   "changed": 0,
+   "extent_to_next": 1555
+  },
+  {
+   "start": "6B320",
+   "pointers": [
+    "DS:85FA"
+   ],
+   "changed": 0,
+   "extent_to_next": 849
+  },
+  {
+   "start": "6B671",
+   "pointers": [
+    "DS:7FBE"
+   ],
+   "changed": 0,
+   "extent_to_next": 510
+  },
+  {
+   "start": "6B86F",
+   "pointers": [
+    "DS:8056"
+   ],
+   "changed": 0,
+   "extent_to_next": 199
+  },
+  {
+   "start": "6B936",
+   "pointers": [
+    "DS:9C56"
+   ],
+   "changed": 0,
+   "extent_to_next": 520
+  },
+  {
+   "start": "6BB3E",
+   "pointers": [
+    "DS:9B94"
+   ],
+   "changed": 0,
+   "extent_to_next": 1
+  },
+  {
+   "start": "6BB3F",
+   "pointers": [
+    "DS:9D60"
+   ],
+   "changed": 0,
+   "extent_to_next": 105
+  },
+  {
+   "start": "6BBA8",
+   "pointers": [
+    "DS:7C32"
+   ],
+   "changed": 0,
+   "extent_to_next": 600
+  },
+  {
+   "start": "6BE00",
+   "pointers": [
+    "DS:7BAC"
+   ],
+   "changed": 0,
+   "extent_to_next": 497
+  },
+  {
+   "start": "6BFF1",
+   "pointers": [
+    "DS:854E"
+   ],
+   "changed": 0,
+   "extent_to_next": 906
+  },
+  {
+   "start": "6C37B",
+   "pointers": [
+    "DS:85DA"
+   ],
+   "changed": 0,
+   "extent_to_next": 432
+  },
+  {
+   "start": "6C52B",
+   "pointers": [
+    "DS:7F76"
+   ],
+   "changed": 0,
+   "extent_to_next": 511
+  },
+  {
+   "start": "6C72A",
+   "pointers": [
+    "DS:8238"
+   ],
+   "changed": 0,
+   "extent_to_next": 516
+  },
+  {
+   "start": "6C92E",
+   "pointers": [
+    "DS:7BE8"
+   ],
+   "changed": 0,
+   "extent_to_next": 1005
+  },
+  {
+   "start": "6CD1B",
+   "pointers": [
+    "DS:9D7C"
+   ],
+   "changed": 0,
+   "extent_to_next": 781
+  },
+  {
+   "start": "6D028",
+   "pointers": [
+    "DS:9D66"
+   ],
+   "changed": 0,
+   "extent_to_next": 1596
+  },
+  {
+   "start": "6D664",
+   "pointers": [
+    "DS:A936"
+   ],
+   "changed": 0,
+   "extent_to_next": 4122
+  },
+  {
+   "start": "6E67E",
+   "pointers": [
+    "DS:9C2C"
+   ],
+   "changed": 0,
+   "extent_to_next": 15
+  },
+  {
+   "start": "6E68D",
+   "pointers": [
+    "DS:9CF6"
+   ],
+   "changed": 0,
+   "extent_to_next": 63
+  },
+  {
+   "start": "6E6CC",
+   "pointers": [
+    "DS:9C36"
+   ],
+   "changed": 0,
+   "extent_to_next": 52
+  },
+  {
+   "start": "6E700",
+   "pointers": [
+    "DS:8004"
+   ],
+   "changed": 0,
+   "extent_to_next": 2693
+  },
+  {
+   "start": "6F185",
+   "pointers": [
+    "DS:81B8"
+   ],
+   "changed": 0,
+   "extent_to_next": 2733
+  },
+  {
+   "start": "6FC32",
+   "pointers": [
+    "DS:9CF2"
+   ],
+   "changed": 0,
+   "extent_to_next": 4495
+  },
+  {
+   "start": "70DC1",
+   "pointers": [
+    "DS:9CF8"
+   ],
+   "changed": 0,
+   "extent_to_next": 317
+  },
+  {
+   "start": "70EFE",
+   "pointers": [
+    "DS:9D64"
+   ],
+   "changed": 0,
+   "extent_to_next": 1323
+  },
+  {
+   "start": "71429",
+   "pointers": [
+    "DS:809A"
+   ],
+   "changed": 0,
+   "extent_to_next": 399
+  },
+  {
+   "start": "715B8",
+   "pointers": [
+    "DS:9CE0"
+   ],
+   "changed": 0,
+   "extent_to_next": 579
+  },
+  {
+   "start": "717FB",
+   "pointers": [
+    "DS:7BFE"
+   ],
+   "changed": 0,
+   "extent_to_next": 573
+  },
+  {
+   "start": "71A38",
+   "pointers": [
+    "DS:9CDC"
+   ],
+   "changed": 0,
+   "extent_to_next": 6529
+  },
+  {
+   "start": "733B9",
+   "pointers": [
+    "DS:8460"
+   ],
+   "changed": 0,
+   "extent_to_next": 1
+  },
+  {
+   "start": "733BA",
+   "pointers": [
+    "DS:84F0"
+   ],
+   "changed": 0,
+   "extent_to_next": 331
+  },
+  {
+   "start": "73505",
+   "pointers": [
+    "DS:8438"
+   ],
+   "changed": 0,
+   "extent_to_next": 352
+  },
+  {
+   "start": "73665",
+   "pointers": [
+    "DS:802C"
+   ],
+   "changed": 0,
+   "extent_to_next": 339
+  },
+  {
+   "start": "737B8",
+   "pointers": [
+    "DS:9C3A"
+   ],
+   "changed": 0,
+   "extent_to_next": 227
+  },
+  {
+   "start": "7389B",
+   "pointers": [
+    "DS:7E60"
+   ],
+   "changed": 0,
+   "extent_to_next": 1692
+  },
+  {
+   "start": "73F37",
+   "pointers": [
+    "DS:7BCE"
+   ],
+   "changed": 0,
+   "extent_to_next": 1410
+  },
+  {
+   "start": "744B9",
+   "pointers": [
+    "DS:7BC6"
+   ],
+   "changed": 0,
+   "extent_to_next": 1750
+  },
+  {
+   "start": "74B8F",
+   "pointers": [
+    "DS:8188"
+   ],
+   "changed": 0,
+   "extent_to_next": 866
+  },
+  {
+   "start": "74EF1",
+   "pointers": [
+    "DS:7BC4"
+   ],
+   "changed": 0,
+   "extent_to_next": 959
+  },
+  {
+   "start": "752B0",
+   "pointers": [
+    "DS:8292"
+   ],
+   "changed": 0,
+   "extent_to_next": 540
+  },
+  {
+   "start": "754CC",
+   "pointers": [
+    "DS:9D72"
+   ],
+   "changed": 0,
+   "extent_to_next": 1183
+  },
+  {
+   "start": "7596B",
+   "pointers": [
+    "DS:9CEA"
+   ],
+   "changed": 0,
+   "extent_to_next": 469
+  },
+  {
+   "start": "75B40",
+   "pointers": [
+    "DS:8058"
+   ],
+   "changed": 0,
+   "extent_to_next": 617
+  },
+  {
+   "start": "75DA9",
+   "pointers": [
+    "DS:9C72"
+   ],
+   "changed": 0,
+   "extent_to_next": 588
+  },
+  {
+   "start": "75FF5",
+   "pointers": [
+    "DS:7C38"
+   ],
+   "changed": 0,
+   "extent_to_next": 72
+  },
+  {
+   "start": "7603D",
+   "pointers": [
+    "DS:9CF4"
+   ],
+   "changed": 0,
+   "extent_to_next": 256
+  },
+  {
+   "start": "7613D",
+   "pointers": [
+    "DS:7CD4"
+   ],
+   "changed": 0,
+   "extent_to_next": 1136
+  },
+  {
+   "start": "765AD",
+   "pointers": [
+    "DS:7DC4"
+   ],
+   "changed": 0,
+   "extent_to_next": 1276
+  },
+  {
+   "start": "76AA9",
+   "pointers": [
+    "DS:9C54"
+   ],
+   "changed": 0,
+   "extent_to_next": 1823
+  },
+  {
+   "start": "771C8",
+   "pointers": [
+    "DS:9C38"
+   ],
+   "changed": 0,
+   "extent_to_next": 178
+  },
+  {
+   "start": "7727A",
+   "pointers": [
+    "DS:7F2A"
+   ],
+   "changed": 0,
+   "extent_to_next": 57
+  },
+  {
+   "start": "772B3",
+   "pointers": [
+    "DS:7C4E"
+   ],
+   "changed": 0,
+   "extent_to_next": 1701
+  },
+  {
+   "start": "77958",
+   "pointers": [
+    "DS:9D76"
+   ],
+   "changed": 0,
+   "extent_to_next": 42
+  },
+  {
+   "start": "77982",
+   "pointers": [
+    "DS:9D6A"
+   ],
+   "changed": 0,
+   "extent_to_next": 1571
+  },
+  {
+   "start": "77FA5",
+   "pointers": [
+    "DS:7BC8"
+   ],
+   "changed": 0,
+   "extent_to_next": 1057
+  },
+  {
+   "start": "783C6",
+   "pointers": [
+    "DS:7BF6"
+   ],
+   "changed": 0,
+   "extent_to_next": 151
+  },
+  {
+   "start": "7845D",
+   "pointers": [
+    "DS:A926"
+   ],
+   "changed": 0,
+   "extent_to_next": 2176
+  },
+  {
+   "start": "78CDD",
+   "pointers": [
+    "DS:8094"
+   ],
+   "changed": 0,
+   "extent_to_next": 784
+  },
+  {
+   "start": "78FED",
+   "pointers": [
+    "DS:7B96"
+   ],
+   "changed": 0,
+   "extent_to_next": 1628
+  },
+  {
+   "start": "79649",
+   "pointers": [
+    "DS:9D5E"
+   ],
+   "changed": 0,
+   "extent_to_next": 1858
+  },
+  {
+   "start": "79D8B",
+   "pointers": [
+    "DS:9D68"
+   ],
+   "changed": 0,
+   "extent_to_next": 77
+  },
+  {
+   "start": "79DD8",
+   "pointers": [
+    "DS:7BC0"
+   ],
+   "changed": 0,
+   "extent_to_next": 608
+  },
+  {
+   "start": "7A038",
+   "pointers": [
+    "DS:7BFA"
+   ],
+   "changed": 0,
+   "extent_to_next": 217
+  },
+  {
+   "start": "7A111",
+   "pointers": [
+    "DS:9CE8"
+   ],
+   "changed": 0,
+   "extent_to_next": 371
+  },
+  {
+   "start": "7A284",
+   "pointers": [
+    "DS:9C3C"
+   ],
+   "changed": 0,
+   "extent_to_next": 1015
+  },
+  {
+   "start": "7A67B",
+   "pointers": [
+    "DS:9C10"
+   ],
+   "changed": 0,
+   "extent_to_next": 310
+  },
+  {
+   "start": "7A7B1",
+   "pointers": [
+    "DS:7EBA"
+   ],
+   "changed": 0,
+   "extent_to_next": 1190
+  },
+  {
+   "start": "7AC57",
+   "pointers": [
+    "DS:9CE4"
+   ],
+   "changed": 0,
+   "extent_to_next": 715
+  },
+  {
+   "start": "7AF22",
+   "pointers": [
+    "DS:8294"
+   ],
+   "changed": 0,
+   "extent_to_next": 56
+  },
+  {
+   "start": "7AF5A",
+   "pointers": [
+    "DS:856A"
+   ],
+   "changed": 0,
+   "extent_to_next": 16
+  },
+  {
+   "start": "7AF6A",
+   "pointers": [
+    "DS:7C12"
+   ],
+   "changed": 0,
+   "extent_to_next": 124
+  },
+  {
+   "start": "7AFE6",
+   "pointers": [
+    "DS:80DA"
+   ],
+   "changed": 0,
+   "extent_to_next": 238
+  },
+  {
+   "start": "7B0D4",
+   "pointers": [
+    "DS:9CE2"
+   ],
+   "changed": 0,
+   "extent_to_next": 313
+  },
+  {
+   "start": "7B20D",
+   "pointers": [
+    "DS:8156"
+   ],
+   "changed": 0,
+   "extent_to_next": 1166
+  },
+  {
+   "start": "7B69B",
+   "pointers": [
+    "DS:8096"
+   ],
+   "changed": 0,
+   "extent_to_next": 1696
+  },
+  {
+   "start": "7BD3B",
+   "pointers": [
+    "DS:8080"
+   ],
+   "changed": 0,
+   "extent_to_next": 1522
+  },
+  {
+   "start": "7C32D",
+   "pointers": [
+    "DS:A976"
+   ],
+   "changed": 0,
+   "extent_to_next": 652
+  },
+  {
+   "start": "7C5B9",
+   "pointers": [
+    "DS:83FE"
+   ],
+   "changed": 0,
+   "extent_to_next": 1
+  },
+  {
+   "start": "7C5BA",
+   "pointers": [
+    "DS:7B92"
+   ],
+   "changed": 0,
+   "extent_to_next": 1233
+  },
+  {
+   "start": "7CA8B",
+   "pointers": [
+    "DS:9C7A"
+   ],
+   "changed": 0,
+   "extent_to_next": 140
+  },
+  {
+   "start": "7CB17",
+   "pointers": [
+    "DS:9D7A"
+   ],
+   "changed": 0,
+   "extent_to_next": 977
+  },
+  {
+   "start": "7CEE8",
+   "pointers": [
+    "DS:7B90"
+   ],
+   "changed": 0,
+   "extent_to_next": 22
+  },
+  {
+   "start": "7CEFE",
+   "pointers": [
+    "DS:8274"
+   ],
+   "changed": 0,
+   "extent_to_next": 806
+  },
+  {
+   "start": "7D224",
+   "pointers": [
+    "DS:7C3E"
+   ],
+   "changed": 0,
+   "extent_to_next": 117
+  },
+  {
+   "start": "7D299",
+   "pointers": [
+    "DS:9CF0"
+   ],
+   "changed": 0,
+   "extent_to_next": 776
+  },
+  {
+   "start": "7D5A1",
+   "pointers": [
+    "DS:7EFC"
+   ],
+   "changed": 0,
+   "extent_to_next": 111
+  },
+  {
+   "start": "7D610",
+   "pointers": [
+    "DS:815C"
+   ],
+   "changed": 0,
+   "extent_to_next": 1447
+  },
+  {
+   "start": "7DBB7",
+   "pointers": [
+    "DS:81EE"
+   ],
+   "changed": 0,
+   "extent_to_next": 107
+  },
+  {
+   "start": "7DC22",
+   "pointers": [
+    "DS:9C2E"
+   ],
+   "changed": 0,
+   "extent_to_next": 42
+  },
+  {
+   "start": "7DC4C",
+   "pointers": [
+    "DS:9D62"
+   ],
+   "changed": 0,
+   "extent_to_next": 1619
+  },
+  {
+   "start": "7E29F",
+   "pointers": [
+    "DS:7FC4"
+   ],
+   "changed": 0,
+   "extent_to_next": 285
+  },
+  {
+   "start": "7E3BC",
+   "pointers": [
+    "DS:819C"
+   ],
+   "changed": 0,
+   "extent_to_next": 9
+  },
+  {
+   "start": "7E3C5",
+   "pointers": [
+    "DS:7D10"
+   ],
+   "changed": 0,
+   "extent_to_next": 4150
+  },
+  {
+   "start": "7F3FB",
+   "pointers": [
+    "DS:7BC2"
+   ],
+   "changed": 0,
+   "extent_to_next": 4015
+  },
+  {
+   "start": "803AA",
+   "pointers": [
+    "DS:7F98"
+   ],
+   "changed": 0,
+   "extent_to_next": 884
+  },
+  {
+   "start": "8071E",
+   "pointers": [
+    "DS:7D92"
+   ],
+   "changed": 0,
+   "extent_to_next": 1010
+  },
+  {
+   "start": "80B10",
+   "pointers": [
+    "DS:80F8"
+   ],
+   "changed": 0,
+   "extent_to_next": 358
+  },
+  {
+   "start": "80C76",
+   "pointers": [
+    "DS:80BE"
+   ],
+   "changed": 0,
+   "extent_to_next": 1002
+  },
+  {
+   "start": "81060",
+   "pointers": [
+    "DS:86CE"
+   ],
+   "changed": 0,
+   "extent_to_next": 526
+  },
+  {
+   "start": "8126E",
+   "pointers": [
+    "DS:9D6E"
+   ],
+   "changed": 0,
+   "extent_to_next": 1235
+  },
+  {
+   "start": "81741",
+   "pointers": [
+    "DS:9D6C"
+   ],
+   "changed": 0,
+   "extent_to_next": 589
+  },
+  {
+   "start": "8198E",
+   "pointers": [
+    "DS:9CE6"
+   ],
+   "changed": 0,
+   "extent_to_next": 148
+  },
+  {
+   "start": "81A22",
+   "pointers": [
+    "DS:80A0"
+   ],
+   "changed": 0,
+   "extent_to_next": 2766
+  },
+  {
+   "start": "824F0",
+   "pointers": [
+    "DS:7D52"
+   ],
+   "changed": 0,
+   "extent_to_next": 5068
+  },
+  {
+   "start": "838BC",
+   "pointers": [
+    "DS:85A2"
+   ],
+   "changed": 0,
+   "extent_to_next": 373
+  },
+  {
+   "start": "83A31",
+   "pointers": [
+    "DS:9C3E"
+   ],
+   "changed": 0,
+   "extent_to_next": 2112
+  },
+  {
+   "start": "84271",
+   "pointers": [
+    "DS:7D1A",
+    "DS:7D26",
+    "DS:7D32"
+   ],
+   "changed": 0,
+   "extent_to_next": 647
+  },
+  {
+   "start": "844F8",
+   "pointers": [
+    "DS:7ED8"
+   ],
+   "changed": 0,
+   "extent_to_next": 766
+  },
+  {
+   "start": "847F6",
+   "pointers": [
+    "DS:9CEE"
+   ],
+   "changed": 0,
+   "extent_to_next": 2378
+  },
+  {
+   "start": "85140",
+   "pointers": [
+    "DS:9D70"
+   ],
+   "changed": 0,
+   "extent_to_next": 3272
+  },
+  {
+   "start": "85E08",
+   "pointers": [
+    "DS:8146"
+   ],
+   "changed": 0,
+   "extent_to_next": 1478
+  },
+  {
+   "start": "863CE",
+   "pointers": [
+    "DS:9CDE"
+   ],
+   "changed": 0,
+   "extent_to_next": 220
+  },
+  {
+   "start": "864AA",
+   "pointers": [
+    "DS:8200"
+   ],
+   "changed": 0,
+   "extent_to_next": 2359
+  },
+  {
+   "start": "86DE1",
+   "pointers": [
+    "DS:849A"
+   ],
+   "changed": 0,
+   "extent_to_next": 69
+  },
+  {
+   "start": "86E26",
+   "pointers": [
+    "DS:9C12"
+   ],
+   "changed": 0,
+   "extent_to_next": 1324
+  },
+  {
+   "start": "87352",
+   "pointers": [
+    "DS:8560"
+   ],
+   "changed": 0,
+   "extent_to_next": 382
+  },
+  {
+   "start": "874D0",
+   "pointers": [
+    "DS:9CEC"
+   ],
+   "changed": 0,
+   "extent_to_next": 975
+  },
+  {
+   "start": "8789F",
+   "pointers": [
+    "DS:8172"
+   ],
+   "changed": 0,
+   "extent_to_next": 623
+  },
+  {
+   "start": "87B0E",
+   "pointers": [
+    "DS:7B9E"
+   ],
+   "changed": 0,
+   "extent_to_next": 404
+  },
+  {
+   "start": "87CA2",
+   "pointers": [
+    "DS:7E70"
+   ],
+   "changed": 0,
+   "extent_to_next": 2462
+  },
+  {
+   "start": "88640",
+   "pointers": [
+    "DS:7DC6"
+   ],
+   "changed": 0,
+   "extent_to_next": 1433
+  },
+  {
+   "start": "88BD9",
+   "pointers": [
+    "DS:8472"
+   ],
+   "changed": 0,
+   "extent_to_next": 867
+  },
+  {
+   "start": "88F3C",
+   "pointers": [
+    "DS:9BCA"
+   ],
+   "changed": 0,
+   "extent_to_next": 2980
+  },
+  {
+   "start": "89AE0",
+   "pointers": [
+    "DS:7D04"
+   ],
+   "changed": 0,
+   "extent_to_next": 1130
+  },
+  {
+   "start": "89F4A",
+   "pointers": [
+    "DS:9BEE"
+   ],
+   "changed": 0,
+   "extent_to_next": 251
+  },
+  {
+   "start": "8A045",
+   "pointers": [
+    "DS:7D0C"
+   ],
+   "changed": 0,
+   "extent_to_next": 684
+  },
+  {
+   "start": "8A2F1",
+   "pointers": [
+    "DS:8600"
+   ],
+   "changed": 0,
+   "extent_to_next": 962
+  },
+  {
+   "start": "8A6B3",
+   "pointers": [
+    "DS:9BC0"
+   ],
+   "changed": 0,
+   "extent_to_next": 4198
+  },
+  {
+   "start": "8B719",
+   "pointers": [
+    "DS:7E82"
+   ],
+   "changed": 0,
+   "extent_to_next": 970
+  },
+  {
+   "start": "8BAE3",
+   "pointers": [
+    "DS:7D46"
+   ],
+   "changed": 0,
+   "extent_to_next": 299
+  },
+  {
+   "start": "8BC0E",
+   "pointers": [
+    "DS:7CB2"
+   ],
+   "changed": 0,
+   "extent_to_next": 1000
+  },
+  {
+   "start": "8BFF6",
+   "pointers": [
+    "DS:7CAE"
+   ],
+   "changed": 0,
+   "extent_to_next": 905
+  },
+  {
+   "start": "8C37F",
+   "pointers": [
+    "DS:83F4"
+   ],
+   "changed": 0,
+   "extent_to_next": 1393
+  },
+  {
+   "start": "8C8F0",
+   "pointers": [
+    "DS:7D86"
+   ],
+   "changed": 0,
+   "extent_to_next": 170
+  },
+  {
+   "start": "8C99A",
+   "pointers": [
+    "DS:7D70"
+   ],
+   "changed": 0,
+   "extent_to_next": 3708
+  },
+  {
+   "start": "8D816",
+   "pointers": [
+    "DS:8170"
+   ],
+   "changed": 0,
+   "extent_to_next": 936
+  },
+  {
+   "start": "8DBBE",
+   "pointers": [
+    "DS:9B88"
+   ],
+   "changed": 0,
+   "extent_to_next": 596
+  },
+  {
+   "start": "8DE12",
+   "pointers": [
+    "DS:85C8"
+   ],
+   "changed": 0,
+   "extent_to_next": 571
+  },
+  {
+   "start": "8E04D",
+   "pointers": [
+    "DS:7D82"
+   ],
+   "changed": 0,
+   "extent_to_next": 166
+  },
+  {
+   "start": "8E0F3",
+   "pointers": [
+    "DS:7D4C"
+   ],
+   "changed": 0,
+   "extent_to_next": 3117
+  },
+  {
+   "start": "8ED20",
+   "pointers": [
+    "DS:80E6"
+   ],
+   "changed": 0,
+   "extent_to_next": 106
+  },
+  {
+   "start": "8ED8A",
+   "pointers": [
+    "DS:8624"
+   ],
+   "changed": 0,
+   "extent_to_next": 126
+  },
+  {
+   "start": "8EE08",
+   "pointers": [
+    "DS:7DBA"
+   ],
+   "changed": 0,
+   "extent_to_next": 549
+  },
+  {
+   "start": "8F02D",
+   "pointers": [
+    "DS:7DE6"
+   ],
+   "changed": 0,
+   "extent_to_next": 1178
+  },
+  {
+   "start": "8F4C7",
+   "pointers": [
+    "DS:7D54"
+   ],
+   "changed": 0,
+   "extent_to_next": 905
+  },
+  {
+   "start": "8F850",
+   "pointers": [
+    "DS:7C5E"
+   ],
+   "changed": 0,
+   "extent_to_next": 3911
+  },
+  {
+   "start": "90797",
+   "pointers": [
+    "DS:7C68"
+   ],
+   "changed": 0,
+   "extent_to_next": 1295
+  },
+  {
+   "start": "90CA6",
+   "pointers": [
+    "DS:9BF2"
+   ],
+   "changed": 0,
+   "extent_to_next": 905
+  },
+  {
+   "start": "9102F",
+   "pointers": [
+    "DS:7FE2"
+   ],
+   "changed": 0,
+   "extent_to_next": 2466
+  },
+  {
+   "start": "919D1",
+   "pointers": [
+    "DS:8092"
+   ],
+   "changed": 0,
+   "extent_to_next": 4145
+  },
+  {
+   "start": "92A02",
+   "pointers": [
+    "DS:7D84"
+   ],
+   "changed": 0,
+   "extent_to_next": 1551
+  },
+  {
+   "start": "93011",
+   "pointers": [
+    "DS:9BA2"
+   ],
+   "changed": 0,
+   "extent_to_next": 637
+  },
+  {
+   "start": "9328E",
+   "pointers": [
+    "DS:9BD8"
+   ],
+   "changed": 0,
+   "extent_to_next": 455
+  },
+  {
+   "start": "93455",
+   "pointers": [
+    "DS:9BC4"
+   ],
+   "changed": 0,
+   "extent_to_next": 5539
+  },
+  {
+   "start": "949F8",
+   "pointers": [
+    "DS:9B80"
+   ],
+   "changed": 0,
+   "extent_to_next": 1629
+  },
+  {
+   "start": "95055",
+   "pointers": [
+    "DS:9BD4"
+   ],
+   "changed": 0,
+   "extent_to_next": 1070
+  },
+  {
+   "start": "95483",
+   "pointers": [
+    "DS:7DA2"
+   ],
+   "changed": 0,
+   "extent_to_next": 3367
+  },
+  {
+   "start": "961AA",
+   "pointers": [
+    "DS:8478"
+   ],
+   "changed": 0,
+   "extent_to_next": 499
+  },
+  {
+   "start": "9639D",
+   "pointers": [
+    "DS:823E"
+   ],
+   "changed": 0,
+   "extent_to_next": 1023
+  },
+  {
+   "start": "9679C",
+   "pointers": [
+    "DS:7D40"
+   ],
+   "changed": 0,
+   "extent_to_next": 1623
+  },
+  {
+   "start": "96DF3",
+   "pointers": [
+    "DS:80D2"
+   ],
+   "changed": 0,
+   "extent_to_next": 2854
+  },
+  {
+   "start": "97919",
+   "pointers": [
+    "DS:8596"
+   ],
+   "changed": 0,
+   "extent_to_next": 76
+  },
+  {
+   "start": "97965",
+   "pointers": [
+    "DS:7C70"
+   ],
+   "changed": 0,
+   "extent_to_next": 439
+  },
+  {
+   "start": "97B1C",
+   "pointers": [
+    "DS:7CFA"
+   ],
+   "changed": 0,
+   "extent_to_next": 100
+  },
+  {
+   "start": "97B80",
+   "pointers": [
+    "DS:7DE8"
+   ],
+   "changed": 0,
+   "extent_to_next": 3216
+  },
+  {
+   "start": "98810",
+   "pointers": [
+    "DS:814E"
+   ],
+   "changed": 0,
+   "extent_to_next": 465
+  },
+  {
+   "start": "989E1",
+   "pointers": [
+    "DS:7D6E"
+   ],
+   "changed": 0,
+   "extent_to_next": 1142
+  },
+  {
+   "start": "98E57",
+   "pointers": [
+    "DS:7BB4"
+   ],
+   "changed": 0,
+   "extent_to_next": 5266
+  },
+  {
+   "start": "9A2E9",
+   "pointers": [
+    "DS:9B98"
+   ],
+   "changed": 0,
+   "extent_to_next": 192
+  },
+  {
+   "start": "9A3A9",
+   "pointers": [
+    "DS:817E"
+   ],
+   "changed": 0,
+   "extent_to_next": 161
+  },
+  {
+   "start": "9A44A",
+   "pointers": [
+    "DS:8546"
+   ],
+   "changed": 0,
+   "extent_to_next": 688
+  },
+  {
+   "start": "9A6FA",
+   "pointers": [
+    "DS:9B8E"
+   ],
+   "changed": 0,
+   "extent_to_next": 2167
+  },
+  {
+   "start": "9AF71",
+   "pointers": [
+    "DS:7BBA"
+   ],
+   "changed": 0,
+   "extent_to_next": 229
+  },
+  {
+   "start": "9B056",
+   "pointers": [
+    "DS:84D6"
+   ],
+   "changed": 0,
+   "extent_to_next": 3180
+  },
+  {
+   "start": "9BCC2",
+   "pointers": [
+    "DS:7F3C"
+   ],
+   "changed": 0,
+   "extent_to_next": 595
+  },
+  {
+   "start": "9BF15",
+   "pointers": [
+    "DS:80C6"
+   ],
+   "changed": 0,
+   "extent_to_next": 946
+  },
+  {
+   "start": "9C2C7",
+   "pointers": [
+    "DS:9B7E"
+   ],
+   "changed": 0,
+   "extent_to_next": 402
+  },
+  {
+   "start": "9C459",
+   "pointers": [
+    "DS:7E7E"
+   ],
+   "changed": 0,
+   "extent_to_next": 144
+  },
+  {
+   "start": "9C4E9",
+   "pointers": [
+    "DS:8592"
+   ],
+   "changed": 0,
+   "extent_to_next": 759
+  },
+  {
+   "start": "9C7E0",
+   "pointers": [
+    "DS:9B54"
+   ],
+   "changed": 0,
+   "extent_to_next": 85
+  },
+  {
+   "start": "9C835",
+   "pointers": [
+    "DS:7CF8"
+   ],
+   "changed": 0,
+   "extent_to_next": 2511
+  },
+  {
+   "start": "9D204",
+   "pointers": [
+    "DS:80E4"
+   ],
+   "changed": 0,
+   "extent_to_next": 1873
+  },
+  {
+   "start": "9D955",
+   "pointers": [
+    "DS:82E4"
+   ],
+   "changed": 0,
+   "extent_to_next": 1885
+  },
+  {
+   "start": "9E0B2",
+   "pointers": [
+    "DS:7DCA"
+   ],
+   "changed": 0,
+   "extent_to_next": 94
+  },
+  {
+   "start": "9E110",
+   "pointers": [
+    "DS:81BC"
+   ],
+   "changed": 0,
+   "extent_to_next": 1992
+  },
+  {
+   "start": "9E8D8",
+   "pointers": [
+    "DS:8202"
+   ],
+   "changed": 0,
+   "extent_to_next": 1338
+  },
+  {
+   "start": "9EE12",
+   "pointers": [
+    "DS:8016"
+   ],
+   "changed": 0,
+   "extent_to_next": 2011
+  },
+  {
+   "start": "9F5ED",
+   "pointers": [
+    "DS:9BC6"
+   ],
+   "changed": 0,
+   "extent_to_next": 903
+  },
+  {
+   "start": "9F974",
+   "pointers": [
+    "DS:7EC6"
+   ],
+   "changed": 0,
+   "extent_to_next": 1676
+  }
+ ]
+}

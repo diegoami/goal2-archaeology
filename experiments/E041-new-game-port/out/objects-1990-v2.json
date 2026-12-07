@@ -1,0 +1,128 @@
+{
+ "argv": [
+  "/home/user/goal2/.cache/e039-r0005-date-call.sav",
+  "--date",
+  "1990-10-04",
+  "--out",
+  "experiments/E041-new-game-port/out/objects-1990-v2.json"
+ ],
+ "stop": "keys done",
+ "load": "0823",
+ "ss": "3875",
+ "heap_from": "3C750",
+ "changed_outside_blocks": 0,
+ "objects": [
+  {
+   "pointer": "DS:9B68",
+   "at": "3E69:0000",
+   "linear": "3E690",
+   "size": 2064,
+   "changed": 1077
+  },
+  {
+   "pointer": "DS:9B6C",
+   "at": "3EEA:0000",
+   "linear": "3EEA0",
+   "size": 33671,
+   "changed": 24129
+  },
+  {
+   "pointer": "DS:9B70",
+   "at": "4722:0007",
+   "linear": "47227",
+   "size": 3061,
+   "changed": 3060
+  },
+  {
+   "pointer": "DS:9B74",
+   "at": "47E1:000C",
+   "linear": "47E1C",
+   "size": 1755,
+   "changed": 1084
+  },
+  {
+   "pointer": "DS:9B78",
+   "at": "484F:0007",
+   "linear": "484F7",
+   "size": 135,
+   "changed": 129
+  },
+  {
+   "pointer": "DS:A917",
+   "at": "4857:000E",
+   "linear": "4857E",
+   "size": 24639,
+   "changed": 6007
+  },
+  {
+   "pointer": "DS:A91B",
+   "at": "4E5B:000D",
+   "linear": "4E5BD",
+   "size": 61220,
+   "changed": 35325
+  },
+  {
+   "pointer": "DS:A91F",
+   "at": "5D4E:0001",
+   "linear": "5D4E1",
+   "size": 405,
+   "changed": 257
+  },
+  {
+   "pointer": "DS:A923",
+   "at": "5D67:0006",
+   "linear": "5D676",
+   "size": 270,
+   "changed": 25
+  },
+  {
+   "pointer": "DS:A927",
+   "at": "5D78:0004",
+   "linear": "5D784",
+   "size": 962,
+   "changed": 160
+  },
+  {
+   "pointer": "DS:A92B",
+   "at": "5DB4:0006",
+   "linear": "5DB46",
+   "size": 19272,
+   "changed": 3457
+  },
+  {
+   "pointer": "DS:A92F",
+   "at": "6268:000E",
+   "linear": "6268E",
+   "size": 9288,
+   "changed": 2556
+  },
+  {
+   "pointer": "DS:A933",
+   "at": "64AD:0006",
+   "linear": "64AD6",
+   "size": 7168,
+   "changed": 809
+  },
+  {
+   "pointer": "DS:A937",
+   "at": "666D:0006",
+   "linear": "666D6",
+   "size": 840,
+   "changed": 0
+  },
+  {
+   "pointer": "DS:A93B",
+   "at": "66A1:000E",
+   "linear": "66A1E",
+   "size": 840,
+   "changed": 0
+  },
+  {
+   "pointer": "DS:A93F",
+   "at": "66D6:0006",
+   "linear": "66D66",
+   "size": 480,
+   "changed": 0
+  }
+ ]
+}
