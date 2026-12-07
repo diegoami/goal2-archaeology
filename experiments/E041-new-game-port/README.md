@@ -45,3 +45,8 @@ records stay as they were; the relabelled runs are `out/writeset-<year>-v2.json`
   `214B:0A62` for, at their pointers' values at the menu, laid out one after another from 3E69:0000 with normalised
   pointers. **Every changed heap byte is inside one of them** (`changed_outside_blocks` 0 on both dates). The
   first block starts 0x1F40 bytes above SS:4000 (3C750): an earlier allocation, before 2139:0000, to be read.
+- `out/goaldat-1990.json`, `out/goaldat-1992.json` (`goaldat_map.py`): GOAL.DAT's 44,040 bytes are exactly the ten
+  pieces `f_1771_018A` reads (static), and at the menu 44,031 of them still equal the file on both dates. The nine
+  others are the human manager's slot 129: in the 13-byte name block at DS:9B74 the bytes 1677..1683 become
+  `02 4F 62 61 79 65 72` (length 2, "Ob", then "ayer": the surname typed as "bob" written over the default
+  "Player"), and in the initials block at DS:9B78 byte 129 becomes 'B'.
