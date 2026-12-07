@@ -54,3 +54,18 @@ records stay as they were; the relabelled runs are `out/writeset-<year>-v2.json`
   module ends at DS:7B70. Yet at the date call DS:7B70..8655 holds 174 nonzero 16-byte chunks; 172 of them are the
   packed GOAL.EXE's bytes 0x15E00..0x168DF, in one contiguous run (the file is 0x168E7 bytes). They are LZEXE's
   leftovers from the decompression in memory. DS:7CA0 and the last, partial chunk DS:8650 are not found.
+
+## Amendment 2 (2026-12-07): the port's read map
+
+`rbw.py` asks whether the sealed port reads, before writing it, any byte a port of the new game could not give it.
+`menu` builds goal2's state at the oracle's first manager menu (kept under `.cache/e041/`, never committed: it holds
+GOAL.DAT and the LZEXE leftovers). `presses` wraps PortMachine's memory and records the first access to every
+byte of the IVT, BIOS data, DOS and PSP, DS:7B70..8655, the stack segment, the VGA planes, the text screen and the
+ROMs, through N presses of the sealed `play_action` (each match consumed with its default answers). `diff` plays the
+same presses from the state and from the same state with DS:7B70..8655 (but for DS:7C16..7C29 and 8336, which the new
+game writes), the stack below the menu's SP and the text screen zeroed, and compares the two states after each press.
+
+- `out/rbw-1990-p1.json` (one press, PyPy 7.3.23, 141 s): a complete round with one match. **Never touched**: the IVT,
+  the BIOS data area, DOS and the PSP, the VGA planes, the ROMs. Read first: the whole text screen (4,000 bytes, a
+  save of the 80 x 25 screen), 66 bytes of dead stack (all below the menu's SP 3EEA), and 109 bytes of DS:7B70..8655:
+  DS:7C16..7C25 and 8336..8337 (which the new game writes) and a stride-11 pattern DS:80EE..8329 plus 7B85, 7B8F.
