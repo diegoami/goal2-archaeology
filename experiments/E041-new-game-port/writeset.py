@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""E041 (T143a, #743): the bytes a new game writes, from the E039 date-call state to the first manager menu.
+
+    python3 experiments/E041-new-game-port/writeset.py <date-call.sav> --date 1990-10-04 --out out/writeset-1990.json
+
+The oracle is E039's `DateTrace` (experiments/E039-start-year/trace.py) with its 1990 record's keys and key poll: the
+original under Unicorn from 235C:0071 (the DOS date call) through the title and the one-manager new game to the first
+manager menu. Every linear byte of the guest's first 1 MiB + 64 KiB that differs between the start and the end is
+listed as maximal ranges, each labelled by where it lies relative to the program's load segment: below the load
+(the PSP and DOS), the load module (GOAL.EXE's code and DS:0000..7B6F), DS:7B70..FFFF, the heap above DS, the colour
+text screen B8000..BFFFF, the BIOS data area 400..4FF, the IVT 0..3FF. `--check F040.json` (T143a Done-when 1)
+reports the bytes outside a list of ranges."""
+import argparse
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+
+def _load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+E039 = _load("e039_trace", ROOT / "experiments" / "E039-start-year" / "trace.py")
+KEYS = "6E,0D,0D,62,6F,62,0D,0D,0D"          # E039's 1990 record (out/trace-1990.json argv)
+KEY_POLLS = "214B:0DB9"
+SIZE = 0x110000
+
+
+def region(addr, load):
+    from runtime.original_match.port.tables import MODULE_SIZE, DS_PARAGRAPH
+    module, ds = load * 16, (load + DS_PARAGRAPH) * 16
+    if addr < 0x400: return "ivt"
+    if addr < 0x500: return "bios"
+    if addr < module: return "dos-psp"
+    if addr < module + MODULE_SIZE: return "module"
+    if addr < ds + 0x10000: return "ds-bss"
+    if 0xB8000 <= addr < 0xC0000: return "screen"
+    if addr < 0xA0000: return "heap"
+    return "upper"
+
+
+def ranges(before, after, load):
+    out, start = [], None
+    for i in range(SIZE + 1):
+        diff = i < SIZE and before[i] != after[i]
+        if diff and start is None: start = i
+        if not diff and start is not None:
+            out.append([start, i, region(start, load)]); start = None
+    return out
+
+
+def run(state, date, time, keys=KEYS):
+    hms, _, hh = time.partition(".")
+    t = E039.DateTrace(Path(state).read_bytes(), [int(k, 16) for k in keys.split(",")],
+                       tuple(int(x) for x in hms.split(":")), tuple(int(x) for x in date.split("-")),
+                       key_polls=[KEY_POLLS], hundredths=int(hh or 0))
+    before = bytes(t.mu.mem_read(0, SIZE))
+    t.run()
+    return t, before, bytes(t.mu.mem_read(0, SIZE))
+
+
+def main(argv=None):
+    from runtime.original_match.image import find_load_segment
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("savestate")
+    ap.add_argument("--date", required=True)
+    ap.add_argument("--time", default="10:00:59.89")
+    ap.add_argument("--out")
+    ap.add_argument("--check")
+    a = ap.parse_args(argv)
+    t, before, after = run(a.savestate, a.date, a.time)
+    load = find_load_segment(bytearray(after))
+    found = ranges(before, after, load)
+    by = {}
+    for s, e, r in found: by[r] = by.get(r, 0) + e - s
+    result = {"argv": list(sys.argv[1:] if argv is None else argv), "stop": t.stop, "load": f"{load:04X}",
+              "bytes_by_region": by, "ranges": [[f"{s:05X}", f"{e:05X}", r] for s, e, r in found]}
+    print(json.dumps({k: v for k, v in result.items() if k != "ranges"}), len(found), "ranges")
+    if a.check:
+        listed = [(int(s, 16), int(e, 16)) for s, e, *_ in json.loads(Path(a.check).read_text())["ranges"]]
+        outside = sum(1 for s, e, _ in found for i in range(s, e) if not any(ls <= i < le for ls, le in listed))
+        result["outside_listed"] = outside
+        print("bytes outside the listed ranges:", outside)
+    if a.out:
+        Path(a.out).write_text(json.dumps(result, indent=1) + "\n")
+    return 1 if a.check and result["outside_listed"] else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
