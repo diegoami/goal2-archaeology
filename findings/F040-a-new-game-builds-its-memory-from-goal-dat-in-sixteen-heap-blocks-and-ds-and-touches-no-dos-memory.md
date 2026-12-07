@@ -1,0 +1,69 @@
+# F040 A new game builds its memory from GOAL.DAT in sixteen heap blocks and DS, and touches no DOS memory
+
+- **Status**: proposed (T143a in progress, #743). The parts below marked *open* are not yet read.
+- **Question**: T143 (#743, from goal2 #509). For a one-manager new game, from the DOS date call (F033) to the first
+  manager menu: which memory the original changes and which routine changes it. Also, which memory outside that the
+  sealed port reads, so that a port can build the menu's memory without an image of the original.
+- **Artifact**: goal2-a949da2f listings (`static/goal-exe/code/`, unpacked sha256 6fd8c5ef…3188); for the runs, the
+  E039 date-call state `e039-date-call-r0005.sav` (sha256 0d9c6830…494b) and GOAL.DAT of goal2-67cf27d6 (sha256
+  bc5e5c04…60ca).
+- **Method**: static first (rule 22): the main program `0000:0000`, `u2139_alloc_arrays` `2139:0000`, the loader
+  `f_1771_018A`, `load_countries` `1771:9A40` and `init_new_game` `1771:9B85`, read in the listings and the named
+  view, with `datarefs.tsv` for the DS ranges. The listing cannot say which bytes end up different, nor give the
+  heap's addresses, so E041 runs E039's oracle (Unicorn, no DOSBox-X) from the date call to the menu on two dates
+  and counts every changed byte by region (`writeset.py`), by heap block (`objects.py`) and against the file
+  (`goaldat_map.py`).
+- **Intervention**: none.
+
+## Answer
+
+- **The main program is a fixed sequence.** After the unit start-ups (`23E4:0000`, `2382:0000`, `214B:206A` with the
+  date call, `2139:0000`, `2138:0000`, `0791:F3F2`), it calls the title `1771:080C`. A non-zero return (a loaded
+  game) skips to `main_menu_loop 000E:7439`. Otherwise it calls `214B:179C`, `init_new_game 1771:9B85`,
+  `set_managed_countries 1771:2D15`, `welcome_new_manager 000E:68A4` for each manager m (with `[A91F] + 3(0x80+m)`),
+  `run_stage 1771:76B1`, `announce_stage_to_manager 000E:60CB` for each manager, then `main_menu_loop`. The loop
+  variable is DS:7B68. static:static/goal-exe/code/seg_0000_01.asm:1-90
+- **The arrays are sixteen heap blocks, allocated once at start-up.** `u2139_alloc_arrays` asks `214B:0A62` for, in
+  order: DS:9B68 0x810, 9B6C 0x8387, 9B70 0xBF5, 9B74 0x6DB, 9B78 0x87, A917 0x603F (countries), A91B 0xEF24
+  (players), A91F 0x195 (managers), A923 0x10E (game), A927 0x3C2 (pool), A92B 0x4B48 (fixtures), A92F 0x2448, A933
+  0x1C00, A937 0x348, A93B 0x348, A93F 0x1E0. It then copies a 32-byte constant from DS:695A to DS:A943.
+  static:static/goal-exe/code/seg_2139_01.asm:1-120 At the date call the sixteen pointers are still zero. At the
+  menu the blocks lie one after another from 3E69:0000 (load 0823), each pointer normalised (offset below 16).
+  measured:experiments/E041-new-game-port/out/objects-1990-v2.json
+- **GOAL.DAT is read whole and verbatim into ten places.** `f_1771_018A` (called by the title) opens `goal.dat`
+  (`1771:0181`) and reads, in order, the five first blocks above (0x810, 0x8387, 0xBF5, 0x6DB, 0x87 bytes), then
+  DS:9D80 0x183, DS:9B7C 0x81, DS:9BFD 0x81, DS:9C7E 0x81 and DS:9F03 0xA14: 44,040 bytes, the file's size.
+  static:static/goal-exe/named/seg_1771_01.c:85-100 At the menu, 44,031 of them still equal the file on both dates.
+  The other nine are the human manager's slot 129: the 13-byte name at DS:9B74 + 13·129 becomes length 2, "Ob",
+  followed by "ayer" (the surname written over the default "Player"), and the initial at DS:9B78 + 129 becomes 'B'.
+  measured:experiments/E041-new-game-port/out/goaldat-1990.json, goaldat-1992.json
+- **What changes from the date call to the menu.** On DOS dates 1990-10-04 and 1992-10-04, keys n, Enter, Enter,
+  `bob`, Enter, Enter, Enter, the changed bytes fall as follows:
+
+  | Region | 1990 | 1992 |
+  | --- | --- | --- |
+  | heap | 78,075 | 77,651 |
+  | stack (SS:0000..3FFF, SS = load + 0x3052) | 5,416 | 5,400 |
+  | DS:7B70 up to SS:0000 | 3,292 | 3,293 |
+  | colour text screen | 3,199 | 3,097 |
+  | the load module | 10 | 10 |
+  | IVT, BIOS data area, DOS, PSP | **0** | **0** |
+
+  Every changed heap byte is inside one of the sixteen blocks. The ten in the load module are DS:7966, 7968
+  (`1771:06F3` the title tune, `214B:1EF1`), 7B44, 7B46..47 (System `23E4`'s heap variables), 7B62..65 (the two RNG
+  words, `23E4:11D7`) and 7B68 (the main program's loop). measured:experiments/E041-new-game-port/out/writeset-1990-v2.json
+  static:static/goal-exe/datarefs.tsv
+- **load_countries writes the countries, the managers' table and the squads from the DS pieces.** World rank from
+  DS:9BFD (block 8), continent and rank from DS:9C7E (block 9), the manager byte c, `[A91F] + 3c` = c, the default
+  tactics from DS:9B7C (block 7), squad words 20(c−1)+1..20c, then `make_squad 1771:97CC` for each country (F007).
+  static:static/goal-exe/named/seg_1771_07.c:592-640
+
+## Open (T143a continues)
+
+- The start-up before the date call: the 2,864 nonzero bytes of DS:7B70 up to SS:0000 that the date-call state
+  already holds, and the 0x1F40 bytes between SS:4000 and the first block (an allocation before `2139:0000`, likely
+  `214B`'s screen buffer).
+- The DS ranges after the date call by routine (7C16..7C29 `0791:F3F2`, 8336, A964/A965 and AAA4..AAB2 `214B`/`2382`/
+  `235C`), the stack's 5.4 KB (live frames at the menu or dead leftovers), the screen.
+- Which of the unchanged regions (IVT, BIOS data, DOS, PSP, the VGA planes, the ROMs) the sealed port reads: the
+  BIOS tick 0040:006C first.
