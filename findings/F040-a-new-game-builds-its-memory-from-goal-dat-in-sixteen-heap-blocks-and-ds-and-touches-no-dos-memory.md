@@ -58,11 +58,22 @@
   tactics from DS:9B7C (block 7), squad words 20(c−1)+1..20c, then `make_squad 1771:97CC` for each country (F007).
   static:static/goal-exe/named/seg_1771_07.c:592-640
 
+- **214B's start-up ends with the date call, and its two screen buffers sit below the sixteen blocks.**
+  `u214b_unit_init 214B:206A` in order: compares ParamStr(1), upper-cased, with the string at `214B:2067` and sets
+  DS:A9FC (the sound flag); `u214b_video_mode_setup 0755`; `u214b_calibrate_delay 1DA7` (DS:A9FF, host-dependent: E039
+  fixes it with `cycles=30000`); two zeroed 4000-byte buffers (`214B:0A62`-style allocation) at DS:A96E and DS:A972;
+  hides the cursor; the RNG pointer DS:A978 := DS:7B62; ExitProc DS:7B52 := 214B:136B; then `u214b_get_date 1C63`,
+  which keeps only the year, in DS:A9FD. static:static/goal-exe/named/seg_214B_02.c:1027-1060 The two buffers are the
+  0x1F40 bytes between SS:4000 and the first block (3C750 + 8000 = 3E690).
+  measured:experiments/E041-new-game-port/out/objects-1990-v2.json
+- **The second RNG word DS:8336 comes from the BIOS tick, at a start-up after the date call.** `unit_0791_init
+  0791:F3F2` sets it (`runtime/original_match/route.py` SPEAKER_SEED, F006). Like the DOS clock, a port takes it as an
+  input. static:static/goal-exe/datarefs.tsv
+
 ## Open (T143a continues)
 
 - The start-up before the date call: the 2,864 nonzero bytes of DS:7B70 up to SS:0000 that the date-call state
-  already holds, and the 0x1F40 bytes between SS:4000 and the first block (an allocation before `2139:0000`, likely
-  `214B`'s screen buffer).
+  already holds (System `23E4:0000`, CRT `2382:0000` and `214B:206A` above), and whether the port reads DS:A9FF.
 - The DS ranges after the date call by routine (7C16..7C29 `0791:F3F2`, 8336, A964/A965 and AAA4..AAB2 `214B`/`2382`/
   `235C`), the stack's 5.4 KB (live frames at the menu or dead leftovers), the screen.
 - Which of the unchanged regions (IVT, BIOS data, DOS, PSP, the VGA planes, the ROMs) the sealed port reads: the
