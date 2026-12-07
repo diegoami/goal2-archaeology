@@ -69,3 +69,12 @@ game writes), the stack below the menu's SP and the text screen zeroed, and comp
   the BIOS data area, DOS and the PSP, the VGA planes, the ROMs. Read first: the whole text screen (4,000 bytes, a
   save of the 80 x 25 screen), 66 bytes of dead stack (all below the menu's SP 3EEA), and 109 bytes of DS:7B70..8655:
   DS:7C16..7C25 and 8336..8337 (which the new game writes) and a stride-11 pattern DS:80EE..8329 plus 7B85, 7B8F.
+- `out/diff-1992.json`, `out/diff-1992.log` (`diff`, six presses, DOS date 1992-10-04): after every press the state
+  from the menu and the state with DS:7B70..8655 (but 7C16..7C29, 8336..8337), the dead stack and the text screen
+  zeroed differ **only** inside those three regions: 2 bytes of DS:7B70..8655, 96 to 217 bytes of stack, 28,768 bytes
+  of the screen (its pages beyond the first 4,000 bytes, never drawn). No other byte of memory differs
+  (`other_ranges` empty on all six), and the initialised and code-data bytes are equal.
+- `out/diff-1990-r1.log`: the first `diff` run for DOS date 1990-10-04 (renamed from `diff-1990.log`, not changed):
+  five presses with the same result as 1992, then at press 6 the original refuses Denmark's eleven (an ineligible
+  player, the refusal the T170 season proofs repair) and the run ended without writing its JSON. `rbw.py diff` now
+  writes after each press and stops at a refusal; `out/diff-1990.json` and `.log` are its rerun.

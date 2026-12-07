@@ -152,33 +152,45 @@ def diff(a):
     ss, sp, ds = meta["ss"], meta["sp"], (state["load"] + DS_PARAGRAPH) * 16
     sides = [state, zeroed(state, ss, sp)]
     keys = [route.Keys(dict(route.DEFAULT_KEYS)) for _ in sides]
+    from runtime.original_match.match import MatchError
     log = []
+
+    def save():
+        if a.out:
+            Path(a.out).write_text(json.dumps({"argv": list(sys.argv[1:]), "menu": meta, "presses": log}, indent=1) + "\n")
     for n in range(a.presses):
         statuses = []
-        for k in range(2):
-            step = route.play_action(sides[k], tables, keys[k])
-            while step.status == "match":
-                for _ in step.match.events():
-                    pass
-                step = route.resume_round(step.continuation, step.match)
-            sides[k] = step.state
-            statuses.append(step.status)
+        try:
+            for k in range(2):
+                step = route.play_action(sides[k], tables, keys[k])
+                while step.status == "match":
+                    for _ in step.match.events():
+                        pass
+                    step = route.resume_round(step.continuation, step.match)
+                sides[k] = step.state
+                statuses.append(step.status)
+        except MatchError as e:       # the original refuses the eleven: the season proofs repair it, this probe stops
+            log.append({"press": n + 1, "stopped": str(e), "side": len(statuses)})
+            print(log[-1], flush=True)
+            break
         ma, mb = (zlib.decompress(base64.b64decode(x["memory"])) for x in sides)
         differ = [i for i in range(min(len(ma), len(mb))) if ma[i] != mb[i]]
-        regions = {}
+        regions, leftover = {}, []
         for i in differ:
+            if ds + 0x7B70 <= i < ds + 0x8656:
+                leftover.append(f"DS:{i - ds:04X}")
             r = ("leftovers" if ds + 0x7B70 <= i < ds + 0x8656 else "stack" if ss * 16 <= i < ss * 16 + 0x4000
                  else "screen" if 0xB8000 <= i < 0xC0000 else f"other {i >> 12:02X}xxx")
             regions[r] = regions.get(r, 0) + 1
         other = sorted(i for i in differ if not (ds + 0x7B70 <= i < ds + 0x8656 or ss * 16 <= i < ss * 16 + 0x4000
                                                   or 0xB8000 <= i < 0xC0000))
         log.append({"press": n + 1, "statuses": statuses, "memory_differing": len(differ), "by_region": regions,
-                    "other_ranges": _ranges(other)[:100],
+                    "other_ranges": _ranges(other)[:100], "leftovers_differing": leftover,
                     "initialised_equal": sides[0]["initialised"] == sides[1]["initialised"],
                     "code_data_equal": sides[0]["code_data"] == sides[1]["code_data"]})
         print({k: v for k, v in log[-1].items() if k != "other_ranges"}, flush=True)
-    if a.out:
-        Path(a.out).write_text(json.dumps({"argv": list(sys.argv[1:]), "menu": meta, "presses": log}, indent=1) + "\n")
+        save()
+    save()
 
 
 def _ranges(idx):

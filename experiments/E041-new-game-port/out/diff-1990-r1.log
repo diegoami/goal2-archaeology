@@ -1,0 +1,33 @@
+{'press': 1, 'statuses': ['complete', 'complete'], 'memory_differing': 28950, 'by_region': {'leftovers': 2, 'stack': 180, 'screen': 28768}, 'initialised_equal': True, 'code_data_equal': True}
+{'press': 2, 'statuses': ['complete', 'complete'], 'memory_differing': 28873, 'by_region': {'leftovers': 2, 'stack': 103, 'screen': 28768}, 'initialised_equal': True, 'code_data_equal': True}
+{'press': 3, 'statuses': ['complete', 'complete'], 'memory_differing': 28873, 'by_region': {'leftovers': 2, 'stack': 103, 'screen': 28768}, 'initialised_equal': True, 'code_data_equal': True}
+{'press': 4, 'statuses': ['complete', 'complete'], 'memory_differing': 28873, 'by_region': {'leftovers': 2, 'stack': 103, 'screen': 28768}, 'initialised_equal': True, 'code_data_equal': True}
+{'press': 5, 'statuses': ['complete', 'complete'], 'memory_differing': 28870, 'by_region': {'leftovers': 2, 'stack': 100, 'screen': 28768}, 'initialised_equal': True, 'code_data_equal': True}
+Traceback (most recent call last):
+  File "/home/user/goal2-archaeology/experiments/E041-new-game-port/rbw.py", line 216, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/user/goal2-archaeology/experiments/E041-new-game-port/rbw.py", line 212, in main
+    {"menu": menu, "presses": presses, "diff": diff}[a.cmd](a)
+  File "/home/user/goal2-archaeology/experiments/E041-new-game-port/rbw.py", line 161, in diff
+    for _ in step.match.events():
+  File "/home/user/goal2-archaeology/runtime/original_match/match.py", line 711, in events
+    self._advance()
+         ^^^^^^^^
+  File "/home/user/goal2-archaeology/runtime/original_match/match.py", line 1117, in _advance
+    stopped = self.m.run(self.end_lin, self.timeout_s, fresh=fresh)
+                     ^^^
+  File "/home/user/goal2-archaeology/runtime/original_match/port/engine.py", line 278, in run
+    self._dispatch(self.pc() if self.io_tap is not None else pc)
+         ^^^^^^^^^
+  File "/home/user/goal2-archaeology/runtime/original_match/port/engine.py", line 248, in _dispatch
+    handler(replay)
+  File "/home/user/goal2-archaeology/runtime/original_match/match.py", line 1251, in _on_readkey
+    key = self._key_for(site)      # 9B93's last Down, 9E5B, passes the full-time board)
+               ^^^^^^^^
+  File "/home/user/goal2-archaeology/runtime/original_match/match.py", line 1336, in _key_for
+    return self._team_menu_key(m.frame_word(m.frame_word(bp, 0), S.MENU_ITEM_BP))
+                ^^^^^^^^^^^^^^
+  File "/home/user/goal2-archaeology/runtime/original_match/match.py", line 1376, in _team_menu_key
+    raise MatchError(f"the original refuses goal2's eleven: {refusal}")
+runtime.original_match.match.MatchError: the original refuses goal2's eleven: Denmark has an ineligible player in the first team
