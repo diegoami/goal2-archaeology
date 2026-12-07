@@ -1,0 +1,23 @@
+{
+ "argv": [
+  "/home/user/goal2/.cache/e039-r0005-date-call.sav",
+  "--out",
+  "experiments/E041-new-game-port/out/leftovers.json"
+ ],
+ "packed_size": 92391,
+ "nonzero_chunks": 174,
+ "found_in_packed": 172,
+ "one_contiguous_run": true,
+ "first": [
+  "DS:7B70",
+  "15E00"
+ ],
+ "last": [
+  "DS:8640",
+  "168D0"
+ ],
+ "not_found": [
+  "DS:7CA0",
+  "DS:8650"
+ ]
+}

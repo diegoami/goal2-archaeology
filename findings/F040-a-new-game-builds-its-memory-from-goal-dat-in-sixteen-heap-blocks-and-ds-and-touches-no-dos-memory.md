@@ -70,7 +70,19 @@
   0791:F3F2` sets it (`runtime/original_match/route.py` SPEAKER_SEED, F006). Like the DOS clock, a port takes it as an
   input. static:static/goal-exe/datarefs.tsv
 
+- **Above the load module, DS:7B70..8655 starts out holding the packed GOAL.EXE's tail.** The unpacked image is
+  0x2D380 bytes, exactly the load module, so nothing of the file's image lies above DS:7B6F. Yet at the date call 172
+  of the 174 nonzero 16-byte chunks there are the packed file's bytes 0x15E00..0x168DF, in one contiguous run: LZEXE's
+  leftovers from decompressing in memory. measured:experiments/E041-new-game-port/out/leftovers.json The new game
+  changes only DS:7C16..7C29 of that range (above), so at the menu the rest still holds them. A port cannot write
+  them without carrying GOAL.EXE's bytes (goal2 CLAUDE.md rule 14). They can be left out only if no routine the port
+  runs reads one before writing it: the routines that reference DS:7B7E..85xx are the match engine's (`0791`,
+  `000E`; `datarefs.tsv`), which suggests the match initialises them, but that is not yet shown.
+
 ## Open (T143a continues)
+
+- Read-before-write over DS:7B70..8655 and the stack: from the menu, through presses of the Play action, does any
+  read of a leftover byte precede a write to it? This decides whether the port may leave them zero.
 
 - The start-up before the date call: the 2,864 nonzero bytes of DS:7B70 up to SS:0000 that the date-call state
   already holds (System `23E4:0000`, CRT `2382:0000` and `214B:206A` above), and whether the port reads DS:A9FF.

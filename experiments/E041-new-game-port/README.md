@@ -50,3 +50,7 @@ records stay as they were; the relabelled runs are `out/writeset-<year>-v2.json`
   others are the human manager's slot 129: in the 13-byte name block at DS:9B74 the bytes 1677..1683 become
   `02 4F 62 61 79 65 72` (length 2, "Ob", then "ayer": the surname typed as "bob" written over the default
   "Player"), and in the initials block at DS:9B78 byte 129 becomes 'B'.
+- `out/leftovers.json` (`leftovers.py`): GOAL.EXE's unpacked image is 0x2D380 bytes, exactly MODULE_SIZE, so the load
+  module ends at DS:7B70. Yet at the date call DS:7B70..8655 holds 174 nonzero 16-byte chunks; 172 of them are the
+  packed GOAL.EXE's bytes 0x15E00..0x168DF, in one contiguous run (the file is 0x168E7 bytes). They are LZEXE's
+  leftovers from the decompression in memory. DS:7CA0 and the last, partial chunk DS:8650 are not found.
