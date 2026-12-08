@@ -87,11 +87,22 @@ def resolve(entries, mem, load, ss):
     return out
 
 
-def run(state, date, time, keys=KEYS):
+def run(state, date, time, keys=KEYS, stop_at=None):
+    """The original from the date-call state with `keys`; `stop_at` (an offset of the main program, segment 0000)
+    stops it on reaching that instruction instead (T143c1: 0x3A, the call of the country selection)."""
     hms, _, hh = time.partition(".")
     t = E039.DateTrace(Path(state).read_bytes(), [int(k, 16) for k in keys.split(",") if k],
                        tuple(int(x) for x in hms.split(":")), tuple(int(x) for x in date.split("-")),
                        key_polls=[KEY_POLLS], hundredths=int(hh or 0))
+    if stop_at is not None:
+        from unicorn import UC_HOOK_CODE
+        from runtime.original_match.image import find_load_segment
+        at = find_load_segment(bytearray(t.mu.mem_read(0, SIZE))) * 16 + stop_at
+
+        def hit(uc, address, size, _):
+            t.stop = f"at 0000:{stop_at:04X}"
+            uc.emu_stop()
+        t.mu.hook_add(UC_HOOK_CODE, hit, begin=at, end=at)
     before, ss = bytes(t.mu.mem_read(0, SIZE)), t.r("SS")
     t.run()
     return t, before, bytes(t.mu.mem_read(0, SIZE)), ss

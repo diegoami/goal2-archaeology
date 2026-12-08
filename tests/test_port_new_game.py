@@ -7,7 +7,12 @@ reason the port may leave it as it does; inside them the differing bytes are cou
 sensitive control: one changed input makes the comparison fail.
 
 The oracle needs unicorn and `.cache/goal2/e039-r0005-date-call.sav` (the owner's Drive, F033); without them those
-tests skip. The structural tests run everywhere."""
+tests skip. The structural tests run everywhere.
+
+`-k through_title` (T143c1): `port.newgame.through_title` (the title's key, GOAL.DAT, the manager count, 214B:179C and
+init_new_game) against the original stopped at 0000:003A, the main program's call of the country selection, with
+the keys 'n' and Enter, in the same form; its controls change GOAL.DAT, the year and the manager key. These also need
+`.cache/goal2/GOAL.DAT` (goal2-67cf27d6)."""
 import hashlib
 import importlib.util
 import json
@@ -16,13 +21,17 @@ import unittest
 from pathlib import Path
 
 from runtime.original_match.image import Image, find_load_segment
-from runtime.original_match.port import startup
+from runtime.original_match.port import newgame, startup
 from runtime.original_match.port.tables import DS_PARAGRAPH, load as load_tables
 
 ROOT = Path(__file__).resolve().parents[1]
 TABLES = ROOT / "static" / "goal-exe" / "tables"
 DATE_CALL = Path(os.environ.get("E041_DATE_CALL", ROOT / ".cache" / "goal2" / "e039-r0005-date-call.sav"))
 DATE_CALL_SHA256 = "0d9c683023c7327f17bfc29900f2eff4e703641d21d3f353693f09654688494b"   # F033, E039-r0005
+GOAL_DAT = Path(os.environ.get("E041_GOAL_DAT", next(
+    (p for p in (ROOT / ".cache" / "goal2" / "GOAL.DAT", ROOT / ".cache" / "artifacts" / "goal2-67cf27d6" / "GOAL.DAT")
+     if p.is_file()), ROOT / ".cache" / "goal2" / "GOAL.DAT")))
+GOAL_DAT_SHA256 = "bc5e5c04434d31f350eb7803afc3810333393e049d50dde559797a5b068c60ca"   # artifacts/known.json
 DATES = ("1990-10-04", "1992-10-04")
 TIME = "10:00:59.89"
 # [measured: F033, E039-r0005] the date-call state's load segment, BIOS tick 0040:006C and delay calibration
@@ -173,6 +182,103 @@ class TitleAgainstTheOracle(unittest.TestCase):
                     compare(self.oracle[date], self.port(date, **change), self.ranges)
             with self.subTest(date=date, control="the other date's oracle"), self.assertRaises(AssertionError):
                 compare(self.oracle[DATES[1 - DATES.index(date)]], self.port(date), self.ranges)
+
+
+@unittest.skipUnless(GOAL_DAT.is_file(), "needs GOAL.DAT (tools/fetch_artifact.py goal2-67cf27d6)")
+class ThroughTitleStructure(unittest.TestCase):
+    """T143c1 without the oracle: what the listing says 0000:003A holds."""
+
+    def test_through_title_game_record_and_dos_variables(self):
+        tables = load_tables(TABLES)
+        goal_dat = GOAL_DAT.read_bytes()
+        for year, season in ((1990, 1992), (1992, 1994), (1991, 1992)):
+            m, host = newgame.through_title(tables, goal_dat, load=0x900, year=year, tick=1, memory_top=0x9000)
+            ds = m.DS * 16
+            word = lambda a: int.from_bytes(m.read(a, 2), "little")
+            far = lambda off: word(ds + off) + 16 * word(ds + off + 2)
+            game = far(0xA923)
+            with self.subTest(year=year):
+                self.assertEqual(m.read(game, 1), b"\x01")                  # Enter: the cursor's one manager
+                self.assertEqual(word(game + 0x3A), season)                  # 9B98..9BB1: year + 1, made even
+                self.assertEqual(m.read(game + 0x40, 1)[0], int(season % 4 == 2))
+                self.assertEqual(m.read(game + 0x6C, 4), b"\x03G-0")
+                self.assertEqual(m.read(game + 0xBD, 4), b"\x03S-0")
+                self.assertEqual(m.read(far(0xA92B) + 0x4B40, 3), b"\xff\x00\x00")
+                self.assertEqual((word(ds + 0xA965), word(ds + 0xA967), word(ds + 0xAAA4)), (0, 0xA14, 5))
+                self.assertEqual(m.read(ds + 0x9F03, 0xA14), goal_dat[-0xA14:])    # the last read, verbatim
+                countries = far(0xA917)
+                self.assertEqual([m.read(countries + 0xBF * c + 0x2E, 1)[0] for c in (1, 64, 128)], [1, 64, 128])
+
+    def test_through_title_refuses_without_a_file_service_answer(self):
+        from runtime.original_match.port.mem import PortError
+        with self.assertRaises(PortError):
+            newgame.through_title(load_tables(TABLES), b"", load=0x900, year=1992, tick=1, memory_top=0x9000,
+                                  files={})
+
+
+@unittest.skipIf(unicorn is None or not DATE_CALL.is_file() or not GOAL_DAT.is_file(),
+                 "needs unicorn, the E039 date-call state and GOAL.DAT in .cache/goal2 (F033)")
+class ThroughTitleAgainstTheOracle(unittest.TestCase):
+    """T143c1: the new game from the title's key to 0000:003A."""
+
+    @classmethod
+    def setUpClass(cls):
+        if hashlib.sha256(DATE_CALL.read_bytes()).hexdigest() != DATE_CALL_SHA256:
+            raise AssertionError(f"{DATE_CALL} is not E039-r0005's date-call state")
+        cls.goal_dat = GOAL_DAT.read_bytes()
+        if hashlib.sha256(cls.goal_dat).hexdigest() != GOAL_DAT_SHA256:
+            raise AssertionError(f"{GOAL_DAT} is not goal2-67cf27d6's GOAL.DAT")
+        cls.tables = load_tables(TABLES)
+        spec = importlib.util.spec_from_file_location("e041_writeset", ROOT / "experiments" / "E041-new-game-port" /
+                                                      "writeset.py")
+        w = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(w)
+        cls.oracle = {}
+        for date in DATES:
+            t, _, after, _ = w.run(DATE_CALL, date, TIME, keys="6E,0D", stop_at=0x3A)
+            if t.stop != "at 0000:003A":
+                raise AssertionError(f"the oracle did not reach 0000:003A: {t.stop}")
+            cls.oracle[date] = after
+        cls.ranges = excluded(ORACLE_LOAD, ORACLE_MEMORY_TOP, cls.tables)
+
+    def port(self, date, goal_dat=None, keys=None, **change):
+        inputs = dict(load=ORACLE_LOAD, year=int(date[:4]), tick=ORACLE_TICK, calibration=ORACLE_CALIBRATION,
+                      memory_top=ORACLE_MEMORY_TOP)
+        inputs.update(change)
+        m, host = newgame.through_title(self.tables, self.goal_dat if goal_dat is None else goal_dat,
+                                        manager_keys=keys, **inputs)
+        return bytes(m.read(0, startup.SIZE)), host
+
+    def test_through_title_equals_the_oracle_outside_the_excluded_ranges(self):
+        for date in DATES:
+            memory, host = self.port(date)
+            self.assertEqual([e[0] for e in host.log], ["open"] + ["read"] * 10 + ["close", "key"])
+            self.assertEqual(sum(e[3] for e in host.log if e[0] == "read"), len(self.goal_dat))
+            facts = compare(self.oracle[date], memory, self.ranges)
+            print(json.dumps({"date": date, **{k: v for k, v in facts.items() if k != "excluded"},
+                              "excluded": {n: {k: v for k, v in f.items() if k != "reason"}
+                                           for n, f in facts["excluded"].items()}}))
+
+    def test_through_title_each_input_is_sensitive(self):
+        date = DATES[1]
+        # a byte of each GOAL.DAT place: the first block's first byte, a squad table byte (DS:9F03), the last byte
+        for at in (0, len(self.goal_dat) - 0xA14 + 5, len(self.goal_dat) - 1):
+            changed = bytearray(self.goal_dat)
+            changed[at] ^= 1
+            with self.subTest(goal_dat_byte=at), self.assertRaises(AssertionError):
+                compare(self.oracle[date], self.port(date, goal_dat=bytes(changed))[0], self.ranges)
+        with self.subTest(change="year"), self.assertRaises(AssertionError):
+            compare(self.oracle[date], self.port(date, year=int(date[:4]) + 2)[0], self.ranges)
+        with self.subTest(change="manager key '2'"), self.assertRaises(AssertionError):
+            compare(self.oracle[date], self.port(date, keys=[0x32])[0], self.ranges)
+        with self.subTest(control="the other date's oracle"), self.assertRaises(AssertionError):
+            compare(self.oracle[DATES[0]], self.port(date)[0], self.ranges)
+
+    def test_through_title_refuses_a_missing_goal_dat(self):
+        from runtime.original_match.port.mem import PortError
+        m_files = {"OTHER.DAT": self.goal_dat}
+        with self.assertRaises(PortError):
+            newgame.through_title(self.tables, None, load=ORACLE_LOAD, year=1992, tick=ORACLE_TICK, files=m_files)
 
 
 if __name__ == "__main__":

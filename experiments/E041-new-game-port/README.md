@@ -138,3 +138,23 @@ from the tables and five inputs (load segment, DOS year, BIOS tick, delay calibr
   calibration; `2139:0000`'s sixteen pointers and the set DS:A943 = DS:695A ∪ DS:697A (`23E4:0831/0900/08BF`);
   `0791:F3F2`'s pointers, its 4000-byte block at DS:7C1E, DS:8336 = the tick's low word; the tune's end DS:7966 = 0x19,
   7968 = 0x0D.
+
+## Amendment 7 (2026-12-08): the title's key to 0000:003A (T143c1)
+
+`writeset.run(..., stop_at=0x3A)` stops the oracle when the main program reaches `0000:003A`, its call of the country
+selection `1771:2D15`, after the keys 'n' (the title) and Enter (the manager count, one manager).
+`runtime/original_match/port/newgame.py` ports the routines between the two, instruction by instruction: the title's
+GOAL.DAT load `1771:018A` (with `011B`), the manager-count menu `0021`, `214B:179C`, `init_new_game` `9B85` with
+`load_countries` `9A40` and `make_squad` `97CC`; `through_title` drives them from `startup.title` as the title and
+the main program call them. GOAL.EXE's DOS file library (`214B:1BF5`, `1B47`, `1A36`) is the host's, in a registry
+of its own that only the driver installs; GOAL.DAT is the caller's input.
+
+- `out/t143c1-through-title.log` (`tests/test_port_new_game.py`, all 8 tests): outside F040's nine excluded ranges
+  all 293,660 bytes equal the oracle's on both dates. The ten reads take GOAL.DAT's 44,040 bytes whole and in order.
+  Inside the ranges the stack differs in 244 (1990) and 243 (1992) bytes, all in dead frames below SP 3FF0 (the
+  title's drawing, which the native start does not make, and the frames of DOS's library under the host) and the
+  main program's uninitialised local SS:3FFC; the first screen buffer differs in 3,680 bytes because the native
+  start draws no title before the manager-count screen is unpacked over it (T143c2 must show the country selection
+  does not read what is left there). One changed GOAL.DAT byte (in the first block, in the squad table DS:9F03, and
+  the last), the year, the manager key '2' and the other date's oracle each fail the comparison; a missing GOAL.DAT
+  is refused (the original halts with 'Cannot load file').
