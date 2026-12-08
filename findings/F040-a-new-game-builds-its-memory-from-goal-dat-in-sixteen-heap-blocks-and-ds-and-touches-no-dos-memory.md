@@ -1,6 +1,6 @@
 # F040 A new game builds its memory from GOAL.DAT in sixteen heap blocks and DS, and touches no DOS memory
 
-- **Status**: proposed (T143a, T143b; #743). What is not yet read is listed under Open.
+- **Status**: proposed (T143a, T143b, T143c1; #743). What is not yet read is listed under Open.
 - **Question**: T143 (#743, from goal2 #509). For a one-manager new game, from the DOS date call (F033) to the first
   manager menu: which memory the original changes and which routine changes it. Also, which memory outside that the
   sealed port reads, so that a port can build the menu's memory without an image of the original.
@@ -122,12 +122,22 @@
   constants DS:695A and 697A. static:static/goal-exe/named/seg_2139_01.c
   static:static/goal-exe/named/seg_0791_13.c static:static/goal-exe/named/seg_1771_01.c
   static:experiments/E041-new-game-port/out/t143b-title.log:1
+- **From the title's key to the country selection, the memory follows from the title's and GOAL.DAT.** With the
+  keys 'n' and Enter, the main program reaches `0000:003A` (its call of `1771:2D15`) after `1771:018A` reads GOAL.DAT
+  whole (44,040 bytes, ten reads in file order), the manager-count menu `0021`, `214B:179C` and `init_new_game`
+  `9B85`. Ported instruction by instruction from the title's memory, these leave every byte outside the nine excluded
+  ranges equal to the original's on both dates; DOS's file calls answer with handle 5, error 0 and each read's count.
+  static:static/goal-exe/code/seg_1771_01.asm:168 static:static/goal-exe/code/seg_1771_14.asm:386
+  static:experiments/E041-new-game-port/out/t143c1-through-title.log:1
 
 ## Alternatives and limits
 
 - The read map and the differential cover the presses they ran (six from DOS 1992, five from DOS 1990) and one
   sealed round; a routine a later round reaches could read what those did not. T143d's longer comparison is the
   wider check.
+- At `0000:003A` the first screen buffer differs from the original's in 3,680 bytes: the native start draws no
+  title, and the manager-count screen is unpacked over what was there. Whether the country selection reads what is
+  left is T143c2's question.
 - The title is measured with the tune played to its end (no key during it). A key pressed during the tune leaves
   other values at DS:7966 and 7968.
 - The oracle is Unicorn from E039's date-call state, not DOSBox-X itself; the date call's own state was derived from
