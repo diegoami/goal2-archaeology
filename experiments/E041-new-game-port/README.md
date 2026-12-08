@@ -120,3 +120,21 @@ uses it, and with no `--date` replays both 1990-10-04 and 1992-10-04.
 - A correction to the earlier records: `ranges()` labels a range by its first byte, and the stack's last changed
   bytes run on into the first screen buffer at SS:4000, so `writeset-*-v2.json`'s "stack" (5,416 / 5,400) holds
   the buffer's 4,000 bytes. The stack itself changes 1,416 (1990) and 1,400 (1992) bytes. The records stay as they are.
+
+## Amendment 6 (2026-12-08): the title (T143b)
+
+`writeset.run(..., keys="")` stops the oracle at the title's first key read (`214B:08DD`, SS:SP 3875:3FF0, the title
+tune `1771:06F3` played to its end). From the date call to there the heap does not change but for `214B`'s first
+screen buffer (GOAL.DAT is read after the title's key). `runtime/original_match/port/startup.py` builds that memory
+from the tables and five inputs (load segment, DOS year, BIOS tick, delay calibration, top of DOS memory), and
+`tests/test_port_new_game.py -k title` compares it with the oracle's on both dates.
+
+- `out/t143b-title.log`: outside F040's nine excluded ranges (DOS below the load segment, GOAL.EXE's code, the LZEXE
+  leftovers, DS:86CC..86DF, DS:AAAC..AD0F, the stack, the first screen buffer, DOS above HeapEnd, A0000 and up) all
+  293,660 bytes are equal on both dates; inside them 351,478 (1990) and 351,477 (1992) differ, reported. Changing
+  the year, the tick, the calibration or the top of memory by one, or comparing with the other date's oracle, fails.
+- The title's values, by routine: System's heap variables (HeapOrg SS + 0x400, HeapPtr after the 19 allocations
+  without rounding, HeapEnd, ExitProc, PrefixSeg); `214B:206A`'s screen and buffer pointers, RNG pointer, year and
+  calibration; `2139:0000`'s sixteen pointers and the set DS:A943 = DS:695A ∪ DS:697A (`23E4:0831/0900/08BF`);
+  `0791:F3F2`'s pointers, its 4000-byte block at DS:7C1E, DS:8336 = the tick's low word; the tune's end DS:7966 = 0x19,
+  7968 = 0x0D.

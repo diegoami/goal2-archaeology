@@ -125,6 +125,15 @@
   so a native start needs the DOS time (for the RNG) but not the emulator's memory size.
   measured:experiments/E041-new-game-port/out/rbw-1992-p1-system.json, README.md Amendment 4
 
+- **The memory at the title follows from the tables and five inputs.** At the title's first key read (the tune
+  played to its end), outside nine excluded ranges (DOS's memory below and above the program, GOAL.EXE's code, the
+  LZEXE leftovers, DS:86CC..86DF, DS:AAAC..AD0F, the stack, `214B`'s first screen buffer, A0000 and up) every byte
+  follows from GOAL.EXE's tables, the load segment, the DOS year, the BIOS tick, the delay calibration and the top
+  of DOS memory: the heap is zero; the allocations are 214B's two 4000-byte buffers, the sixteen blocks and
+  `0791:F3F2`'s 4000-byte block (DS:7C1E), in that order, without rounding; DS:A943 is the union of the set
+  constants DS:695A and 697A. static:static/goal-exe/named/seg_2139_01.c, seg_0791_13.c, seg_1771_01.c
+  measured:experiments/E041-new-game-port/out/t143b-title.log
+
 ## Open (for T143b and T143c)
 
 - What each of those DS variables means (T143b and T143c port the routines that write them); the stack's 1.4 KB (live

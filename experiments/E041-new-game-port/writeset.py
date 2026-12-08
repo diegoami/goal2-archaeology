@@ -89,7 +89,7 @@ def resolve(entries, mem, load, ss):
 
 def run(state, date, time, keys=KEYS):
     hms, _, hh = time.partition(".")
-    t = E039.DateTrace(Path(state).read_bytes(), [int(k, 16) for k in keys.split(",")],
+    t = E039.DateTrace(Path(state).read_bytes(), [int(k, 16) for k in keys.split(",") if k],
                        tuple(int(x) for x in hms.split(":")), tuple(int(x) for x in date.split("-")),
                        key_polls=[KEY_POLLS], hundredths=int(hh or 0))
     before, ss = bytes(t.mu.mem_read(0, SIZE)), t.r("SS")

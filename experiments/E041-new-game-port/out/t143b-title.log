@@ -1,0 +1,25 @@
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/goal2-archaeology
+plugins: anyio-4.15.1
+collecting ... collected 5 items
+
+tests/test_port_new_game.py::TitleStructure::test_title_refuses_a_memory_too_small_for_the_program PASSED
+tests/test_port_new_game.py::TitleStructure::test_title_the_heap_follows_the_load_segment PASSED
+tests/test_port_new_game.py::TitleStructure::test_title_the_route_finds_the_program_and_the_module_is_the_tables PASSED
+tests/test_port_new_game.py::TitleAgainstTheOracle::test_title_each_input_is_sensitive SUBPASSED(date='1990-10-04', change={'year': 1991})
+tests/test_port_new_game.py::TitleAgainstTheOracle::test_title_each_input_is_sensitive SUBPASSED(date='1990-10-04', change={'tick': 655439})
+tests/test_port_new_game.py::TitleAgainstTheOracle::test_title_each_input_is_sensitive SUBPASSED(date='1990-10-04', change={'calibration': 4280})
+tests/test_port_new_game.py::TitleAgainstTheOracle::test_title_each_input_is_sensitive SUBPASSED(date='1990-10-04', change={'memory_top': 30802})
+tests/test_port_new_game.py::TitleAgainstTheOracle::test_title_each_input_is_sensitive SUBPASSED(date='1990-10-04', control="the other date's oracle")
+tests/test_port_new_game.py::TitleAgainstTheOracle::test_title_each_input_is_sensitive SUBPASSED(date='1992-10-04', change={'year': 1993})
+tests/test_port_new_game.py::TitleAgainstTheOracle::test_title_each_input_is_sensitive SUBPASSED(date='1992-10-04', change={'tick': 655439})
+tests/test_port_new_game.py::TitleAgainstTheOracle::test_title_each_input_is_sensitive SUBPASSED(date='1992-10-04', change={'calibration': 4280})
+tests/test_port_new_game.py::TitleAgainstTheOracle::test_title_each_input_is_sensitive SUBPASSED(date='1992-10-04', change={'memory_top': 30802})
+tests/test_port_new_game.py::TitleAgainstTheOracle::test_title_each_input_is_sensitive SUBPASSED(date='1992-10-04', control="the other date's oracle")
+tests/test_port_new_game.py::TitleAgainstTheOracle::test_title_each_input_is_sensitive PASSED
+tests/test_port_new_game.py::TitleAgainstTheOracle::test_title_equals_the_oracle_outside_the_excluded_ranges {"date": "1990-10-04", "outside_excluded_equal": true, "compared_bytes": 293660, "excluded": {"dos": {"bytes": 33328, "differing": 1741}, "code": {"bytes": 142044, "differing": 136064}, "leftovers": {"bytes": 2768, "differing": 2614}, "86CC": {"bytes": 20, "differing": 17}, "crt-textrec-vectors": {"bytes": 612, "differing": 110}, "stack": {"bytes": 16384, "differing": 286}, "screen-buffer-1": {"bytes": 4000, "differing": 4000}, "dos-above": {"bytes": 162544, "differing": 14}, "upper": {"bytes": 458752, "differing": 206632}}}
+{"date": "1992-10-04", "outside_excluded_equal": true, "compared_bytes": 293660, "excluded": {"dos": {"bytes": 33328, "differing": 1741}, "code": {"bytes": 142044, "differing": 136064}, "leftovers": {"bytes": 2768, "differing": 2614}, "86CC": {"bytes": 20, "differing": 17}, "crt-textrec-vectors": {"bytes": 612, "differing": 110}, "stack": {"bytes": 16384, "differing": 285}, "screen-buffer-1": {"bytes": 4000, "differing": 4000}, "dos-above": {"bytes": 162544, "differing": 14}, "upper": {"bytes": 458752, "differing": 206632}}}
+PASSED
+
+=============== 5 passed, 10 subtests passed in 76.88s (0:01:16) ===============
