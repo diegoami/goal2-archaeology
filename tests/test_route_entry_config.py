@@ -292,9 +292,12 @@ def accepted_default_fields(record):
     historical=copy.deepcopy(record)
     calls=historical['result'].get('ports',{}).get('calls',{})
     from original_match.port import preplay        # T140: the Play action's pre-step ports, never reached by a match
+    from original_match.port import newgame        # T143c1: the new game's ports, never reached by a round either
     later=(('0791:DDCB','DDCB'),('0791:E2E6','E2E6'))+tuple((a,'T140 '+a) for a in sorted(preplay.PORTS.entries))
+    later+=tuple((a,'T143c1 '+a) for a in sorted(newgame.PORTS.entries))
     names=historical['result'].get('ports',{}).get('names')
-    if names is not None and 'preplay' in names:names.remove('preplay')   # the module itself, loaded by 'all' since T140
+    for module in ('preplay','newgame'):              # the modules themselves, loaded by 'all' since T140 / T143c1
+        if names is not None and module in names:names.remove(module)
     for address,name in later:
         if address in calls:
             assert calls[address]==0,'historical default executed '+name
