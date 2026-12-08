@@ -107,6 +107,13 @@
   arithmetic on the load segment (the heap's origin SS + 0x400, ExitProc load + 214B:136B, PrefixSeg load − 0x10, the
   set-DS immediate load + 0x2581), except the top of DOS memory (DS:7B4A) and the RNG words.
   measured:.cache state, experiments/E041-new-game-port/README.md Amendment 3
+- **The remaining DS ranges, by the routines that address them.** DS:7C16..7C29: every word is addressed by
+  `0791:F3F2` (the unit start-up after the date call that also seeds 8336), several also by 0791's match routines.
+  DS:9B43..9B67: 1771's title and new-game routines (`1771:0BC4`, `11E1`, `1289`, `13D0`, `157D`, `25EA`, `26B9`) and
+  0791 (`B19D`). DS:A964/A965: `214B:0755` (the video-mode set-up) and 214B's screen routines, with `1771:0F58`,
+  `0FB1`, `157D`. DS:AAA4: 214B's screen routines (`19F4`, `1A36`, `1AD1`, `1B47`); AAA6..AAAA: `235C:0136`, `0159`
+  (the DOS unit) and `214B:0813`; AAB0: `2382:00E7`; AAB2: 24 routines, the main menu loop `000E:7439` among them.
+  static:static/goal-exe/datarefs.tsv
 - **The write set, as a range list.** `experiments/E041-new-game-port/f040-ranges.json` lists, relative to DS, SS, the
   far pointers DS:9B68..9B78, A917..A93F, A96E, A972 and the text screen, every range the new game changes: the DS
   ranges of the table above, the stack, the two screen buffers, the sixteen blocks at their allocated sizes, and the
@@ -118,7 +125,7 @@
   so a native start needs the DOS time (for the RNG) but not the emulator's memory size.
   measured:experiments/E041-new-game-port/out/rbw-1992-p1-system.json, README.md Amendment 4
 
-## Open (T143a continues)
+## Open (for T143b and T143c)
 
-- The DS ranges after the date call by routine (7C16..7C29 `0791:F3F2`, 8336, A964/A965 and AAA4..AAB2 `214B`/`2382`/
-  `235C`), the stack's 1.4 KB (live frames at the menu or dead leftovers), the screen.
+- What each of those DS variables means (T143b and T143c port the routines that write them); the stack's 1.4 KB (live
+  frames at the menu or dead leftovers); the screen.
