@@ -1,0 +1,391 @@
+{
+ "argv": [
+  "presses",
+  ".cache/e041/menu-1992.json",
+  "--presses",
+  "2",
+  "--out",
+  "experiments/E041-new-game-port/out/rbw-1992-p2-startup.json"
+ ],
+ "menu": {
+  "ss": 14453,
+  "sp": 16106,
+  "stop": "keys done",
+  "date": "1992-10-04",
+  "time": "10:00:59.89"
+ },
+ "steps": [
+  {
+   "press": 1,
+   "status": "complete",
+   "matches": 1
+  },
+  {
+   "press": 2,
+   "status": "complete",
+   "matches": 1
+  }
+ ],
+ "bookkeeping_reads": 18,
+ "watched": {
+  "ivt": {
+   "bytes": 1024,
+   "read_first": 0,
+   "written_first": 0,
+   "read_first_ranges": []
+  },
+  "bios": {
+   "bytes": 256,
+   "read_first": 0,
+   "written_first": 0,
+   "read_first_ranges": []
+  },
+  "dos-psp": {
+   "bytes": 32048,
+   "read_first": 0,
+   "written_first": 0,
+   "read_first_ranges": []
+  },
+  "leftovers": {
+   "bytes": 2790,
+   "read_first": 109,
+   "written_first": 2679,
+   "read_first_ranges": [
+    [
+     "355C5",
+     "355C8"
+    ],
+    [
+     "355CF",
+     "355D2"
+    ],
+    [
+     "35656",
+     "35666"
+    ],
+    [
+     "35B2E",
+     "35B30"
+    ],
+    [
+     "35B3B",
+     "35B3C"
+    ],
+    [
+     "35B45",
+     "35B47"
+    ],
+    [
+     "35B5B",
+     "35B5D"
+    ],
+    [
+     "35B66",
+     "35B67"
+    ],
+    [
+     "35B71",
+     "35B73"
+    ],
+    [
+     "35B7C",
+     "35B7D"
+    ],
+    [
+     "35B87",
+     "35B89"
+    ],
+    [
+     "35B92",
+     "35B93"
+    ],
+    [
+     "35B9D",
+     "35B9F"
+    ],
+    [
+     "35BA8",
+     "35BA9"
+    ],
+    [
+     "35BB3",
+     "35BB5"
+    ],
+    [
+     "35BBE",
+     "35BBF"
+    ],
+    [
+     "35BC9",
+     "35BCB"
+    ],
+    [
+     "35BD4",
+     "35BD5"
+    ],
+    [
+     "35BDF",
+     "35BE1"
+    ],
+    [
+     "35BEA",
+     "35BEB"
+    ],
+    [
+     "35BF5",
+     "35BF7"
+    ],
+    [
+     "35C00",
+     "35C01"
+    ],
+    [
+     "35C0B",
+     "35C0D"
+    ],
+    [
+     "35C21",
+     "35C23"
+    ],
+    [
+     "35C2C",
+     "35C2D"
+    ],
+    [
+     "35C37",
+     "35C39"
+    ],
+    [
+     "35C4D",
+     "35C4F"
+    ],
+    [
+     "35C58",
+     "35C59"
+    ],
+    [
+     "35C63",
+     "35C65"
+    ],
+    [
+     "35C6E",
+     "35C6F"
+    ],
+    [
+     "35C79",
+     "35C7B"
+    ],
+    [
+     "35C84",
+     "35C85"
+    ],
+    [
+     "35C8F",
+     "35C91"
+    ],
+    [
+     "35C9A",
+     "35C9B"
+    ],
+    [
+     "35CA5",
+     "35CA7"
+    ],
+    [
+     "35CB0",
+     "35CB1"
+    ],
+    [
+     "35CBB",
+     "35CBD"
+    ],
+    [
+     "35CC6",
+     "35CC7"
+    ],
+    [
+     "35CD1",
+     "35CD3"
+    ],
+    [
+     "35CDC",
+     "35CDD"
+    ],
+    [
+     "35CE7",
+     "35CE9"
+    ],
+    [
+     "35CF2",
+     "35CF3"
+    ],
+    [
+     "35CFD",
+     "35CFF"
+    ],
+    [
+     "35D08",
+     "35D09"
+    ],
+    [
+     "35D13",
+     "35D15"
+    ],
+    [
+     "35D1E",
+     "35D1F"
+    ],
+    [
+     "35D3C",
+     "35D40"
+    ],
+    [
+     "35D4A",
+     "35D4C"
+    ],
+    [
+     "35D53",
+     "35D5A"
+    ],
+    [
+     "35D5B",
+     "35D5D"
+    ],
+    [
+     "35D5F",
+     "35D61"
+    ],
+    [
+     "35D63",
+     "35D64"
+    ],
+    [
+     "35D69",
+     "35D6A"
+    ],
+    [
+     "35D76",
+     "35D78"
+    ]
+   ]
+  },
+  "stack": {
+   "bytes": 16384,
+   "read_first": 75,
+   "written_first": 1682,
+   "read_first_ranges": [
+    [
+     "3BF9C",
+     "3BFA8"
+    ],
+    [
+     "3C1B0",
+     "3C1BE"
+    ],
+    [
+     "3C504",
+     "3C50E"
+    ],
+    [
+     "3C516",
+     "3C524"
+    ],
+    [
+     "3C592",
+     "3C5A1"
+    ],
+    [
+     "3C5A2",
+     "3C5A3"
+    ],
+    [
+     "3C5A4",
+     "3C5AC"
+    ],
+    [
+     "3C5B6",
+     "3C5B7"
+    ]
+   ]
+  },
+  "vga": {
+   "bytes": 98304,
+   "read_first": 0,
+   "written_first": 0,
+   "read_first_ranges": []
+  },
+  "screen": {
+   "bytes": 32768,
+   "read_first": 4000,
+   "written_first": 0,
+   "read_first_ranges": [
+    [
+     "B8000",
+     "B8FA0"
+    ]
+   ]
+  },
+  "upper": {
+   "bytes": 327680,
+   "read_first": 0,
+   "written_first": 0,
+   "read_first_ranges": []
+  },
+  "startup-86CC": {
+   "bytes": 20,
+   "read_first": 0,
+   "written_first": 20,
+   "read_first_ranges": []
+  },
+  "startup-A96C": {
+   "bytes": 16,
+   "read_first": 14,
+   "written_first": 2,
+   "read_first_ranges": [
+    [
+     "383AC",
+     "383B6"
+    ],
+    [
+     "383B8",
+     "383BC"
+    ]
+   ]
+  },
+  "startup-A9FF": {
+   "bytes": 2,
+   "read_first": 2,
+   "written_first": 0,
+   "read_first_ranges": [
+    [
+     "3843F",
+     "38441"
+    ]
+   ]
+  },
+  "startup-crt-AAAC": {
+   "bytes": 20,
+   "read_first": 0,
+   "written_first": 1,
+   "read_first_ranges": []
+  },
+  "startup-input-AAC0": {
+   "bytes": 256,
+   "read_first": 0,
+   "written_first": 0,
+   "read_first_ranges": []
+  },
+  "startup-output-ABC0": {
+   "bytes": 256,
+   "read_first": 0,
+   "written_first": 0,
+   "read_first_ranges": []
+  },
+  "startup-saveint-ACC0": {
+   "bytes": 80,
+   "read_first": 0,
+   "written_first": 0,
+   "read_first_ranges": []
+  }
+ }
+}

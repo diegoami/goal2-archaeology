@@ -81,3 +81,18 @@ game writes), the stack below the menu's SP and the text screen zeroed, and comp
 - `out/diff-1990.json`, `out/diff-1990.log` (the rerun): presses 1..5 as in 1992 (`other_ranges` empty, initialised
   and code-data equal); the two differing bytes of DS:7B70..8655 are DS:7C3C..7C3D on every press, a word the
   presses never write; press 6 stops at the original's refusal of Denmark's eleven.
+
+## Amendment 3 (2026-12-08): the start-up's own values
+
+`rbw.py presses` also watches the DS values the start-up sets before the date call and the new game leaves alone:
+DS:86CC..86DF, A96C..A97B, A9FF..AA00, the CRT variables AAAC..AABF, the Input and Output TextRecs (AAC0, ABC0) and
+the System unit's saved interrupt vectors ACC0..AD0F (DOSBox-X's own vector values).
+
+- `out/rbw-1992-p2-startup.json` (two presses, both complete with one match): read first, DS:A96C..A975 (the screen
+  segment B800 and the pointers to `214B`'s two screen buffers), A978..A97B (the RNG pointer, DS:7B62) and A9FF..AA00
+  (the delay calibration). Written first: DS:86CC..86DF, and the one CRT byte touched. Never touched: the
+  TextRecs and the saved vectors. The other regions as in `rbw-1990-p1.json`.
+- At the menu, on both dates, the state's 26 initialised bytes differing from the tables are the same: DS:7966,
+  7968, 7B34..7B39 and 7B42..7B44 (3C75, the heap's origin SS + 0x400), 7B46..47 (67EE), 7B4A..4B (7851, the top of
+  DOS memory), 7B52..55 (ExitProc 296E:136B = load + 214B), 7B5C..5D (PrefixSeg 0813 = load − 0x10), 7B62..65 (the RNG
+  words) and 7B68. The two code-data bytes are the set-DS stub's relocated immediate 2DA4 (#638).

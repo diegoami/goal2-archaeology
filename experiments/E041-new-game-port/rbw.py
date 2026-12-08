@@ -55,6 +55,12 @@ def presses(a):
     watch = {"ivt": (0, 0x400), "bios": (0x400, 0x500), "dos-psp": (0x500, module),
              "leftovers": (ds + 0x7B70, ds + 0x8656), "stack": (ss * 16, ss * 16 + 0x4000),
              "vga": (0xA0000, 0xB8000), "screen": (0xB8000, 0xC0000), "upper": (0xC0000, 0x110000)}
+    # [Amendment 3] the start-up's own DS values outside DS:7B70..8655, by group (F040)
+    for name, lo, hi in (("startup-86CC", 0x86CC, 0x86E0), ("startup-A96C", 0xA96C, 0xA97C),
+                         ("startup-A9FF", 0xA9FF, 0xAA01), ("startup-crt-AAAC", 0xAAAC, 0xAAC0),
+                         ("startup-input-AAC0", 0xAAC0, 0xABC0), ("startup-output-ABC0", 0xABC0, 0xACC0),
+                         ("startup-saveint-ACC0", 0xACC0, 0xAD10)):
+        watch[name] = (ds + lo, ds + hi)
     size = 0x110000
     mask = bytearray(size)
     for k, (s, e) in enumerate(watch.values(), 1):

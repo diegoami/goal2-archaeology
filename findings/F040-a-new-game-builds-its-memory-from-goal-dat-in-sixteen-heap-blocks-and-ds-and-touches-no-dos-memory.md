@@ -94,10 +94,19 @@
   The presses do not reach every routine of a season, so this holds for what they ran: T143d's longer comparison
   is the wider check.
 
+- **Of the start-up's own values, the port reads five: the screen segment, the two buffer pointers, the RNG pointer
+  and the delay calibration.** Watched through two sealed presses: DS:A96C..A975 (B800 and the pointers to the two
+  screen buffers), A978..A97B (DS:7B62) and A9FF..AA00 (the calibration, 0x10B7 under E039's fixed cycles) are read
+  before any write. DS:86CC..86DF and the CRT variables are written first; the Input and Output TextRecs (DS:AAC0,
+  ABC0) and the saved interrupt vectors (DS:ACC0..AD0F, DOSBox-X's values) are not touched.
+  measured:experiments/E041-new-game-port/out/rbw-1992-p2-startup.json The initialised bytes the start-up changes are
+  arithmetic on the load segment (the heap's origin SS + 0x400, ExitProc load + 214B:136B, PrefixSeg load − 0x10, the
+  set-DS immediate load + 0x2581), except the top of DOS memory (DS:7B4A) and the RNG words.
+  measured:.cache state, experiments/E041-new-game-port/README.md Amendment 3
+
 ## Open (T143a continues)
 
-- The start-up before the date call: the 2,864 nonzero bytes of DS:7B70 up to SS:0000 that the date-call state
-  already holds (System `23E4:0000`, CRT `2382:0000` and `214B:206A` above), and whether the port reads DS:A9FF.
+- Whether the port reads DS:7B4A (the top of DOS memory, the emulator's own) and the heap variables 7B34..7B47.
 - The DS ranges after the date call by routine (7C16..7C29 `0791:F3F2`, 8336, A964/A965 and AAA4..AAB2 `214B`/`2382`/
   `235C`), the stack's 5.4 KB (live frames at the menu or dead leftovers), the screen.
 - Which of the unchanged regions (IVT, BIOS data, DOS, PSP, the VGA planes, the ROMs) the sealed port reads: the
