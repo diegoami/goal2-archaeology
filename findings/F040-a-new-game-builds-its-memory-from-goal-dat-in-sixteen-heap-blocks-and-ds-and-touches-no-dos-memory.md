@@ -103,11 +103,12 @@
   arithmetic on the load segment (the heap's origin SS + 0x400, ExitProc load + 214B:136B, PrefixSeg load − 0x10, the
   set-DS immediate load + 0x2581), except the top of DOS memory (DS:7B4A) and the RNG words.
   measured:.cache state, experiments/E041-new-game-port/README.md Amendment 3
+- **Of System's variables, the port reads only the RNG word.** Over a press, of DS:7B30..7B6F only DS:7B62..7B63 is
+  read before written; the top of DOS memory (7B4A) and the heap's origin, pointer and end (7B34..7B47) are never read,
+  so a native start needs the DOS time (for the RNG) but not the emulator's memory size.
+  measured:experiments/E041-new-game-port/out/rbw-1992-p1-system.json, README.md Amendment 4
 
 ## Open (T143a continues)
 
-- Whether the port reads DS:7B4A (the top of DOS memory, the emulator's own) and the heap variables 7B34..7B47.
 - The DS ranges after the date call by routine (7C16..7C29 `0791:F3F2`, 8336, A964/A965 and AAA4..AAB2 `214B`/`2382`/
   `235C`), the stack's 5.4 KB (live frames at the menu or dead leftovers), the screen.
-- Which of the unchanged regions (IVT, BIOS data, DOS, PSP, the VGA planes, the ROMs) the sealed port reads: the
-  BIOS tick 0040:006C first.

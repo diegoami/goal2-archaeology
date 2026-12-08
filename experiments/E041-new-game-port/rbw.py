@@ -59,7 +59,8 @@ def presses(a):
     for name, lo, hi in (("startup-86CC", 0x86CC, 0x86E0), ("startup-A96C", 0xA96C, 0xA97C),
                          ("startup-A9FF", 0xA9FF, 0xAA01), ("startup-crt-AAAC", 0xAAAC, 0xAAC0),
                          ("startup-input-AAC0", 0xAAC0, 0xABC0), ("startup-output-ABC0", 0xABC0, 0xACC0),
-                         ("startup-saveint-ACC0", 0xACC0, 0xAD10)):
+                         ("startup-saveint-ACC0", 0xACC0, 0xAD10),
+                         ("system-7B30", 0x7B30, 0x7B70)):   # [Amendment 4] System's variables in the initialised data
         watch[name] = (ds + lo, ds + hi)
     size = 0x110000
     mask = bytearray(size)

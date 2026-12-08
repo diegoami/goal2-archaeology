@@ -96,3 +96,13 @@ the System unit's saved interrupt vectors ACC0..AD0F (DOSBox-X's own vector valu
   7968, 7B34..7B39 and 7B42..7B44 (3C75, the heap's origin SS + 0x400), 7B46..47 (67EE), 7B4A..4B (7851, the top of
   DOS memory), 7B52..55 (ExitProc 296E:136B = load + 214B), 7B5C..5D (PrefixSeg 0813 = load − 0x10), 7B62..65 (the RNG
   words) and 7B68. The two code-data bytes are the set-DS stub's relocated immediate 2DA4 (#638).
+
+## Amendment 4 (2026-12-08): System's variables
+
+`rbw.py presses` also watches DS:7B30..7B6F, the System unit's initialised variables (the heap's origin, pointer and
+end, the top of DOS memory, ExitProc, PrefixSeg, the RNG words).
+
+- `out/rbw-1992-p1-system.json` (one press, complete with one match): of the 64 bytes, read first only DS:7B62..7B63
+  (the low RNG word the start-up set from the DOS time); six bytes are written first; the rest are not touched. The
+  port does not read the top of DOS memory (7B4A) or the heap variables (7B34..7B47): a native start may hold them at
+  any value, and the menu's values are kept for the full-memory comparison only.
