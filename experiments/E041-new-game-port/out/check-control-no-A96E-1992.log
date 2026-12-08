@@ -1,0 +1,3 @@
+{"argv": ["/home/user/goal2/.cache/e039-r0005-date-call.sav", "--date", "1992-10-04", "--check", "experiments/E041-new-game-port/out/f040-ranges-control-no-A96E.json", "--out", "experiments/E041-new-game-port/out/check-control-no-A96E-1992.json"], "stop": "keys done", "load": "0823", "ss": "3875", "bytes_by_region": {"module": 10, "ds-bss": 3293, "stack": 5400, "heap": 77651, "screen": 3097}} 12578 ranges
+bytes outside the listed ranges: 4000
+exit 1

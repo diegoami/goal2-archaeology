@@ -1,0 +1,84 @@
+{
+ "argv": [
+  "/home/user/goal2/.cache/e039-r0005-date-call.sav",
+  "--date",
+  "1992-10-04",
+  "--out",
+  "experiments/E041-new-game-port/out/goaldat-1992.json"
+ ],
+ "stop": "keys done",
+ "file_size": 44040,
+ "pieces_total": 44040,
+ "pieces": [
+  {
+   "piece": "heap DS:9B68",
+   "file_offset": 0,
+   "size": 2064,
+   "linear": "3E690",
+   "equal_at_menu": 2064
+  },
+  {
+   "piece": "heap DS:9B6C",
+   "file_offset": 2064,
+   "size": 33671,
+   "linear": "3EEA0",
+   "equal_at_menu": 33671
+  },
+  {
+   "piece": "heap DS:9B70",
+   "file_offset": 35735,
+   "size": 3061,
+   "linear": "47227",
+   "equal_at_menu": 3061
+  },
+  {
+   "piece": "heap DS:9B74",
+   "file_offset": 38796,
+   "size": 1755,
+   "linear": "47E1C",
+   "equal_at_menu": 1748
+  },
+  {
+   "piece": "heap DS:9B78",
+   "file_offset": 40551,
+   "size": 135,
+   "linear": "484F7",
+   "equal_at_menu": 134
+  },
+  {
+   "piece": "ds DS:9D80",
+   "file_offset": 40686,
+   "size": 387,
+   "linear": "377C0",
+   "equal_at_menu": 387
+  },
+  {
+   "piece": "ds DS:9B7C",
+   "file_offset": 41073,
+   "size": 129,
+   "linear": "375BC",
+   "equal_at_menu": 129
+  },
+  {
+   "piece": "ds DS:9BFD",
+   "file_offset": 41202,
+   "size": 129,
+   "linear": "3763D",
+   "equal_at_menu": 129
+  },
+  {
+   "piece": "ds DS:9C7E",
+   "file_offset": 41331,
+   "size": 129,
+   "linear": "376BE",
+   "equal_at_menu": 129
+  },
+  {
+   "piece": "ds DS:9F03",
+   "file_offset": 41460,
+   "size": 2580,
+   "linear": "37943",
+   "equal_at_menu": 2580
+  }
+ ]
+}

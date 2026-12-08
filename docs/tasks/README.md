@@ -211,3 +211,4 @@ exists.
 - [T139](T139.md): opt-in SDK pause and explicit Exit at the watched post-match review callback (#730).
 
 - [T140](T140.md): the sealed manager-menu Play action's pre-Play steps on the port (upstream #705); leaves [T140a](T140a.md) (replacement leaves 4CF7, 1B2E, 544D, 54F0), [T140b](T140b.md) (the retirement news 50D4), [T140c](T140c.md) (56F3 replace_retiree, 57E5 managed_retirement_scan), [T140d](T140d.md) (the finals squad news 5AC5, 5CF4), [T140e](T140e.md) (the sealed `play_action()` and its proof).
+- [T143](T143.md): the original's new game as a sealed port, a career's first manager menu without an image of the original (#743, goal2 #509); leaves T143a (the write set, F040), T143b (start-up to the title), T143c (the title to the menu), T143d (the first presses and the delivery).

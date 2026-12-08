@@ -1,0 +1,6 @@
+{'press': 1, 'statuses': ['complete', 'complete'], 'memory_differing': 28987, 'by_region': {'leftovers': 2, 'stack': 217, 'screen': 28768}, 'initialised_equal': True, 'code_data_equal': True}
+{'press': 2, 'statuses': ['complete', 'complete'], 'memory_differing': 28906, 'by_region': {'leftovers': 2, 'stack': 136, 'screen': 28768}, 'initialised_equal': True, 'code_data_equal': True}
+{'press': 3, 'statuses': ['complete', 'complete'], 'memory_differing': 28906, 'by_region': {'leftovers': 2, 'stack': 136, 'screen': 28768}, 'initialised_equal': True, 'code_data_equal': True}
+{'press': 4, 'statuses': ['complete', 'complete'], 'memory_differing': 28906, 'by_region': {'leftovers': 2, 'stack': 136, 'screen': 28768}, 'initialised_equal': True, 'code_data_equal': True}
+{'press': 5, 'statuses': ['complete', 'complete'], 'memory_differing': 28885, 'by_region': {'leftovers': 2, 'stack': 115, 'screen': 28768}, 'initialised_equal': True, 'code_data_equal': True}
+{'press': 6, 'statuses': ['complete', 'complete'], 'memory_differing': 28866, 'by_region': {'leftovers': 2, 'stack': 96, 'screen': 28768}, 'initialised_equal': True, 'code_data_equal': True}

@@ -1,0 +1,173 @@
+{
+ "comment": "CONTROL: F040 minus 214B first screen buffer; --check must fail",
+ "ranges": [
+  {
+   "base": "ds",
+   "from": "7966",
+   "to": "7969",
+   "name": "initialised data DS:7966..7968 (routine not yet named)"
+  },
+  {
+   "base": "ds",
+   "from": "7B44",
+   "to": "7B48",
+   "name": "System's heap variables DS:7B44..7B47 (the 16 allocations of 2139:0000 run in between)"
+  },
+  {
+   "base": "ds",
+   "from": "7B62",
+   "to": "7B69",
+   "name": "the RNG words DS:7B62..7B65 and 7B68, seeded from the DOS time (F032)"
+  },
+  {
+   "base": "ds",
+   "from": "7C16",
+   "to": "7C2A",
+   "name": "0791:F3F2's variables"
+  },
+  {
+   "base": "ds",
+   "from": "8336",
+   "to": "8338",
+   "name": "DS:8336, seeded by 0791:F3F2 from the BIOS tick"
+  },
+  {
+   "base": "ds",
+   "from": "9B43",
+   "to": "9F03",
+   "name": "the game's DS variables: the heap pointers 9B68..9B7B and GOAL.DAT's DS pieces 9B7C, 9BFD, 9C7E, 9D80"
+  },
+  {
+   "base": "ds",
+   "from": "9F03",
+   "to": "A978",
+   "name": "GOAL.DAT's DS piece 9F03 (0xA14), the heap pointers A917..A942, 214B's buffer pointers A96C..A975"
+  },
+  {
+   "base": "ds",
+   "from": "A9FD",
+   "to": "A9FF",
+   "name": "the start year (F033)"
+  },
+  {
+   "base": "ds",
+   "from": "AAA4",
+   "to": "AAB3",
+   "name": "uninitialised data DS:AAA4..AAB2 (214B/2382/235C, routine not yet named)"
+  },
+  {
+   "base": "ss",
+   "from": "0000",
+   "to": "4000",
+   "name": "the stack (Turbo Pascal's 16 KB, SS:0000..3FFF): frames and dead frames"
+  },
+  {
+   "base": "ptr:DS:A972",
+   "from": "0000",
+   "to": "0FA0",
+   "name": "214B's second screen buffer (4000 bytes)"
+  },
+  {
+   "base": "ptr:DS:9B68",
+   "from": "0000",
+   "to": "0810",
+   "name": "heap block 9B68"
+  },
+  {
+   "base": "ptr:DS:9B6C",
+   "from": "0000",
+   "to": "8387",
+   "name": "heap block 9B6C"
+  },
+  {
+   "base": "ptr:DS:9B70",
+   "from": "0000",
+   "to": "0BF5",
+   "name": "heap block 9B70"
+  },
+  {
+   "base": "ptr:DS:9B74",
+   "from": "0000",
+   "to": "06DB",
+   "name": "heap block 9B74 (manager names, 13 bytes each)"
+  },
+  {
+   "base": "ptr:DS:9B78",
+   "from": "0000",
+   "to": "0087",
+   "name": "heap block 9B78 (manager initials)"
+  },
+  {
+   "base": "ptr:DS:A917",
+   "from": "0000",
+   "to": "603F",
+   "name": "heap block A917"
+  },
+  {
+   "base": "ptr:DS:A91B",
+   "from": "0000",
+   "to": "EF24",
+   "name": "heap block A91B"
+  },
+  {
+   "base": "ptr:DS:A91F",
+   "from": "0000",
+   "to": "0195",
+   "name": "heap block A91F"
+  },
+  {
+   "base": "ptr:DS:A923",
+   "from": "0000",
+   "to": "010E",
+   "name": "heap block A923"
+  },
+  {
+   "base": "ptr:DS:A927",
+   "from": "0000",
+   "to": "03C2",
+   "name": "heap block A927"
+  },
+  {
+   "base": "ptr:DS:A92B",
+   "from": "0000",
+   "to": "4B48",
+   "name": "heap block A92B"
+  },
+  {
+   "base": "ptr:DS:A92F",
+   "from": "0000",
+   "to": "2448",
+   "name": "heap block A92F"
+  },
+  {
+   "base": "ptr:DS:A933",
+   "from": "0000",
+   "to": "1C00",
+   "name": "heap block A933"
+  },
+  {
+   "base": "ptr:DS:A937",
+   "from": "0000",
+   "to": "0348",
+   "name": "heap block A937"
+  },
+  {
+   "base": "ptr:DS:A93B",
+   "from": "0000",
+   "to": "0348",
+   "name": "heap block A93B"
+  },
+  {
+   "base": "ptr:DS:A93F",
+   "from": "0000",
+   "to": "01E0",
+   "name": "heap block A93F"
+  },
+  {
+   "base": "linear",
+   "from": "B8000",
+   "to": "B8FA0",
+   "name": "the colour text screen, page 0 (80x25x2)"
+  }
+ ]
+}

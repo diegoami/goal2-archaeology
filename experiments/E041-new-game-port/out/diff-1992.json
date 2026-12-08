@@ -1,0 +1,115 @@
+{
+ "argv": [
+  "diff",
+  ".cache/e041/menu-1992.json",
+  "--presses",
+  "6",
+  "--out",
+  "experiments/E041-new-game-port/out/diff-1992.json"
+ ],
+ "menu": {
+  "ss": 14453,
+  "sp": 16106,
+  "stop": "keys done",
+  "date": "1992-10-04",
+  "time": "10:00:59.89"
+ },
+ "presses": [
+  {
+   "press": 1,
+   "statuses": [
+    "complete",
+    "complete"
+   ],
+   "memory_differing": 28987,
+   "by_region": {
+    "leftovers": 2,
+    "stack": 217,
+    "screen": 28768
+   },
+   "other_ranges": [],
+   "initialised_equal": true,
+   "code_data_equal": true
+  },
+  {
+   "press": 2,
+   "statuses": [
+    "complete",
+    "complete"
+   ],
+   "memory_differing": 28906,
+   "by_region": {
+    "leftovers": 2,
+    "stack": 136,
+    "screen": 28768
+   },
+   "other_ranges": [],
+   "initialised_equal": true,
+   "code_data_equal": true
+  },
+  {
+   "press": 3,
+   "statuses": [
+    "complete",
+    "complete"
+   ],
+   "memory_differing": 28906,
+   "by_region": {
+    "leftovers": 2,
+    "stack": 136,
+    "screen": 28768
+   },
+   "other_ranges": [],
+   "initialised_equal": true,
+   "code_data_equal": true
+  },
+  {
+   "press": 4,
+   "statuses": [
+    "complete",
+    "complete"
+   ],
+   "memory_differing": 28906,
+   "by_region": {
+    "leftovers": 2,
+    "stack": 136,
+    "screen": 28768
+   },
+   "other_ranges": [],
+   "initialised_equal": true,
+   "code_data_equal": true
+  },
+  {
+   "press": 5,
+   "statuses": [
+    "complete",
+    "complete"
+   ],
+   "memory_differing": 28885,
+   "by_region": {
+    "leftovers": 2,
+    "stack": 115,
+    "screen": 28768
+   },
+   "other_ranges": [],
+   "initialised_equal": true,
+   "code_data_equal": true
+  },
+  {
+   "press": 6,
+   "statuses": [
+    "complete",
+    "complete"
+   ],
+   "memory_differing": 28866,
+   "by_region": {
+    "leftovers": 2,
+    "stack": 96,
+    "screen": 28768
+   },
+   "other_ranges": [],
+   "initialised_equal": true,
+   "code_data_equal": true
+  }
+ ]
+}

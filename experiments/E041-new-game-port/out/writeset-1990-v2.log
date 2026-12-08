@@ -1,0 +1,1 @@
+{"argv": ["/home/user/goal2/.cache/e039-r0005-date-call.sav", "--date", "1990-10-04", "--out", "experiments/E041-new-game-port/out/writeset-1990-v2.json"], "stop": "keys done", "load": "0823", "ss": "3875", "bytes_by_region": {"module": 10, "ds-bss": 3292, "stack": 5416, "heap": 78075, "screen": 3199}} 13604 ranges

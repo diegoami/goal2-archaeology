@@ -1,0 +1,5 @@
+{"argv": ["/home/user/goal2/.cache/e039-r0005-date-call.sav", "--date", "1990-10-04", "--time", "10:00:59.89", "--check", "/home/user/goal2-archaeology/experiments/E041-new-game-port/f040-ranges.json", "--out", "experiments/E041-new-game-port/out/check-f040-1990.json"], "stop": "keys done", "load": "0823", "ss": "3875", "bytes_by_region": {"module": 10, "ds-bss": 3292, "stack": 5416, "heap": 78075, "screen": 3199}} 13604 ranges
+bytes outside the listed ranges: 0
+{"argv": ["/home/user/goal2/.cache/e039-r0005-date-call.sav", "--date", "1992-10-04", "--time", "10:00:59.89", "--check", "/home/user/goal2-archaeology/experiments/E041-new-game-port/f040-ranges.json", "--out", "experiments/E041-new-game-port/out/check-f040-1992.json"], "stop": "keys done", "load": "0823", "ss": "3875", "bytes_by_region": {"module": 10, "ds-bss": 3293, "stack": 5400, "heap": 77651, "screen": 3097}} 12578 ranges
+bytes outside the listed ranges: 0
+exit 0

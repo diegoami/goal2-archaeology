@@ -1,0 +1,140 @@
+# E041 new-game port
+
+Copied from the task's contract when the experiment is created. After the first record this file is append-only.
+
+- **Task**: T143 (#743, a request from goal2 #509)
+- **Question**: which bytes of the guest's memory the original's one-manager new game changes, from the DOS date call
+  (E039's derived state, F033) through the title to the first manager menu, and where each lies; then (T143b, T143c)
+  whether a port reproduces that memory without an image of the original.
+- **Oracle**: E039's `DateTrace` (`experiments/E039-start-year/trace.py`) under Unicorn, from
+  `e039-date-call-r0005.sav` (sha256 `0d9c683023c7327f17bfc29900f2eff4e703641d21d3f353693f09654688494b`), E039's
+  1990 keys `6E,0D,0D,62,6F,62,0D,0D,0D` (n, Enter, Enter, `bob`, Enter, Enter, Enter), key poll `214B:0DB9`, DOS
+  time 10:00:59.89, GOAL.DAT from the verified release copy in `.cache/goal2/`.
+- **Static first** (rule 22): the runs here measure; the routines that write each range are read in the named view
+  (T143a, finding F040). The runs corroborate the static reading and give the port its proof target.
+- **Design**: `writeset.py` runs the oracle to the end of the keys and lists every linear byte of the first
+  0x110000 that differs between the start and the end, as maximal ranges labelled by region (IVT, BIOS data, DOS and
+  PSP, the load module, DS:7B70..FFFF, the heap, the colour text screen). `--check` counts the bytes outside a list.
+  A byte written with the value it already held is not seen: this is a difference set, not a write trace.
+- **Outputs**: `out/writeset-<year>.json` per DOS date; findings F040, status `proposed`.
+
+## Records
+
+- 2026-12-07, main cloud session, at `dc5eb1c9`: `out/writeset-1990.json` (DOS date 1990-10-04, start 1992, stage
+  2) and `out/writeset-1992.json` (1992-10-04, start 1994, stage 5). Both stop at "keys done", load segment 0823.
+  Bytes differing: 1990 module 10, DS:7B70.. 8708, heap 78075, screen 3199; 1992 module 10, DS 8693, heap 77651,
+  screen 3097. **None** in the IVT, the BIOS data area, DOS or the PSP. The module's ten are DS:7966, 7968, 7B44,
+  7B46..7B47, 7B62..7B65 (the two RNG words), 7B68.
+
+## Amendment 1 (2026-12-07, after the first records)
+
+The first records' region "ds-bss" ran to DS:FFFF, which overlaps the stack segment: at the date call SS = 3875
+(load + 0x3052) and SP = 3DDA, so DS:E434..FCB0 is Turbo Pascal's 16 KB stack (SS:0000..3FFF) and the heap after
+it, not DS data (no static reference falls there: `datarefs.tsv` lists none in DS:E434..FCB0). `writeset.py` now
+labels by SS: "ds-bss" is DS:7B70 up to SS:0000, "stack" SS:0000..3FFF, "heap" from SS:4000 to A0000. The first
+records stay as they were; the relabelled runs are `out/writeset-<year>-v2.json`.
+
+## Records, continued
+
+- 2026-12-07, at the relabelling: `out/writeset-1990-v2.json`, `out/writeset-1992-v2.json`: SS 3875 on both. 1990
+  ds-bss 3292, stack 5416, heap 78075, screen 3199, module 10; 1992 ds-bss 3293, stack 5400, heap 77651, screen 3097,
+  module 10.
+- `out/objects-1990.json`: the first `objects.py`, which scanned DS for heap-looking pointers; ordinary data matched,
+  so its object list is not a heap map (kept, not cited).
+- `out/objects-1990-v2.json`, `out/objects-1992-v2.json`: the sixteen blocks `u2139_alloc_arrays` (2139:0000) asks
+  `214B:0A62` for, at their pointers' values at the menu, laid out one after another from 3E69:0000 with normalised
+  pointers. **Every changed heap byte is inside one of them** (`changed_outside_blocks` 0 on both dates). The
+  first block starts 0x1F40 bytes above SS:4000 (3C750): an earlier allocation, before 2139:0000, to be read.
+- `out/goaldat-1990.json`, `out/goaldat-1992.json` (`goaldat_map.py`): GOAL.DAT's 44,040 bytes are exactly the ten
+  pieces `f_1771_018A` reads (static), and at the menu 44,031 of them still equal the file on both dates. The nine
+  others are the human manager's slot 129: in the 13-byte name block at DS:9B74 the bytes 1677..1683 become
+  `02 4F 62 61 79 65 72` (length 2, "Ob", then "ayer": the surname typed as "bob" written over the default
+  "Player"), and in the initials block at DS:9B78 byte 129 becomes 'B'.
+- `out/leftovers.json` (`leftovers.py`): GOAL.EXE's unpacked image is 0x2D380 bytes, exactly MODULE_SIZE, so the load
+  module ends at DS:7B70. Yet at the date call DS:7B70..8655 holds 174 nonzero 16-byte chunks; 172 of them are the
+  packed GOAL.EXE's bytes 0x15E00..0x168DF, in one contiguous run (the file is 0x168E7 bytes). They are LZEXE's
+  leftovers from the decompression in memory. DS:7CA0 and the last, partial chunk DS:8650 are not found.
+
+## Amendment 2 (2026-12-07): the port's read map
+
+`rbw.py` asks whether the sealed port reads, before writing it, any byte a port of the new game could not give it.
+`menu` builds goal2's state at the oracle's first manager menu (kept under `.cache/e041/`, never committed: it holds
+GOAL.DAT and the LZEXE leftovers). `presses` wraps PortMachine's memory and records the first access to every
+byte of the IVT, BIOS data, DOS and PSP, DS:7B70..8655, the stack segment, the VGA planes, the text screen and the
+ROMs, through N presses of the sealed `play_action` (each match consumed with its default answers). `diff` plays the
+same presses from the state and from the same state with DS:7B70..8655 (but for DS:7C16..7C29 and 8336, which the new
+game writes), the stack below the menu's SP and the text screen zeroed, and compares the two states after each press.
+
+- `out/rbw-1990-p1.json` (one press, PyPy 7.3.23, 141 s): a complete round with one match. **Never touched**: the IVT,
+  the BIOS data area, DOS and the PSP, the VGA planes, the ROMs. Read first: the whole text screen (4,000 bytes, a
+  save of the 80 x 25 screen), 66 bytes of dead stack (all below the menu's SP 3EEA), and 109 bytes of DS:7B70..8655:
+  DS:7C16..7C25 and 8336..8337 (which the new game writes) and a stride-11 pattern DS:80EE..8329 plus 7B85, 7B8F.
+- `out/diff-1992.json`, `out/diff-1992.log` (`diff`, six presses, DOS date 1992-10-04): after every press the state
+  from the menu and the state with DS:7B70..8655 (but 7C16..7C29, 8336..8337), the dead stack and the text screen
+  zeroed differ **only** inside those three regions: 2 bytes of DS:7B70..8655, 96 to 217 bytes of stack, 28,768 bytes
+  of the screen (its pages beyond the first 4,000 bytes, never drawn). No other byte of memory differs
+  (`other_ranges` empty on all six), and the initialised and code-data bytes are equal.
+- `out/diff-1990-r1.log`: the first `diff` run for DOS date 1990-10-04 (renamed from `diff-1990.log`, not changed):
+  five presses with the same result as 1992, then at press 6 the original refuses Denmark's eleven (an ineligible
+  player, the refusal the T170 season proofs repair) and the run ended without writing its JSON. `rbw.py diff` now
+  writes after each press and stops at a refusal; `out/diff-1990.json` and `.log` are its rerun.
+- `out/diff-1990.json`, `out/diff-1990.log` (the rerun): presses 1..5 as in 1992 (`other_ranges` empty, initialised
+  and code-data equal); the two differing bytes of DS:7B70..8655 are DS:7C3C..7C3D on every press, a word the
+  presses never write; press 6 stops at the original's refusal of Denmark's eleven.
+
+## Amendment 3 (2026-12-08): the start-up's own values
+
+`rbw.py presses` also watches the DS values the start-up sets before the date call and the new game leaves alone:
+DS:86CC..86DF, A96C..A97B, A9FF..AA00, the CRT variables AAAC..AABF, the Input and Output TextRecs (AAC0, ABC0) and
+the System unit's saved interrupt vectors ACC0..AD0F (DOSBox-X's own vector values).
+
+- `out/rbw-1992-p2-startup.json` (two presses, both complete with one match): read first, DS:A96C..A975 (the screen
+  segment B800 and the pointers to `214B`'s two screen buffers), A978..A97B (the RNG pointer, DS:7B62) and A9FF..AA00
+  (the delay calibration). Written first: DS:86CC..86DF, and the one CRT byte touched. Never touched: the
+  TextRecs and the saved vectors. The other regions as in `rbw-1990-p1.json`.
+- At the menu, on both dates, the state's 26 initialised bytes differing from the tables are the same: DS:7966,
+  7968, 7B34..7B39 and 7B42..7B44 (3C75, the heap's origin SS + 0x400), 7B46..47 (67EE), 7B4A..4B (7851, the top of
+  DOS memory), 7B52..55 (ExitProc 296E:136B = load + 214B), 7B5C..5D (PrefixSeg 0813 = load − 0x10), 7B62..65 (the RNG
+  words) and 7B68. The two code-data bytes are the set-DS stub's relocated immediate 2DA4 (#638).
+
+## Amendment 4 (2026-12-08): System's variables
+
+`rbw.py presses` also watches DS:7B30..7B6F, the System unit's initialised variables (the heap's origin, pointer and
+end, the top of DOS memory, ExitProc, PrefixSeg, the RNG words).
+
+- `out/rbw-1992-p1-system.json` (one press, complete with one match): of the 64 bytes, read first only DS:7B62..7B63
+  (the low RNG word the start-up set from the DOS time); six bytes are written first; the rest are not touched. The
+  port does not read the top of DOS memory (7B4A) or the heap variables (7B34..7B47): a native start may hold them at
+  any value, and the menu's values are kept for the full-memory comparison only.
+
+## Amendment 5 (2026-12-08): F040's range list and `--check` (T143 Done-when 1)
+
+`f040-ranges.json` is F040's write set as symbolic ranges (bases `ds`, `ss`, `linear` and `ptr:DS:xxxx`, the far
+pointer at that DS offset in the menu state), so it holds for any load segment. `writeset.py --check` with no path
+uses it, and with no `--date` replays both 1990-10-04 and 1992-10-04.
+
+- `out/check-f040.log`, `out/check-f040-1990.json`, `out/check-f040-1992.json`: 0 changed bytes outside the list on
+  both dates, exit 0.
+- `out/check-control-no-A96E-1992.log` (the list without `214B`'s first screen buffer,
+  `out/f040-ranges-control-no-A96E.json`): 4,000 bytes outside, exit 1.
+- A correction to the earlier records: `ranges()` labels a range by its first byte, and the stack's last changed
+  bytes run on into the first screen buffer at SS:4000, so `writeset-*-v2.json`'s "stack" (5,416 / 5,400) holds
+  the buffer's 4,000 bytes. The stack itself changes 1,416 (1990) and 1,400 (1992) bytes. The records stay as they are.
+
+## Amendment 6 (2026-12-08): the title (T143b)
+
+`writeset.run(..., keys="")` stops the oracle at the title's first key read (`214B:08DD`, SS:SP 3875:3FF0, the title
+tune `1771:06F3` played to its end). From the date call to there the heap does not change but for `214B`'s first
+screen buffer (GOAL.DAT is read after the title's key). `runtime/original_match/port/startup.py` builds that memory
+from the tables and five inputs (load segment, DOS year, BIOS tick, delay calibration, top of DOS memory), and
+`tests/test_port_new_game.py -k title` compares it with the oracle's on both dates.
+
+- `out/t143b-title.log`: outside F040's nine excluded ranges (DOS below the load segment, GOAL.EXE's code, the LZEXE
+  leftovers, DS:86CC..86DF, DS:AAAC..AD0F, the stack, the first screen buffer, DOS above HeapEnd, A0000 and up) all
+  293,660 bytes are equal on both dates; inside them 351,478 (1990) and 351,477 (1992) differ, reported. Changing
+  the year, the tick, the calibration or the top of memory by one, or comparing with the other date's oracle, fails.
+- The title's values, by routine: System's heap variables (HeapOrg SS + 0x400, HeapPtr after the 19 allocations
+  without rounding, HeapEnd, ExitProc, PrefixSeg); `214B:206A`'s screen and buffer pointers, RNG pointer, year and
+  calibration; `2139:0000`'s sixteen pointers and the set DS:A943 = DS:695A ∪ DS:697A (`23E4:0831/0900/08BF`);
+  `0791:F3F2`'s pointers, its 4000-byte block at DS:7C1E, DS:8336 = the tick's low word; the tune's end DS:7966 = 0x19,
+  7968 = 0x0D.
