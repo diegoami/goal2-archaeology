@@ -10,7 +10,8 @@ listed as maximal ranges, each labelled by where it lies relative to the program
 (the PSP and DOS), the load module (GOAL.EXE's code and DS:0000..7B6F), DS:7B70 up to the stack segment, the
 stack (SS:0000..3FFF), the heap above it, the colour
 text screen B8000..BFFFF, the BIOS data area 400..4FF, the IVT 0..3FF. `--check F040.json` (T143a Done-when 1)
-reports the bytes outside a list of ranges."""
+reports the bytes outside a list of ranges: with no path, F040's `f040-ranges.json`, and with no --date, both
+dates of T143's Done-when 1."""
 import argparse
 import importlib.util
 import json
@@ -63,6 +64,29 @@ def ranges(before, after, load, ss):
     return out
 
 
+F040_RANGES = Path(__file__).resolve().parent / "f040-ranges.json"
+CHECK_DATES = ("1990-10-04", "1992-10-04")        # T143 Done-when 1
+
+
+def resolve(entries, mem, load, ss):
+    """F040's symbolic ranges as linear [start, end, name]: the bases ds, ss, linear and ptr:DS:xxxx (the far pointer
+    stored at that DS offset in `mem`, the menu state)."""
+    from runtime.original_match.port.tables import DS_PARAGRAPH
+    ds = (load + DS_PARAGRAPH) * 16
+    out = []
+    for r in entries:
+        b = r["base"]
+        if b == "ds": base = ds
+        elif b == "ss": base = ss * 16
+        elif b == "linear": base = 0
+        elif b.startswith("ptr:DS:"):
+            at = ds + int(b[7:], 16)
+            base = int.from_bytes(mem[at + 2:at + 4], "little") * 16 + int.from_bytes(mem[at:at + 2], "little")
+        else: raise ValueError(b)
+        out.append((base + int(r["from"], 16), base + int(r["to"], 16), r["name"]))
+    return out
+
+
 def run(state, date, time, keys=KEYS):
     hms, _, hh = time.partition(".")
     t = E039.DateTrace(Path(state).read_bytes(), [int(k, 16) for k in keys.split(",")],
@@ -77,11 +101,16 @@ def main(argv=None):
     from runtime.original_match.image import find_load_segment
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("savestate")
-    ap.add_argument("--date", required=True)
+    ap.add_argument("--date", help="one DOS date; --check without it replays both of CHECK_DATES")
     ap.add_argument("--time", default="10:00:59.89")
     ap.add_argument("--out")
-    ap.add_argument("--check")
+    ap.add_argument("--check", nargs="?", const=str(F040_RANGES),
+                    help="a range list (default F040's, f040-ranges.json): report the changed bytes outside it")
     a = ap.parse_args(argv)
+    if a.date is None:
+        if not a.check: ap.error("--date is required without --check")
+        return max(main([a.savestate, "--date", d, "--time", a.time, "--check", a.check]
+                        + (["--out", a.out.replace(".json", f"-{d[:4]}.json")] if a.out else [])) for d in CHECK_DATES)
     t, before, after, ss = run(a.savestate, a.date, a.time)
     load = find_load_segment(bytearray(after))
     found = ranges(before, after, load, ss)
@@ -91,10 +120,15 @@ def main(argv=None):
               "bytes_by_region": by, "ranges": [[f"{s:05X}", f"{e:05X}", r] for s, e, r in found]}
     print(json.dumps({k: v for k, v in result.items() if k != "ranges"}), len(found), "ranges")
     if a.check:
-        listed = [(int(s, 16), int(e, 16)) for s, e, *_ in json.loads(Path(a.check).read_text())["ranges"]]
-        outside = sum(1 for s, e, _ in found for i in range(s, e) if not any(ls <= i < le for ls, le in listed))
-        result["outside_listed"] = outside
-        print("bytes outside the listed ranges:", outside)
+        listed = resolve(json.loads(Path(a.check).read_text())["ranges"], after, load, ss)
+        inside = bytearray(SIZE)
+        for s, e, _ in listed: inside[s:e] = b"\1" * (e - s)
+        outside = [i for s, e, _ in found for i in range(s, e) if not inside[i]]
+        result["check"] = a.check
+        result["listed"] = [[f"{s:05X}", f"{e:05X}", n] for s, e, n in listed]
+        result["outside_listed"] = len(outside)
+        result["outside_first"] = [f"{i:05X}" for i in outside[:32]]
+        print("bytes outside the listed ranges:", len(outside))
     if a.out:
         Path(a.out).write_text(json.dumps(result, indent=1) + "\n")
     return 1 if a.check and result["outside_listed"] else 0

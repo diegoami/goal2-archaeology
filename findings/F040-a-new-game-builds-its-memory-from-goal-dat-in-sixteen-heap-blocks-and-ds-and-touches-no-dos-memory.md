@@ -43,13 +43,16 @@
   | Region | 1990 | 1992 |
   | --- | --- | --- |
   | heap | 78,075 | 77,651 |
-  | stack (SS:0000..3FFF, SS = load + 0x3052) | 5,416 | 5,400 |
+  | stack (SS:0000..3FFF, SS = load + 0x3052) | 1,416 | 1,400 |
+  | `214B`'s first screen buffer (SS:4000..4F9F, DS:A96E) | 4,000 | 4,000 |
   | DS:7B70 up to SS:0000 | 3,292 | 3,293 |
   | colour text screen | 3,199 | 3,097 |
   | the load module | 10 | 10 |
   | IVT, BIOS data area, DOS, PSP | **0** | **0** |
 
-  Every changed heap byte is inside one of the sixteen blocks. The ten in the load module are DS:7966, 7968
+  Every changed heap byte is inside one of the sixteen blocks. (The first records labelled a range by its start, so
+  the screen buffer, contiguous with the stack's last changed bytes, was counted as 5,416/5,400 bytes of stack: E041
+  Amendment 5.) The ten in the load module are DS:7966, 7968
   (`1771:06F3` the title tune, `214B:1EF1`), 7B44, 7B46..47 (System `23E4`'s heap variables), 7B62..65 (the two RNG
   words, `23E4:11D7`) and 7B68 (the main program's loop). measured:experiments/E041-new-game-port/out/writeset-1990-v2.json
   static:static/goal-exe/datarefs.tsv
@@ -64,8 +67,9 @@
   fixes it with `cycles=30000`); two zeroed 4000-byte buffers (`214B:0A62`-style allocation) at DS:A96E and DS:A972;
   hides the cursor; the RNG pointer DS:A978 := DS:7B62; ExitProc DS:7B52 := 214B:136B; then `u214b_get_date 1C63`,
   which keeps only the year, in DS:A9FD. static:static/goal-exe/named/seg_214B_02.c:1027-1060 The two buffers are the
-  0x1F40 bytes between SS:4000 and the first block (3C750 + 8000 = 3E690).
-  measured:experiments/E041-new-game-port/out/objects-1990-v2.json
+  0x1F40 bytes between SS:4000 and the first block (3C750 + 8000 = 3E690). At the menu all 4,000 bytes of the first
+  (DS:A96E) differ from the date call; the second does not change.
+  measured:experiments/E041-new-game-port/out/objects-1990-v2.json, out/check-f040-1990.json, out/check-f040-1992.json
 - **The second RNG word DS:8336 comes from the BIOS tick, at a start-up after the date call.** `unit_0791_init
   0791:F3F2` sets it (`runtime/original_match/route.py` SPEAKER_SEED, F006). Like the DOS clock, a port takes it as an
   input. static:static/goal-exe/datarefs.tsv
@@ -103,6 +107,12 @@
   arithmetic on the load segment (the heap's origin SS + 0x400, ExitProc load + 214B:136B, PrefixSeg load − 0x10, the
   set-DS immediate load + 0x2581), except the top of DOS memory (DS:7B4A) and the RNG words.
   measured:.cache state, experiments/E041-new-game-port/README.md Amendment 3
+- **The write set, as a range list.** `experiments/E041-new-game-port/f040-ranges.json` lists, relative to DS, SS, the
+  far pointers DS:9B68..9B78, A917..A93F, A96E, A972 and the text screen, every range the new game changes: the DS
+  ranges of the table above, the stack, the two screen buffers, the sixteen blocks at their allocated sizes, and the
+  screen's page 0 (B8000..B8F9F). From the date call to the menu, on both dates, 0 changed bytes lie outside it; without
+  the first screen buffer, 4,000 do (the control).
+  measured:experiments/E041-new-game-port/out/check-f040.log, out/check-control-no-A96E-1992.log
 - **Of System's variables, the port reads only the RNG word.** Over a press, of DS:7B30..7B6F only DS:7B62..7B63 is
   read before written; the top of DOS memory (7B4A) and the heap's origin, pointer and end (7B34..7B47) are never read,
   so a native start needs the DOS time (for the RNG) but not the emulator's memory size.
@@ -111,4 +121,4 @@
 ## Open (T143a continues)
 
 - The DS ranges after the date call by routine (7C16..7C29 `0791:F3F2`, 8336, A964/A965 and AAA4..AAB2 `214B`/`2382`/
-  `235C`), the stack's 5.4 KB (live frames at the menu or dead leftovers), the screen.
+  `235C`), the stack's 1.4 KB (live frames at the menu or dead leftovers), the screen.

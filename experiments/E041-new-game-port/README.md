@@ -106,3 +106,17 @@ end, the top of DOS memory, ExitProc, PrefixSeg, the RNG words).
   (the low RNG word the start-up set from the DOS time); six bytes are written first; the rest are not touched. The
   port does not read the top of DOS memory (7B4A) or the heap variables (7B34..7B47): a native start may hold them at
   any value, and the menu's values are kept for the full-memory comparison only.
+
+## Amendment 5 (2026-12-08): F040's range list and `--check` (T143 Done-when 1)
+
+`f040-ranges.json` is F040's write set as symbolic ranges (bases `ds`, `ss`, `linear` and `ptr:DS:xxxx`, the far
+pointer at that DS offset in the menu state), so it holds for any load segment. `writeset.py --check` with no path
+uses it, and with no `--date` replays both 1990-10-04 and 1992-10-04.
+
+- `out/check-f040.log`, `out/check-f040-1990.json`, `out/check-f040-1992.json`: 0 changed bytes outside the list on
+  both dates, exit 0.
+- `out/check-control-no-A96E-1992.log` (the list without `214B`'s first screen buffer,
+  `out/f040-ranges-control-no-A96E.json`): 4,000 bytes outside, exit 1.
+- A correction to the earlier records: `ranges()` labels a range by its first byte, and the stack's last changed
+  bytes run on into the first screen buffer at SS:4000, so `writeset-*-v2.json`'s "stack" (5,416 / 5,400) holds
+  the buffer's 4,000 bytes. The stack itself changes 1,416 (1990) and 1,400 (1992) bytes. The records stay as they are.
