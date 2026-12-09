@@ -1,0 +1,106 @@
+{
+ "argv": [
+  "compare",
+  ".cache/e041/t143d-oracle-1990.json",
+  "--goal-dat",
+  ".cache/goal2/GOAL.DAT",
+  "--out",
+  "experiments/E041-new-game-port/out/t143d-presses-1990.json"
+ ],
+ "menu": {
+  "date": "1990-10-04",
+  "time": "10:00:59.89",
+  "country": 7,
+  "name": "b",
+  "keys": [
+   110,
+   13,
+   13,
+   98,
+   13,
+   13,
+   13
+  ]
+ },
+ "python": "3.11.13",
+ "implementation": "pypy",
+ "new_game_seconds": 3.3,
+ "unicorn_denied": true,
+ "goal_exe_denied": true,
+ "goal_exe_opens_refused_during_new_game": 0,
+ "at_menu": {
+  "differing": {}
+ },
+ "presses": [
+  {
+   "press": 1,
+   "oracle_menu": {
+    "status": "complete",
+    "matches": 1,
+    "seconds": 112.7
+   },
+   "new_game": {
+    "status": "complete",
+    "matches": 1,
+    "seconds": 93.3
+   },
+   "status_equal": true,
+   "fields_equal": true,
+   "differing": {}
+  },
+  {
+   "press": 2,
+   "oracle_menu": {
+    "status": "complete",
+    "matches": 1,
+    "seconds": 82.9
+   },
+   "new_game": {
+    "status": "complete",
+    "matches": 1,
+    "seconds": 92.1
+   },
+   "status_equal": true,
+   "fields_equal": true,
+   "differing": {}
+  },
+  {
+   "press": 3,
+   "oracle_menu": {
+    "status": "complete",
+    "matches": 1,
+    "seconds": 98.4
+   },
+   "new_game": {
+    "status": "complete",
+    "matches": 1,
+    "seconds": 99.4
+   },
+   "status_equal": true,
+   "fields_equal": true,
+   "differing": {}
+  }
+ ],
+ "control_minute": {
+  "time": [
+   10,
+   1,
+   59,
+   89
+  ],
+  "differing": {
+   "countries": 54,
+   "players": 440,
+   "fixtures": 1344,
+   "7B62": [
+    53095,
+    21206
+   ],
+   "8336": [
+    36441,
+    6631
+   ]
+  }
+ },
+ "equal": true
+}

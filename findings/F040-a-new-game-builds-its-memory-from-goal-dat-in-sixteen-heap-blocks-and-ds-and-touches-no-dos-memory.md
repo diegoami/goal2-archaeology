@@ -1,6 +1,6 @@
 # F040 A new game builds its memory from GOAL.DAT in sixteen heap blocks and DS, and touches no DOS memory
 
-- **Status**: proposed (T143a, T143b, T143c1, T143c2; #743). What is not yet read is listed under Open.
+- **Status**: proposed (T143a, T143b, T143c1, T143c2, T143d; #743). What is not yet read is listed under Open.
 - **Question**: T143 (#743, from goal2 #509). For a one-manager new game, from the DOS date call (F033) to the first
   manager menu: which memory the original changes and which routine changes it. Also, which memory outside that the
   sealed port reads, so that a port can build the menu's memory without an image of the original.
@@ -143,7 +143,9 @@
 
 - The read map and the differential cover the presses they ran (six from DOS 1992, five from DOS 1990) and one
   sealed round; a routine a later round reaches could read what those did not. T143d's longer comparison is the
-  wider check.
+  wider check: from the native start (Denmark, both dates) the first three sealed presses equal those from the
+  original's menu on the seven fields of goal2's season proofs; beyond the third press it is not compared.
+  static:experiments/E041-new-game-port/out/t143d-presses-1992-1037.json:1
 - At `0000:003A` the first screen buffer differs from the original's in 3,680 bytes: the native start draws no
   title, and the manager-count screen is unpacked over what was there. At the first manager menu it differs in none
   (T143c2): what the title left is overwritten before anything compared reads it.

@@ -18,7 +18,12 @@ the keys 'n' and Enter, in the same form; its controls change GOAL.DAT, the year
 main program to 000E:7439's first key read) against the original stopped at that read, the oracle's keys being
 'n', Enter, DOWN to the country, Enter, the name, Enter and the two pauses' Enters, in the same form over MENU_CASES:
 both dates, Denmark, Brazil and Cameroon, two DOS clock minutes, names of 1 and 14 characters. The controls change
-the country, the minute and the name of one case. NewGameMenuStructure runs with GOAL.DAT alone."""
+the country, the minute and the name of one case. NewGameMenuStructure runs with GOAL.DAT alone.
+
+`-k presses` (T143d, Done-when 4): route.new_game runs to the menu in a child process that has denied itself Unicorn
+and every open of GOAL.EXE (experiments/E041-new-game-port/presses.py's `deny`); the press comparison itself, three
+sealed Play presses from new_game's state and from the oracle's menu on the seven fields, runs under PyPy and is
+recorded in out/t143d-presses-<year>.json, whose verdicts this checks."""
 import hashlib
 import importlib.util
 import json
@@ -395,6 +400,76 @@ class NewGameMenuAgainstTheOracle(unittest.TestCase):
                              ("name", (date, country, other_name))):
             with self.subTest(change=change), self.assertRaises(AssertionError):
                 compare(oracle, self.port(*port), self.ranges)
+
+
+PRESSES_CHILD = """
+import importlib.util, sys
+sys.path[:0] = [{root!r}]
+spec = importlib.util.spec_from_file_location("presses", {script!r})
+P = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(P)
+refused = P.deny()
+from pathlib import Path
+from runtime.original_match import route
+from runtime.original_match.port.tables import load
+state = route.new_game(Path({goal_dat!r}).read_bytes(), load(Path({tables!r})), date="1992-10-04",
+                       time=(10, 0, 59, 89), country=7, manager_name="b")
+try:
+    import unicorn
+    print("unicorn imported")
+except ImportError:
+    print("unicorn denied")
+try:
+    open({exe!r}, "rb")
+    print("GOAL.EXE opened")
+except PermissionError:
+    print("GOAL.EXE denied")
+print(state["schema"], len(refused))
+"""
+
+
+@unittest.skipUnless(GOAL_DAT.is_file(), "needs GOAL.DAT (tools/fetch_artifact.py goal2-67cf27d6)")
+class NewGamePresses(unittest.TestCase):
+    """T143d, Done-when 4."""
+
+    def test_presses_new_game_runs_with_unicorn_and_goal_exe_denied(self):
+        import subprocess
+        import sys
+        child = PRESSES_CHILD.format(root=str(ROOT), goal_dat=str(GOAL_DAT), tables=str(TABLES),
+                                     script=str(ROOT / "experiments" / "E041-new-game-port" / "presses.py"),
+                                     exe=str(ROOT / ".cache" / "GOAL.EXE"))
+        done = subprocess.run([sys.executable, "-c", child], capture_output=True, text=True, cwd=ROOT)
+        self.assertEqual(done.returncode, 0, done.stderr[-2000:])
+        # the one refused open is the child's own probe after new_game: new_game opened no GOAL.EXE
+        self.assertEqual(done.stdout.splitlines(), ["unicorn denied", "GOAL.EXE denied", "original_match.state/2 1"])
+
+    OUT = ROOT / "experiments" / "E041-new-game-port" / "out"
+
+    def test_presses_records_equal_on_the_seven_fields(self):
+        # [measured: E041 Amendment 9] the proof is the 10:37:12.34 pair; at 10:00:59.89 1990 is equal too, and 1992's
+        # third press is the original's refusal of Denmark's eleven on both sides (the season proofs repair it)
+        for name, date, time in (("t143d-presses-1990-1037", DATES[0], "10:37:12.34"),
+                                 ("t143d-presses-1992-1037", DATES[1], "10:37:12.34"),
+                                 ("t143d-presses-1990", DATES[0], TIME)):
+            record = json.loads((self.OUT / f"{name}.json").read_text())
+            with self.subTest(record=name):
+                self.assertEqual((record["implementation"], record["unicorn_denied"], record["goal_exe_denied"],
+                                  record["goal_exe_opens_refused_during_new_game"]), ("pypy", True, True, 0))
+                self.assertEqual((record["menu"]["date"], record["menu"]["time"], record["menu"]["country"]),
+                                 (date, time, 7))
+                self.assertEqual(record["at_menu"]["differing"], {})
+                self.assertEqual([p["press"] for p in record["presses"]], [1, 2, 3])
+                for p in record["presses"]:
+                    self.assertTrue(p["status_equal"] and p["fields_equal"], p)
+                self.assertTrue(record["control_minute"]["differing"])
+                self.assertTrue(record["equal"])
+
+    def test_presses_refusal_is_the_same_on_both_sides(self):
+        record = json.loads((self.OUT / "t143d-presses-1992-r2.json").read_text())
+        self.assertEqual([p.get("fields_equal") for p in record["presses"][:2]], [True, True])
+        third = record["presses"][2]
+        self.assertTrue(third["refused_equal"])
+        self.assertIn("ineligible player", third["new_game"]["refused"])
 
 
 if __name__ == "__main__":
