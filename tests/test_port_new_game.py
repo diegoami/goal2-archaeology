@@ -12,7 +12,13 @@ tests skip. The structural tests run everywhere.
 `-k through_title` (T143c1): `port.newgame.through_title` (the title's key, GOAL.DAT, the manager count, 214B:179C and
 init_new_game) against the original stopped at 0000:003A, the main program's call of the country selection, with
 the keys 'n' and Enter, in the same form; its controls change GOAL.DAT, the year and the manager key. These also need
-`.cache/goal2/GOAL.DAT` (goal2-67cf27d6)."""
+`.cache/goal2/GOAL.DAT` (goal2-67cf27d6).
+
+`-k menu` (T143c2, Done-when 3): `route.new_game` (the country browser, the manager's name, 000E:68A4 and the
+main program to 000E:7439's first key read) against the original stopped at that read, the oracle's keys being
+'n', Enter, DOWN to the country, Enter, the name, Enter and the two pauses' Enters, in the same form over MENU_CASES:
+both dates, Denmark, Brazil and Cameroon, two DOS clock minutes, names of 1 and 14 characters. The controls change
+the country, the minute and the name of one case. NewGameMenuStructure runs with GOAL.DAT alone."""
 import hashlib
 import importlib.util
 import json
@@ -20,6 +26,7 @@ import os
 import unittest
 from pathlib import Path
 
+from runtime.original_match import route
 from runtime.original_match.image import Image, find_load_segment
 from runtime.original_match.port import newgame, startup
 from runtime.original_match.port.tables import DS_PARAGRAPH, load as load_tables
@@ -279,6 +286,115 @@ class ThroughTitleAgainstTheOracle(unittest.TestCase):
         m_files = {"OTHER.DAT": self.goal_dat}
         with self.assertRaises(PortError):
             newgame.through_title(self.tables, None, load=ORACLE_LOAD, year=1992, tick=ORACLE_TICK, files=m_files)
+
+
+# [measured: E041 Amendment 8] the countries' places in the browser (DOWN presses from the first): its list is DS:9BFD
+# in a season with the flag [A923]+0x40 (DOS 1990, season 1992) and DS:9C7E without (DOS 1992), 1771:26B9 at 2726..2746
+DENMARK, BRAZIL, CAMEROON = 7, 38, 68
+BROWSER_DOWNS = {(1990, DENMARK): 0, (1990, BRAZIL): 33, (1990, CAMEROON): 66,
+                 (1992, DENMARK): 28, (1992, BRAZIL): 8, (1992, CAMEROON): 4}
+CLOCKS = (("10:00:59.89", (10, 0, 59, 89), "b"), ("10:37:12.34", (10, 37, 12, 34), "Abcdefghijklmn"))
+MENU_CASES = [(date, country, clock) for date in DATES for country in (DENMARK, BRAZIL, CAMEROON) for clock in CLOCKS]
+
+
+def _oracle_keys(date, country, name):
+    downs = BROWSER_DOWNS[int(date[:4]), country]
+    return ",".join(f"{k:02X}" for k in (0x6E, 0x0D, *[0xB1] * downs, 0x0D, *map(ord, name), 0x0D, 0x0D, 0x0D))
+
+
+class NewGameMenuGenerated(unittest.TestCase):
+    """T143c2: port/newgame_ui.py is the generator's output from the committed listings, unedited."""
+
+    def test_menu_generated_module_is_current(self):
+        import subprocess
+        import sys
+        done = subprocess.run([sys.executable, str(ROOT / "experiments" / "E041-new-game-port" / "generate_ports.py"),
+                               "--check"], capture_output=True, text=True, cwd=ROOT)
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+
+
+@unittest.skipUnless(GOAL_DAT.is_file(), "needs GOAL.DAT (tools/fetch_artifact.py goal2-67cf27d6)")
+class NewGameMenuStructure(unittest.TestCase):
+    """T143c2 without the oracle: route.new_game's state and its refusals."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tables = load_tables(TABLES)
+        cls.goal_dat = GOAL_DAT.read_bytes()
+
+    def test_menu_new_game_state_has_the_manager(self):
+        state = route.new_game(self.goal_dat, self.tables, date="1992-10-04", time=(10, 0, 59, 89), country=DENMARK,
+                               manager_name="Olsen")
+        image = Image.from_state(state, self.tables)
+        game = image.far(0xA923)
+        self.assertEqual(image.memory[game], 1)                                   # one manager
+        self.assertEqual(image.memory[image.far(0xA91F) + 3 * 0x81], DENMARK)     # [A91F] + 3 * (1 + 0x80)
+        self.assertEqual(image.managed_countries(), [DENMARK])
+        self.assertIn(b"OLSEN", bytes(image.memory).upper())
+
+    def test_menu_new_game_refuses_bad_inputs(self):
+        from runtime.original_match.port.mem import PortError
+        kw = dict(date="1992-10-04", time=(10, 0, 59, 89), country=DENMARK, manager_name="b")
+        for change, error in (({"manager_name": "a" * 15}, ValueError), ({"manager_name": "\xe9"}, ValueError),
+                              ({"time": (24, 0, 0, 0)}, ValueError), ({"country": 200}, PortError)):
+            with self.subTest(change=change), self.assertRaises(error):
+                route.new_game(self.goal_dat, self.tables, **{**kw, **change})
+
+
+@unittest.skipIf(unicorn is None or not DATE_CALL.is_file() or not GOAL_DAT.is_file(),
+                 "needs unicorn, the E039 date-call state and GOAL.DAT in .cache/goal2 (F033)")
+class NewGameMenuAgainstTheOracle(unittest.TestCase):
+    """T143c2, Done-when 3: route.new_game at the first manager menu."""
+
+    @classmethod
+    def setUpClass(cls):
+        if hashlib.sha256(DATE_CALL.read_bytes()).hexdigest() != DATE_CALL_SHA256:
+            raise AssertionError(f"{DATE_CALL} is not E039-r0005's date-call state")
+        cls.goal_dat = GOAL_DAT.read_bytes()
+        if hashlib.sha256(cls.goal_dat).hexdigest() != GOAL_DAT_SHA256:
+            raise AssertionError(f"{GOAL_DAT} is not goal2-67cf27d6's GOAL.DAT")
+        cls.tables = load_tables(TABLES)
+        spec = importlib.util.spec_from_file_location("e041_writeset", ROOT / "experiments" / "E041-new-game-port" /
+                                                      "writeset.py")
+        cls.w = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.w)
+        cls.ranges = excluded(ORACLE_LOAD, ORACLE_MEMORY_TOP, cls.tables)
+        cls.oracle = {}
+
+    def oracle_of(self, date, country, clock):
+        if (date, country, clock) not in self.oracle:
+            t, _, after, _ = self.w.run(DATE_CALL, date, clock[0], keys=_oracle_keys(date, country, clock[2]))
+            if t.stop != "keys done":
+                raise AssertionError(f"the oracle did not reach the menu's key read: {t.stop}")
+            self.oracle[date, country, clock] = after
+        return self.oracle[date, country, clock]
+
+    def port(self, date, country, clock):
+        state = route.new_game(self.goal_dat, self.tables, date=date, time=clock[1], country=country,
+                               manager_name=clock[2], load=ORACLE_LOAD, tick=ORACLE_TICK,
+                               calibration=ORACLE_CALIBRATION, memory_top=ORACLE_MEMORY_TOP)
+        return bytes(Image.from_state(state, self.tables).memory[:startup.SIZE])
+
+    def test_menu_equals_the_oracle_outside_the_excluded_ranges(self):
+        self.assertGreaterEqual(len(MENU_CASES), 12)
+        for case in MENU_CASES:
+            date, country, clock = case
+            with self.subTest(date=date, country=country, time=clock[0], name=clock[2]):
+                facts = compare(self.oracle_of(*case), self.port(*case), self.ranges)
+                print(json.dumps({"date": date, "country": country, "time": clock[0], "name": clock[2],
+                                  **{k: v for k, v in facts.items() if k != "excluded"},
+                                  "excluded": {n: {k: v for k, v in f.items() if k != "reason"}
+                                               for n, f in facts["excluded"].items()}}))
+
+    def test_menu_each_input_is_sensitive(self):
+        date, country, clock = MENU_CASES[0]
+        oracle = self.oracle_of(date, country, clock)
+        other_minute = (clock[0], (clock[1][0], clock[1][1] + 1, *clock[1][2:]), clock[2])
+        other_name = (clock[0], clock[1], "c")
+        for change, port in (("country", (date, BRAZIL, clock)), ("minute", (date, country, other_minute)),
+                             ("name", (date, country, other_name))):
+            with self.subTest(change=change), self.assertRaises(AssertionError):
+                compare(oracle, self.port(*port), self.ranges)
 
 
 if __name__ == "__main__":

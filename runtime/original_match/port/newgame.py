@@ -404,12 +404,60 @@ MAIN_BP = 0x3FFE                # [measured: F040] the main program's frame (001
 TITLE_BP = 0x3FF6               # the title's frame below its return address 0000:0029 at 3FF8
 
 
+class KeysDone(Exception):
+    """The kit's key read with no key left: where a new game stops (E038's "keys done", the first manager menu)."""
+
+    def __init__(self, site):
+        super().__init__(f"a key read at {site} with no key left")
+        self.site = site
+
+
+class Choose:
+    """A key that chooses a country in the country browser (1771:26B9): DOWN (0xB1) until the browser's highlighted
+    entry is `country`, then Enter. The highlighted entry is the list at DS:9B56's far pointer, at
+    [DS:0DB4] + [DS:0DB6] - 1 (26B9 at 2797..27A7 and 29F7..2A07; DOWN moves 0DB6, then pages 0DB4 by 16 at 294C..296E).
+    [confirmed: static/goal-exe/code, 1771:26B9]"""
+
+    LIMIT = 128         # the browser's list has fewer entries (0DB4 stops at 0x71, 0DB6 at 0x10)
+
+    def __init__(self, country):
+        self.country = country
+        self.downs = 0
+
+    def press(self, m, keys, site):
+        ds = m.DS * 16
+        word = lambda a: int.from_bytes(m.read(a, 2), "little")
+        at = word(ds + 0x0DB4) + m.read(ds + 0x0DB6, 1)[0] - 1
+        listed = m.read(word(ds + 0x9B56) + 16 * word(ds + 0x9B58) + at, 1)[0]
+        if listed == self.country:
+            return 0x0D
+        if self.downs >= self.LIMIT:
+            raise PortError(f"country {self.country} is not in the country browser")
+        self.downs += 1
+        keys.insert(0, self)
+        return 0xB1
+
+
+class Pauses:
+    """Enter for every 'press a key' pause (000E:05F6, its read at 000E:0629) until another key read: there the keys
+    are done (KeysDone). [confirmed: static/goal-exe/code, 000E:05F6..0629]"""
+
+    SITE = "000E:0629"
+
+    def press(self, m, keys, site):
+        if site != self.SITE:
+            raise KeysDone(site)
+        keys.insert(0, self)
+        return 0x0D
+
+
 class Host:
     """The kit's services to the ports of a new game: the keys of the menus (each written as 214B:08DD writes it) and
     the files (GOAL.DAT, served whole and in order)."""
 
-    def __init__(self, machine, files, keys):
+    def __init__(self, machine, files, keys, time=None):
         self.m = machine
+        self.time = time            # (hour, minute, second, hundredths): DOS's answer to INT 21h AH=2Ch (Randomize)
         self.files = {name.upper(): bytes(data) for name, data in files.items()}
         self.keys = list(keys)
         self.open = {}
@@ -433,6 +481,14 @@ class Host:
         self.log.append(("read", handle, count, len(part)))
         return part
 
+    def dos_time(self):
+        """CX = hour:minute, DX = second:hundredths, as INT 21h AH=2Ch returns them."""
+        if self.time is None:
+            raise PortError("the new game reads the DOS time (Randomize, 23E4:11D7) and the host has none")
+        h, mi, se, hs = self.time
+        self.log.append(("time", tuple(self.time)))
+        return (h << 8) | mi, (se << 8) | hs
+
     def close_file(self, handle):
         self.log.append(("close", handle))
         self.open.pop(handle, None)
@@ -442,8 +498,10 @@ class Host:
 
     def key(self, site):
         if not self.keys:
-            raise PortError(f"a key read at {site} with no key left")
+            raise KeysDone(site)
         key = self.keys.pop(0)
+        if isinstance(key, (Choose, Pauses)):
+            key = key.press(self.m, self.keys, site)
         self.log.append(("key", site, key))
         m = self.m
         m.write_as(m.DS * 16 + 0xA976, 1, key, m.lin("214B:0947"))
@@ -465,16 +523,19 @@ def _machine(memory, load, host_factory):
                 real._add(entry)
         if real.entries:
             loaded.append((real, variant))
+    from .newgame_ui import STUBBED
     loaded.append((HOST, None))
+    loaded.append((STUBBED, None))
     install(m, loaded, keys=host)
     return m, host
 
 
-def _call(m, target, ret, far, timeout_s):
-    """The listing's call of `target` from the current SS:SP, returning to `ret` ('SSSS:OOOO'); runs it."""
+def _call(m, target, ret, far, timeout_s, args=()):
+    """The listing's call of `target` with the argument words `args` (pushed in order) from the current SS:SP,
+    returning to `ret` ('SSSS:OOOO'); runs it."""
     sp = m.reg("sp")
     rseg, roff = (int(x, 16) for x in ret.split(":"))
-    words = ([m.seg(rseg)] if far else []) + [roff]
+    words = list(args) + ([m.seg(rseg)] if far else []) + [roff]
     for w in words:
         sp = (sp - 2) & M16
         m.write(m.reg("ss") * 16 + sp, (w & M16).to_bytes(2, "little"))
@@ -488,7 +549,7 @@ def _call(m, target, ret, far, timeout_s):
 
 
 def through_title(tables, goal_dat, *, load, year, tick, calibration=None, memory_top=None, manager_keys=None,
-                  files=None, timeout_s=600):
+                  files=None, timeout_s=600, keys=None, time=None):
     """The machine at 0000:003A, the main program's call of the country selection 1771:2D15, after the title's key
     and the manager count; returns (PortMachine, Host). `manager_keys` are the keys of the manager-count menu
     (default Enter); `files` replaces {'GOAL.DAT': goal_dat} (a test of the refusal)."""
@@ -500,7 +561,8 @@ def through_title(tables, goal_dat, *, load, year, tick, calibration=None, memor
         kw["memory_top"] = memory_top
     memory = startup.title(tables, load=load, year=year, tick=tick, **kw)
     m, host = _machine(memory, load, lambda m: Host(m, {"GOAL.DAT": goal_dat} if files is None else files,
-                                                       [MANAGER_KEY] if manager_keys is None else manager_keys))
+                                                       ([MANAGER_KEY] if manager_keys is None else list(manager_keys))
+                                                       + list(keys or ()), time))
     ss = m.seg(startup.SS_PARAGRAPH)
     lin = lambda off: ss * 16 + off
     # The stack the title's key read leaves [measured: F040, E039's title at SP 3FF0]: the main program's frame, the
@@ -522,3 +584,35 @@ def through_title(tables, goal_dat, *, load, year, tick, calibration=None, memor
     _call(m, "214B:179C", "0000:0035", True, timeout_s)    # 0030
     _call(m, "1771:9B85", "0000:003A", True, timeout_s)    # 0035
     return m, host
+
+
+def to_menu(tables, goal_dat, *, load, year, tick, time, keys, calibration=None, memory_top=None, timeout_s=1200):
+    """The machine at the first manager menu: the main program from 0000:003A, after through_title, with `keys` for
+    the country selection and the manager's name (after 'n' and the manager count's Enter), until a key read finds no
+    key left (000E:7439's). `time` is DOS's (hour, minute, second, hundredths). Returns (PortMachine, Host, site)."""
+    m, host = through_title(tables, goal_dat, load=load, year=year, tick=tick, calibration=calibration,
+                            memory_top=memory_top, keys=keys, time=time, timeout_s=timeout_s)
+    ds = m.DS * 16
+    word = lambda a: int.from_bytes(m.read(a, 2), "little")
+    far = lambda off: word(ds + off) + 16 * word(ds + off + 2)
+    ss = m.reg("ss")
+    try:
+        _call(m, "1771:2D15", "0000:003F", True, timeout_s)             # 003A
+        managers = m.read(far(GAME_PTR), 1)[0]                            # 003F..0048
+        m.write(ss * 16 + MAIN_BP - 2, managers.to_bytes(2, "little"))
+        for loop, (call, ret, at) in enumerate((("000E:68A4", "0000:0078", 0x0073), ("000E:60CB", "0000:00BE", 0x00B9))):
+            if loop:
+                _call(m, "1771:76B1", "0000:0085", True, timeout_s)     # 0080
+                managers = m.read(far(GAME_PTR), 1)[0]                    # 0085..008E
+                m.write(ss * 16 + MAIN_BP - 2, managers.to_bytes(2, "little"))
+            for i in range(1, managers + 1):
+                at_write = "0000:0053" if i == 1 and not loop else "0000:0099" if i == 1 else \
+                    "0000:0058" if not loop else "0000:009E"
+                m.write_as(ds + 0x7B68, 2, i, m.lin(at_write))           # DS:7B68, the manager index
+                country = m.read(far(0xA91F) + 3 * (i + 0x80), 1)[0]
+                m.set_reg("ax", country)
+                _call(m, call, ret, True, timeout_s, args=(country,))
+        _call(m, "000E:7439", "0000:00CB", True, timeout_s)             # 00C6: the main menu loop
+    except KeysDone as done:
+        return m, host, done.site
+    raise PortError("the main menu loop returned without a key read")
