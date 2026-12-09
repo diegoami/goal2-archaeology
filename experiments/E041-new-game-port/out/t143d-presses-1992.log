@@ -1,0 +1,34 @@
+{"argv": ["compare", ".cache/e041/t143d-oracle-1992.json", "--goal-dat", ".cache/goal2/GOAL.DAT", "--out", "experiments/E041-new-game-port/out/t143d-presses-1992.json"], "menu": {"date": "1992-10-04", "time": "10:00:59.89", "country": 7, "name": "b", "keys": [110, 13, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 13, 98, 13, 13, 13]}, "python": "3.11.13", "implementation": "pypy", "new_game_seconds": 4.0, "unicorn_denied": true, "goal_exe_denied": true, "goal_exe_opens_refused_during_new_game": 0, "at_menu": {"differing": {}}}
+{"press": 1, "oracle_menu": {"status": "complete", "matches": 1, "seconds": 112.4}, "new_game": {"status": "complete", "matches": 1, "seconds": 95.0}, "status_equal": true, "fields_equal": true, "differing": {}}
+{"press": 2, "oracle_menu": {"status": "complete", "matches": 1, "seconds": 114.2}, "new_game": {"status": "complete", "matches": 1, "seconds": 114.2}, "status_equal": true, "fields_equal": true, "differing": {}}
+Traceback (most recent call last):
+  File "/home/user/goal2-archaeology/experiments/E041-new-game-port/presses.py", line 216, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/user/goal2-archaeology/experiments/E041-new-game-port/presses.py", line 212, in main
+    return {"oracle": oracle, "compare": compare}[a.cmd](a)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/goal2-archaeology/experiments/E041-new-game-port/presses.py", line 168, in compare
+    step, matches = press(sides[k], tables, keys[k])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/goal2-archaeology/experiments/E041-new-game-port/presses.py", line 113, in press
+    for _ in step.match.events():
+  File "/home/user/goal2-archaeology/runtime/original_match/match.py", line 711, in events
+    self._advance()
+  File "/home/user/goal2-archaeology/runtime/original_match/match.py", line 1117, in _advance
+    stopped = self.m.run(self.end_lin, self.timeout_s, fresh=fresh)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/goal2-archaeology/runtime/original_match/port/engine.py", line 278, in run
+    self._dispatch(self.pc() if self.io_tap is not None else pc)
+  File "/home/user/goal2-archaeology/runtime/original_match/port/engine.py", line 248, in _dispatch
+    handler(replay)
+  File "/home/user/goal2-archaeology/runtime/original_match/match.py", line 1251, in _on_readkey
+    key = self._key_for(site)      # 9B93's last Down, 9E5B, passes the full-time board)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/user/goal2-archaeology/runtime/original_match/match.py", line 1336, in _key_for
+    return self._team_menu_key(m.frame_word(m.frame_word(bp, 0), S.MENU_ITEM_BP))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/goal2-archaeology/runtime/original_match/match.py", line 1376, in _team_menu_key
+    raise MatchError(f"the original refuses goal2's eleven: {refusal}")
+runtime.original_match.match.MatchError: the original refuses goal2's eleven: Denmark has an ineligible player in the first team
+exit 1

@@ -191,3 +191,28 @@ and the state's DOSBox-X header (the sealed engine only carries it) is 0x78 zero
   all 293,660 bytes. The first screen buffer now differs in no byte (the menu screen overwrites all of it: the title
   the native start does not draw leaves nothing the country selection reads); inside the stack range 34 to 46 bytes
   differ (which frames they are is not read here; T143d's presses are the check). A changed country (Brazil for Denmark), minute (10:01) or name ('c') each fail the comparison.
+
+## Amendment 9 (2026-12-09): the sealed Play action from the native start (T143d)
+
+`presses.py oracle` runs E039's oracle (Unicorn) to the first manager menu of a new game with Denmark and the name
+'b' at a given DOS time and keeps its memory as goal2's state under `.cache/e041/` (never committed). `presses.py
+compare`, under PyPy 3.11.13 (PyPy 7.3.20), first denies itself Unicorn and every open of a file named GOAL.EXE,
+builds `route.new_game`'s state for the same inputs, and presses the sealed Play action three times from both
+states (`route.DEFAULT_KEYS`, each match consumed with its default answers). After each press it compares the seven
+fields of goal2's season proofs (`goal2/tests/season_oracle.py` FIELD_SPECS: the countries, the players, the
+fixtures, the game block, the manager slots at [A91F], DS:7B62 and DS:8336) and the press's status. A control then
+presses once from `new_game`'s state a minute later, against the first press from the oracle's menu.
+
+- `out/t143d-presses-1990-1037.json` and `out/t143d-presses-1992-1037.json` (10:37:12.34, the proof of Done-when 4):
+  at the menu and after each of the three presses (each a complete round with one match) the seven fields and the
+  status are equal; the control a minute later differs in the countries, players, fixtures, game block and both RNG
+  words (1992 also [A91F]). `new_game` took 3 to 4 s and opened no GOAL.EXE; Unicorn could not be imported.
+- `out/t143d-presses-1990.json` (10:00:59.89): equal on all three presses; its control differs likewise.
+- `out/t143d-presses-1992.json` and `.log` (10:00:59.89, the first run): presses 1 and 2 equal; at press 3 the
+  original refuses Denmark's eleven ("Denmark has an ineligible player in the first team", the refusal E041's
+  Amendment 2 met at 1990's sixth press and goal2's season proofs repair by a squad swap), and the script, which then
+  had no handler, stopped. `presses.py` now records a refusal per side and ends the run there (not `equal`):
+  `out/t143d-presses-1992-r2.json` is the rerun, both sides refusing press 3 with the same message after two equal
+  presses. The time 10:37:12.34 is the other clock of the menu cases (Amendment 8), not chosen by trying others.
+- `tests/test_port_new_game.py -k presses` checks these records' verdicts and runs `new_game` in a child that has
+  denied itself Unicorn and GOAL.EXE.

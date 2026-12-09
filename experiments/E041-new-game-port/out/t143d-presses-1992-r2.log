@@ -1,0 +1,9 @@
+heavy: t143d-presses-1992-r2: waiting for a slot (2 ahead)
+heavy: t143d-presses-1992-r2: waiting for a slot (1 ahead)
+heavy: t143d-presses-1992-r2: got slot 2 after 2 s
+{"argv": ["compare", ".cache/e041/t143d-oracle-1992.json", "--goal-dat", ".cache/goal2/GOAL.DAT", "--out", "experiments/E041-new-game-port/out/t143d-presses-1992-r2.json"], "menu": {"date": "1992-10-04", "time": "10:00:59.89", "country": 7, "name": "b", "keys": [110, 13, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 13, 98, 13, 13, 13]}, "python": "3.11.13", "implementation": "pypy", "new_game_seconds": 2.8, "unicorn_denied": true, "goal_exe_denied": true, "goal_exe_opens_refused_during_new_game": 0, "at_menu": {"differing": {}}}
+{"press": 1, "oracle_menu": {"status": "complete", "matches": 1, "seconds": 111.6}, "new_game": {"status": "complete", "matches": 1, "seconds": 101.8}, "status_equal": true, "fields_equal": true, "differing": {}}
+{"press": 2, "oracle_menu": {"status": "complete", "matches": 1, "seconds": 123.6}, "new_game": {"status": "complete", "matches": 1, "seconds": 114.3}, "status_equal": true, "fields_equal": true, "differing": {}}
+{"press": 3, "oracle_menu": {"refused": "the original refuses goal2's eleven: Denmark has an ineligible player in the first team", "seconds": 7.0}, "new_game": {"refused": "the original refuses goal2's eleven: Denmark has an ineligible player in the first team", "seconds": 7.6}, "refused_equal": true}
+{"control_minute": {"time": [10, 1, 59, 89], "differing": {"countries": 588, "players": 1493, "fixtures": 1184, "game": 2, "A91F": 6, "7B62": [40465, 61526], "8336": [52542, 34088]}}, "equal": false}
+exit 1
