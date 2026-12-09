@@ -1,0 +1,257 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/goal2-archaeology
+plugins: anyio-4.15.1
+collecting ... collected 14 items / 10 deselected / 4 selected
+
+tests/test_port_new_game.py::NewGameMenuStructure::test_menu_new_game_refuses_bad_inputs SUBPASSED(change={'manager_name': 'aaaaaaaaaaaaaaa'})
+tests/test_port_new_game.py::NewGameMenuStructure::test_menu_new_game_refuses_bad_inputs SUBPASSED(change={'manager_name': 'é'})
+tests/test_port_new_game.py::NewGameMenuStructure::test_menu_new_game_refuses_bad_inputs SUBPASSED(change={'time': (24, 0, 0, 0)})
+tests/test_port_new_game.py::NewGameMenuStructure::test_menu_new_game_refuses_bad_inputs SUBPASSED(change={'country': 200})
+tests/test_port_new_game.py::NewGameMenuStructure::test_menu_new_game_refuses_bad_inputs PASSED
+tests/test_port_new_game.py::NewGameMenuStructure::test_menu_new_game_state_has_the_manager PASSED
+tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_each_input_is_sensitive SUBPASSED(change='country')
+tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_each_input_is_sensitive SUBPASSED(change='minute')
+tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_each_input_is_sensitive SUBPASSED(change='name')
+tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_each_input_is_sensitive PASSED
+tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_equals_the_oracle_outside_the_excluded_ranges SUBFAILED(date='1990-10-04', country=7, time='10:00:59.89', name='b')
+tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_equals_the_oracle_outside_the_excluded_ranges SUBFAILED(date='1990-10-04', country=7, time='10:37:12.34', name='Abcdefghijklmn')
+tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_equals_the_oracle_outside_the_excluded_ranges SUBFAILED(date='1990-10-04', country=38, time='10:00:59.89', name='b')
+tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_equals_the_oracle_outside_the_excluded_ranges SUBFAILED(date='1990-10-04', country=38, time='10:37:12.34', name='Abcdefghijklmn')
+tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_equals_the_oracle_outside_the_excluded_ranges SUBFAILED(date='1990-10-04', country=68, time='10:00:59.89', name='b')
+tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_equals_the_oracle_outside_the_excluded_ranges SUBFAILED(date='1990-10-04', country=68, time='10:37:12.34', name='Abcdefghijklmn'){"date": "1992-10-04", "country": 7, "time": "10:00:59.89", "name": "b", "outside_excluded_equal": true, "compared_bytes": 293660, "excluded": {"dos": {"bytes": 33328, "differing": 1741}, "code": {"bytes": 142044, "differing": 136064}, "leftovers": {"bytes": 2768, "differing": 2614}, "86CC": {"bytes": 20, "differing": 17}, "crt-textrec-vectors": {"bytes": 612, "differing": 109}, "stack": {"bytes": 16384, "differing": 45}, "screen-buffer-1": {"bytes": 4000, "differing": 0}, "dos-above": {"bytes": 162544, "differing": 14}, "upper": {"bytes": 458752, "differing": 202632}}}
+
+tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_equals_the_oracle_outside_the_excluded_ranges SUBPASSED(date='1992-10-04', country=7, time='10:00:59.89', name='b'){"date": "1992-10-04", "country": 7, "time": "10:37:12.34", "name": "Abcdefghijklmn", "outside_excluded_equal": true, "compared_bytes": 293660, "excluded": {"dos": {"bytes": 33328, "differing": 1741}, "code": {"bytes": 142044, "differing": 136064}, "leftovers": {"bytes": 2768, "differing": 2614}, "86CC": {"bytes": 20, "differing": 17}, "crt-textrec-vectors": {"bytes": 612, "differing": 109}, "stack": {"bytes": 16384, "differing": 34}, "screen-buffer-1": {"bytes": 4000, "differing": 0}, "dos-above": {"bytes": 162544, "differing": 14}, "upper": {"bytes": 458752, "differing": 202632}}}
+
+tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_equals_the_oracle_outside_the_excluded_ranges SUBPASSED(date='1992-10-04', country=7, time='10:37:12.34', name='Abcdefghijklmn'){"date": "1992-10-04", "country": 38, "time": "10:00:59.89", "name": "b", "outside_excluded_equal": true, "compared_bytes": 293660, "excluded": {"dos": {"bytes": 33328, "differing": 1741}, "code": {"bytes": 142044, "differing": 136064}, "leftovers": {"bytes": 2768, "differing": 2614}, "86CC": {"bytes": 20, "differing": 17}, "crt-textrec-vectors": {"bytes": 612, "differing": 109}, "stack": {"bytes": 16384, "differing": 45}, "screen-buffer-1": {"bytes": 4000, "differing": 0}, "dos-above": {"bytes": 162544, "differing": 14}, "upper": {"bytes": 458752, "differing": 202632}}}
+
+tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_equals_the_oracle_outside_the_excluded_ranges SUBPASSED(date='1992-10-04', country=38, time='10:00:59.89', name='b'){"date": "1992-10-04", "country": 38, "time": "10:37:12.34", "name": "Abcdefghijklmn", "outside_excluded_equal": true, "compared_bytes": 293660, "excluded": {"dos": {"bytes": 33328, "differing": 1741}, "code": {"bytes": 142044, "differing": 136064}, "leftovers": {"bytes": 2768, "differing": 2614}, "86CC": {"bytes": 20, "differing": 17}, "crt-textrec-vectors": {"bytes": 612, "differing": 109}, "stack": {"bytes": 16384, "differing": 34}, "screen-buffer-1": {"bytes": 4000, "differing": 0}, "dos-above": {"bytes": 162544, "differing": 14}, "upper": {"bytes": 458752, "differing": 202632}}}
+
+tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_equals_the_oracle_outside_the_excluded_ranges SUBPASSED(date='1992-10-04', country=38, time='10:37:12.34', name='Abcdefghijklmn'){"date": "1992-10-04", "country": 68, "time": "10:00:59.89", "name": "b", "outside_excluded_equal": true, "compared_bytes": 293660, "excluded": {"dos": {"bytes": 33328, "differing": 1741}, "code": {"bytes": 142044, "differing": 136064}, "leftovers": {"bytes": 2768, "differing": 2614}, "86CC": {"bytes": 20, "differing": 17}, "crt-textrec-vectors": {"bytes": 612, "differing": 109}, "stack": {"bytes": 16384, "differing": 45}, "screen-buffer-1": {"bytes": 4000, "differing": 0}, "dos-above": {"bytes": 162544, "differing": 14}, "upper": {"bytes": 458752, "differing": 202632}}}
+
+tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_equals_the_oracle_outside_the_excluded_ranges SUBPASSED(date='1992-10-04', country=68, time='10:00:59.89', name='b'){"date": "1992-10-04", "country": 68, "time": "10:37:12.34", "name": "Abcdefghijklmn", "outside_excluded_equal": true, "compared_bytes": 293660, "excluded": {"dos": {"bytes": 33328, "differing": 1741}, "code": {"bytes": 142044, "differing": 136064}, "leftovers": {"bytes": 2768, "differing": 2614}, "86CC": {"bytes": 20, "differing": 17}, "crt-textrec-vectors": {"bytes": 612, "differing": 109}, "stack": {"bytes": 16384, "differing": 34}, "screen-buffer-1": {"bytes": 4000, "differing": 0}, "dos-above": {"bytes": 162544, "differing": 14}, "upper": {"bytes": 458752, "differing": 202632}}}
+
+tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_equals_the_oracle_outside_the_excluded_ranges SUBPASSED(date='1992-10-04', country=68, time='10:37:12.34', name='Abcdefghijklmn')
+tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_equals_the_oracle_outside_the_excluded_ranges PASSED
+
+=================================== FAILURES ===================================
+_ NewGameMenuAgainstTheOracle.test_menu_equals_the_oracle_outside_the_excluded_ranges (date='1990-10-04', country=7, time='10:00:59.89', name='b') _
+
+self = <test_port_new_game.NewGameMenuAgainstTheOracle testMethod=test_menu_equals_the_oracle_outside_the_excluded_ranges>
+
+            if t.stop != "keys done":
+                raise AssertionError(f"the oracle did not reach the menu's key read: {t.stop}")
+            self.oracle[date, country, clock] = after
+        return self.oracle[date, country, clock]
+    
+>   def port(self, date, country, clock):
+                        ^^^^^^^^^^^^^^^^^^
+
+tests/test_port_new_game.py:370: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+oracle = b'\xce\x00\x07,\xf4\x00p\x00\xf4\x00p\x00\xf4\x00p\x00\xf4\x00p\x00T\xff\x00\xf0`\xca\x00\xf0`\xca\x00\xf0\xa5\xfe\x00...00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+port = b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00...00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+ranges = [(0, 33328, 'dos', "the IVT, the BIOS data area, DOS and the PSP: the port neither reads nor writes them (F040 read ma...de its tables' code-data areas: a state leaves the load module out (image.state_of) and the port runs in Python"), ...]
+
+    def compare(oracle, port, ranges):
+        """The comparison's facts: outside the ranges every byte equal (raises on the first difference), inside them the
+        differing bytes counted per range."""
+        if len(oracle) < startup.SIZE or len(port) != startup.SIZE:
+            raise AssertionError("the memories are not the guest's first 1 MiB + 64 KiB")
+        mask = bytearray(startup.SIZE)
+        for lo, hi, *_ in ranges:
+            mask[lo:hi] = b"\1" * (hi - lo)
+        outside = [i for i in range(startup.SIZE) if not mask[i] and oracle[i] != port[i]]
+        if outside:
+            i = outside[0]
+>           raise AssertionError(f"{len(outside)} bytes differ outside the excluded ranges, the first at linear "
+                                 f"0x{i:05X}: oracle {oracle[i]:02X}, port {port[i]:02X}")
+E           AssertionError: 375 bytes differ outside the excluded ranges, the first at linear 0x2E7F4: oracle 11, port 01
+
+tests/test_port_new_game.py:103: AssertionError
+_ NewGameMenuAgainstTheOracle.test_menu_equals_the_oracle_outside_the_excluded_ranges (date='1990-10-04', country=7, time='10:37:12.34', name='Abcdefghijklmn') _
+
+self = <test_port_new_game.NewGameMenuAgainstTheOracle testMethod=test_menu_equals_the_oracle_outside_the_excluded_ranges>
+
+            if t.stop != "keys done":
+                raise AssertionError(f"the oracle did not reach the menu's key read: {t.stop}")
+            self.oracle[date, country, clock] = after
+        return self.oracle[date, country, clock]
+    
+>   def port(self, date, country, clock):
+                        ^^^^^^^^^^^^^^^^^^
+
+tests/test_port_new_game.py:370: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+oracle = b'\xce\x00\x07,\xf4\x00p\x00\xf4\x00p\x00\xf4\x00p\x00\xf4\x00p\x00T\xff\x00\xf0`\xca\x00\xf0`\xca\x00\xf0\xa5\xfe\x00...00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+port = b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00...00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+ranges = [(0, 33328, 'dos', "the IVT, the BIOS data area, DOS and the PSP: the port neither reads nor writes them (F040 read ma...de its tables' code-data areas: a state leaves the load module out (image.state_of) and the port runs in Python"), ...]
+
+    def compare(oracle, port, ranges):
+        """The comparison's facts: outside the ranges every byte equal (raises on the first difference), inside them the
+        differing bytes counted per range."""
+        if len(oracle) < startup.SIZE or len(port) != startup.SIZE:
+            raise AssertionError("the memories are not the guest's first 1 MiB + 64 KiB")
+        mask = bytearray(startup.SIZE)
+        for lo, hi, *_ in ranges:
+            mask[lo:hi] = b"\1" * (hi - lo)
+        outside = [i for i in range(startup.SIZE) if not mask[i] and oracle[i] != port[i]]
+        if outside:
+            i = outside[0]
+>           raise AssertionError(f"{len(outside)} bytes differ outside the excluded ranges, the first at linear "
+                                 f"0x{i:05X}: oracle {oracle[i]:02X}, port {port[i]:02X}")
+E           AssertionError: 375 bytes differ outside the excluded ranges, the first at linear 0x2E7F4: oracle 11, port 01
+
+tests/test_port_new_game.py:103: AssertionError
+_ NewGameMenuAgainstTheOracle.test_menu_equals_the_oracle_outside_the_excluded_ranges (date='1990-10-04', country=38, time='10:00:59.89', name='b') _
+
+self = <test_port_new_game.NewGameMenuAgainstTheOracle testMethod=test_menu_equals_the_oracle_outside_the_excluded_ranges>
+
+            if t.stop != "keys done":
+                raise AssertionError(f"the oracle did not reach the menu's key read: {t.stop}")
+            self.oracle[date, country, clock] = after
+        return self.oracle[date, country, clock]
+    
+>   def port(self, date, country, clock):
+                        ^^^^^^^^^^^^^^^^^^
+
+tests/test_port_new_game.py:370: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+oracle = b'\xce\x00\x07,\xf4\x00p\x00\xf4\x00p\x00\xf4\x00p\x00\xf4\x00p\x00T\xff\x00\xf0`\xca\x00\xf0`\xca\x00\xf0\xa5\xfe\x00...00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+port = b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00...00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+ranges = [(0, 33328, 'dos', "the IVT, the BIOS data area, DOS and the PSP: the port neither reads nor writes them (F040 read ma...de its tables' code-data areas: a state leaves the load module out (image.state_of) and the port runs in Python"), ...]
+
+    def compare(oracle, port, ranges):
+        """The comparison's facts: outside the ranges every byte equal (raises on the first difference), inside them the
+        differing bytes counted per range."""
+        if len(oracle) < startup.SIZE or len(port) != startup.SIZE:
+            raise AssertionError("the memories are not the guest's first 1 MiB + 64 KiB")
+        mask = bytearray(startup.SIZE)
+        for lo, hi, *_ in ranges:
+            mask[lo:hi] = b"\1" * (hi - lo)
+        outside = [i for i in range(startup.SIZE) if not mask[i] and oracle[i] != port[i]]
+        if outside:
+            i = outside[0]
+>           raise AssertionError(f"{len(outside)} bytes differ outside the excluded ranges, the first at linear "
+                                 f"0x{i:05X}: oracle {oracle[i]:02X}, port {port[i]:02X}")
+E           AssertionError: 356 bytes differ outside the excluded ranges, the first at linear 0x2E7F4: oracle 01, port 21
+
+tests/test_port_new_game.py:103: AssertionError
+_ NewGameMenuAgainstTheOracle.test_menu_equals_the_oracle_outside_the_excluded_ranges (date='1990-10-04', country=38, time='10:37:12.34', name='Abcdefghijklmn') _
+
+self = <test_port_new_game.NewGameMenuAgainstTheOracle testMethod=test_menu_equals_the_oracle_outside_the_excluded_ranges>
+
+            if t.stop != "keys done":
+                raise AssertionError(f"the oracle did not reach the menu's key read: {t.stop}")
+            self.oracle[date, country, clock] = after
+        return self.oracle[date, country, clock]
+    
+>   def port(self, date, country, clock):
+                        ^^^^^^^^^^^^^^^^^^
+
+tests/test_port_new_game.py:370: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+oracle = b'\xce\x00\x07,\xf4\x00p\x00\xf4\x00p\x00\xf4\x00p\x00\xf4\x00p\x00T\xff\x00\xf0`\xca\x00\xf0`\xca\x00\xf0\xa5\xfe\x00...00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+port = b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00...00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+ranges = [(0, 33328, 'dos', "the IVT, the BIOS data area, DOS and the PSP: the port neither reads nor writes them (F040 read ma...de its tables' code-data areas: a state leaves the load module out (image.state_of) and the port runs in Python"), ...]
+
+    def compare(oracle, port, ranges):
+        """The comparison's facts: outside the ranges every byte equal (raises on the first difference), inside them the
+        differing bytes counted per range."""
+        if len(oracle) < startup.SIZE or len(port) != startup.SIZE:
+            raise AssertionError("the memories are not the guest's first 1 MiB + 64 KiB")
+        mask = bytearray(startup.SIZE)
+        for lo, hi, *_ in ranges:
+            mask[lo:hi] = b"\1" * (hi - lo)
+        outside = [i for i in range(startup.SIZE) if not mask[i] and oracle[i] != port[i]]
+        if outside:
+            i = outside[0]
+>           raise AssertionError(f"{len(outside)} bytes differ outside the excluded ranges, the first at linear "
+                                 f"0x{i:05X}: oracle {oracle[i]:02X}, port {port[i]:02X}")
+E           AssertionError: 356 bytes differ outside the excluded ranges, the first at linear 0x2E7F4: oracle 01, port 21
+
+tests/test_port_new_game.py:103: AssertionError
+_ NewGameMenuAgainstTheOracle.test_menu_equals_the_oracle_outside_the_excluded_ranges (date='1990-10-04', country=68, time='10:00:59.89', name='b') _
+
+self = <test_port_new_game.NewGameMenuAgainstTheOracle testMethod=test_menu_equals_the_oracle_outside_the_excluded_ranges>
+
+            if t.stop != "keys done":
+                raise AssertionError(f"the oracle did not reach the menu's key read: {t.stop}")
+            self.oracle[date, country, clock] = after
+        return self.oracle[date, country, clock]
+    
+>   def port(self, date, country, clock):
+                        ^^^^^^^^^^^^^^^^^^
+
+tests/test_port_new_game.py:370: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+oracle = b'\xce\x00\x07,\xf4\x00p\x00\xf4\x00p\x00\xf4\x00p\x00\xf4\x00p\x00T\xff\x00\xf0`\xca\x00\xf0`\xca\x00\xf0\xa5\xfe\x00...00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+port = b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00...00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+ranges = [(0, 33328, 'dos', "the IVT, the BIOS data area, DOS and the PSP: the port neither reads nor writes them (F040 read ma...de its tables' code-data areas: a state leaves the load module out (image.state_of) and the port runs in Python"), ...]
+
+    def compare(oracle, port, ranges):
+        """The comparison's facts: outside the ranges every byte equal (raises on the first difference), inside them the
+        differing bytes counted per range."""
+        if len(oracle) < startup.SIZE or len(port) != startup.SIZE:
+            raise AssertionError("the memories are not the guest's first 1 MiB + 64 KiB")
+        mask = bytearray(startup.SIZE)
+        for lo, hi, *_ in ranges:
+            mask[lo:hi] = b"\1" * (hi - lo)
+        outside = [i for i in range(startup.SIZE) if not mask[i] and oracle[i] != port[i]]
+        if outside:
+            i = outside[0]
+>           raise AssertionError(f"{len(outside)} bytes differ outside the excluded ranges, the first at linear "
+                                 f"0x{i:05X}: oracle {oracle[i]:02X}, port {port[i]:02X}")
+E           AssertionError: 365 bytes differ outside the excluded ranges, the first at linear 0x2E7F4: oracle 01, port 41
+
+tests/test_port_new_game.py:103: AssertionError
+_ NewGameMenuAgainstTheOracle.test_menu_equals_the_oracle_outside_the_excluded_ranges (date='1990-10-04', country=68, time='10:37:12.34', name='Abcdefghijklmn') _
+
+self = <test_port_new_game.NewGameMenuAgainstTheOracle testMethod=test_menu_equals_the_oracle_outside_the_excluded_ranges>
+
+            if t.stop != "keys done":
+                raise AssertionError(f"the oracle did not reach the menu's key read: {t.stop}")
+            self.oracle[date, country, clock] = after
+        return self.oracle[date, country, clock]
+    
+>   def port(self, date, country, clock):
+                        ^^^^^^^^^^^^^^^^^^
+
+tests/test_port_new_game.py:370: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+oracle = b'\xce\x00\x07,\xf4\x00p\x00\xf4\x00p\x00\xf4\x00p\x00\xf4\x00p\x00T\xff\x00\xf0`\xca\x00\xf0`\xca\x00\xf0\xa5\xfe\x00...00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+port = b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00...00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+ranges = [(0, 33328, 'dos', "the IVT, the BIOS data area, DOS and the PSP: the port neither reads nor writes them (F040 read ma...de its tables' code-data areas: a state leaves the load module out (image.state_of) and the port runs in Python"), ...]
+
+    def compare(oracle, port, ranges):
+        """The comparison's facts: outside the ranges every byte equal (raises on the first difference), inside them the
+        differing bytes counted per range."""
+        if len(oracle) < startup.SIZE or len(port) != startup.SIZE:
+            raise AssertionError("the memories are not the guest's first 1 MiB + 64 KiB")
+        mask = bytearray(startup.SIZE)
+        for lo, hi, *_ in ranges:
+            mask[lo:hi] = b"\1" * (hi - lo)
+        outside = [i for i in range(startup.SIZE) if not mask[i] and oracle[i] != port[i]]
+        if outside:
+            i = outside[0]
+>           raise AssertionError(f"{len(outside)} bytes differ outside the excluded ranges, the first at linear "
+                                 f"0x{i:05X}: oracle {oracle[i]:02X}, port {port[i]:02X}")
+E           AssertionError: 365 bytes differ outside the excluded ranges, the first at linear 0x2E7F4: oracle 01, port 41
+
+tests/test_port_new_game.py:103: AssertionError
+=========================== short test summary info ============================
+SUBFAILED(date='1990-10-04', country=7, time='10:00:59.89', name='b') tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_equals_the_oracle_outside_the_excluded_ranges
+SUBFAILED(date='1990-10-04', country=7, time='10:37:12.34', name='Abcdefghijklmn') tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_equals_the_oracle_outside_the_excluded_ranges
+SUBFAILED(date='1990-10-04', country=38, time='10:00:59.89', name='b') tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_equals_the_oracle_outside_the_excluded_ranges
+SUBFAILED(date='1990-10-04', country=38, time='10:37:12.34', name='Abcdefghijklmn') tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_equals_the_oracle_outside_the_excluded_ranges
+SUBFAILED(date='1990-10-04', country=68, time='10:00:59.89', name='b') tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_equals_the_oracle_outside_the_excluded_ranges
+SUBFAILED(date='1990-10-04', country=68, time='10:37:12.34', name='Abcdefghijklmn') tests/test_port_new_game.py::NewGameMenuAgainstTheOracle::test_menu_equals_the_oracle_outside_the_excluded_ranges
+== 6 failed, 4 passed, 10 deselected, 13 subtests passed in 978.46s (0:16:18) ==
+exit 1

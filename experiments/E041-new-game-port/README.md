@@ -158,3 +158,36 @@ of its own that only the driver installs; GOAL.DAT is the caller's input.
   does not read what is left there). One changed GOAL.DAT byte (in the first block, in the squad table DS:9F03, and
   the last), the year, the manager key '2' and the other date's oracle each fail the comparison; a missing GOAL.DAT
   is refused (the original halts with 'Cannot load file').
+
+## Amendment 8 (2026-12-09): from the country selection to the first manager menu (T143c2)
+
+The rest of the new game, from `0000:003A` to the first manager menu's key read `000E:75D1` (in `main_menu_loop`
+`000E:7439`), is ported from the listings by a generator, `generate_ports.py`, which writes
+`runtime/original_match/port/newgame_ui.py` (listing-faithful basic blocks, the 8086's CF, ZF, SF and OF after each
+instruction; `--check` compares the module with a fresh generation, and `out/newgame-ui-source-map.json` holds the
+listings' sha256 and every block's original PCs). It holds 23 routines in `PORTS`: the country selection `1771:2D15`
+with its browser `26B9` and screens, the manager's name `09A0` (`214B:1086`, at most 14 characters), the managed pool
+`98C4`/`9873`, the friendlies, the routines `000E:715E`, `721E`, `724A` and `welcome_new_manager` `000E:68A4`. A
+second registry, `STUBBED`, holds what only the new-game driver installs: `1771:1527` and `0AF8` (stubs in
+`port/display.py`, which a round never reaches, but the country screens draw with) and `7439` as far as its first
+key read (a jump out of that chunk, a menu action, is refused). `newgame.to_menu` drives them as the main program
+does: `2D15` (returning to `003F`), the manager loop of `68A4` with DS:7B68, `1771:76B1`, the loop of `60CB`, and
+`7439` until a key read finds no key left. Randomize (`23E4:11D7`) asks the host for the DOS time (`port/stages.py`:
+a host with `dos_time` answers INT 21h AH=2Ch; the match routes' kits have none and are unchanged).
+
+`route.new_game(goal_dat, tables, *, date, time, country, manager_name, load=None)` returns the menu's memory as a
+`state/2`. Its keys are the host's: `newgame.Choose(country)` presses DOWN until the browser's highlighted entry
+(the list at DS:9B56's pointer, at [0DB4] + [0DB6] - 1) is the country, then Enter; the name's characters and Enter;
+`newgame.Pauses()` answers each 'press a key' pause (`000E:05F6`, its read at `0629`) with Enter until another read.
+[designed] Not given, the BIOS tick follows `time` (18.2065 ticks a second), the load segment is the oracle's 0x823,
+and the state's DOSBox-X header (the sealed engine only carries it) is 0x78 zero bytes.
+
+- `out/t143c2-menu.log` (first run): the six 1992 cases equal the oracle; the six 1990 cases fail, because the
+  oracle's DOWN counts were 1992's. The browser's list is DS:9BFD in a season with the flag [A923]+0x40 (DOS 1990,
+  season 1992) and DS:9C7E without (`26B9` at 2726..2746): Denmark is the first entry in 1990, the 29th in 1992.
+  The test's counts are now per year: 1990 Denmark 0, Brazil 33, Cameroon 66; 1992 Denmark 28, Brazil 8, Cameroon 4.
+- `out/t143c2-menu-2.log` (`-k menu`, all tests): the 12 cases (both dates; Denmark, Brazil, Cameroon; 10:00:59.89
+  with the name 'b' and 10:37:12.34 with 'Abcdefghijklmn') equal the oracle outside F040's nine excluded ranges, on
+  all 293,660 bytes. The first screen buffer now differs in no byte (the menu screen overwrites all of it: the title
+  the native start does not draw leaves nothing the country selection reads); inside the stack range 34 to 46 bytes
+  differ (which frames they are is not read here; T143d's presses are the check). A changed country (Brazil for Denmark), minute (10:01) or name ('c') each fail the comparison.

@@ -1,6 +1,6 @@
 # F040 A new game builds its memory from GOAL.DAT in sixteen heap blocks and DS, and touches no DOS memory
 
-- **Status**: proposed (T143a, T143b, T143c1; #743). What is not yet read is listed under Open.
+- **Status**: proposed (T143a, T143b, T143c1, T143c2; #743). What is not yet read is listed under Open.
 - **Question**: T143 (#743, from goal2 #509). For a one-manager new game, from the DOS date call (F033) to the first
   manager menu: which memory the original changes and which routine changes it. Also, which memory outside that the
   sealed port reads, so that a port can build the menu's memory without an image of the original.
@@ -129,6 +129,15 @@
   ranges equal to the original's on both dates; DOS's file calls answer with handle 5, error 0 and each read's count.
   static:static/goal-exe/code/seg_1771_01.asm:168 static:static/goal-exe/code/seg_1771_14.asm:386
   static:experiments/E041-new-game-port/out/t143c1-through-title.log:1
+- **From the country selection to the first manager menu, the memory follows from that and the player's choices.**
+  The country selection `1771:2D15` (its browser `26B9`), the manager's name `09A0`, `000E:68A4`, `1771:76B1`,
+  `000E:60CB` and `main_menu_loop` `000E:7439` up to its first key read `000E:75D1`, ported from the listings by a
+  generator, leave every byte outside the nine excluded ranges equal to the original's in twelve cases: both dates,
+  three countries (Denmark, Brazil, Cameroon), two DOS clock minutes (Randomize reads the DOS time here, F032) and
+  names of 1 and 14 characters. The browser lists the countries from DS:9BFD in a season with the flag [A923]+0x40
+  and from DS:9C7E without, so a country's place differs between the two dates. The first screen buffer differs in
+  no byte at the menu. static:static/goal-exe/code/seg_1771_04.asm:80
+  static:experiments/E041-new-game-port/out/t143c2-menu-2.log:1
 
 ## Alternatives and limits
 
@@ -136,8 +145,10 @@
   sealed round; a routine a later round reaches could read what those did not. T143d's longer comparison is the
   wider check.
 - At `0000:003A` the first screen buffer differs from the original's in 3,680 bytes: the native start draws no
-  title, and the manager-count screen is unpacked over what was there. Whether the country selection reads what is
-  left is T143c2's question.
+  title, and the manager-count screen is unpacked over what was there. At the first manager menu it differs in none
+  (T143c2): what the title left is overwritten before anything compared reads it.
+- The twelve menu cases press keys the browser accepts (DOWN, Enter) and printable names; other browser keys (UP,
+  the page keys, the squad view 'S'), Esc and an empty name are not compared.
 - The title is measured with the tune played to its end (no key during it). A key pressed during the tune leaves
   other values at DS:7966 and 7968.
 - The oracle is Unicorn from E039's date-call state, not DOSBox-X itself; the date call's own state was derived from
