@@ -1,0 +1,4 @@
+heavy: e042-orig-1992: waiting for a slot (1 ahead)
+heavy: e042-orig-1992: got slot 1 after 1 s
+{"press": 0, "what": "menu", "argv": ["original", ".cache/goal2/e039-r0005-date-call.sav", "--date", "1992-10-04", "--label", "1992"], "savestate_sha256": "0d9c683023c7327f17bfc29900f2eff4e703641d21d3f353693f09654688494b", "date": "1992-10-04", "time": "10:37:12.34", "keys": [110, 13, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 13, 98, 13, 13, 13], "state_sha256": "0d70b967d03b0eee1faacac87e67df289c74d98c0dffeb7939d19da978cc55b7", "seconds": 39.6, "stage": 5, "rounds": 1, "year": 0, "cursor": 1361, "count": 2001, "flag40": 1}
+{"press": 1, "state_sha256": "cd1624071b4a61285c5f02cdf263116527575812d439215c0ea9e40fc27d8720", "seconds": 20.1, "matches": 1, "wrapped": false, "stage": 5, "rounds": 1, "year": 0, "cursor": 1365, "count": 2001, "flag40": 1}

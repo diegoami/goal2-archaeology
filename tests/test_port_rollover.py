@@ -172,5 +172,54 @@ class OldBoundary(unittest.TestCase):
                 self.assertFalse(route._deferred_image(image))
 
 
+class Records(unittest.TestCase):
+    """[T144 Done-when 2-4] E042's committed records: for each season, the verdict recomputed from the rows equals the
+    committed one and is `equal`; one changed digest of a port press, a crossing that differs, or a crossing input
+    that is not the original's state before the press each fail it (sensitive controls)."""
+    LABELS = ("1990", "1992")
+
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        spec = importlib.util.spec_from_file_location("e042_season", root / "experiments/E042-year-rollover/season.py")
+        cls.S = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.S)
+
+    def load(self, label):
+        import json
+        S = self.S
+        cross = json.loads((S.OUT / f"{label}-crossing.json").read_text())
+        return S.rows(label, "original"), S.rows(label, "port"), cross
+
+    def test_each_season_crosses_the_year_equal_to_the_original(self):
+        import json
+        for label in self.LABELS:
+            with self.subTest(label=label):
+                o, p, cross = self.load(label)
+                result = self.S.judge(label, o, p, cross)
+                self.assertEqual(result, json.loads((self.S.OUT / f"{label}-verdict.json").read_text()))
+                self.assertTrue(result["equal"])
+                self.assertIn(tuple(result["stage"]), ((4, 5), (8, 2)))
+
+    def test_sensitive_controls(self):
+        import copy
+        for label in self.LABELS:
+            o, p, cross = self.load(label)
+            n = next(r["press"] for r in o if r.get("wrapped"))
+            for what in ("port digest", "crossing", "crossing input"):
+                with self.subTest(label=label, what=what):
+                    o2, p2, c2 = copy.deepcopy(o), copy.deepcopy(p), copy.deepcopy(cross)
+                    if what == "port digest":
+                        digest = p2[n]["fields"]["players"]
+                        p2[n]["fields"]["players"] = ("0" if digest[0] != "0" else "1") + digest[1:]
+                    elif what == "crossing":
+                        c2["equal"] = False
+                    else:
+                        c2["input_sha256"] = o[n]["state_sha256"]
+                    self.assertFalse(self.S.judge(label, o2, p2, c2)["equal"])
+
+
 if __name__ == '__main__':
     unittest.main()

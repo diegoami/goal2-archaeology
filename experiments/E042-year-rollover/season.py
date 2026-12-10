@@ -246,10 +246,8 @@ def crossing(a):
     return 0 if result["equal"] else 1
 
 
-def verdict(a):
-    load = lambda side: [json.loads(line) for line in (OUT / f"{a.label}-{side}.jsonl").read_text().splitlines()]
-    o, p = load("original"), load("port")
-    cross = json.loads((OUT / f"{a.label}-crossing.json").read_text())
+def judge(label, o, p, cross):
+    """The verdict from both runs' rows and the crossing's comparison (no state read: what out/ holds suffices)."""
     n = next(r["press"] for r in o if r.get("wrapped"))
     presses = []
     for x, y in zip(o, p):
@@ -257,15 +255,27 @@ def verdict(a):
         presses.append({"press": x["press"], "fields_equal": not differing and "refused" not in y,
                         "differing": differing, "refused": y.get("refused"), "stage": x.get("stage"),
                         "year": x.get("year"), "team": [e for e in x.get("record", []) if e[0] == "team"]})
-    result = {"label": a.label, "crossing_press": n, "presses_original": len(o) - 1, "presses_port": len(p) - 1,
+    result = {"label": label, "crossing_press": n, "presses_original": len(o) - 1, "presses_port": len(p) - 1,
               "presses": presses, "crossing_equal": cross["equal"],
+              "crossing_input_is_the_original_before": cross["input_sha256"] == o[n - 1]["state_sha256"],
               "after_crossing": len(o) - 1 - n, "port_unicorn_denied": p[0].get("unicorn_denied"),
               "port_goal_exe_opens_refused": p[0].get("goal_exe_opens_refused"),
               "stage": [cross["before"]["stage"], cross["after"]["stage"]],
               "year": [cross["before"]["year"], cross["after"]["year"]]}
     result["equal"] = (len(o) == len(p) and all(r["fields_equal"] for r in presses) and cross["equal"]
+                       and result["crossing_input_is_the_original_before"]
                        and result["after_crossing"] >= AFTER_CROSSING and result["port_unicorn_denied"] is True
-                       and result["year"][1] == result["year"][0] + 1)
+                       and tuple(result["stage"]) in ((4, 5), (8, 2)) and result["year"][1] == result["year"][0] + 1)
+    return result
+
+
+def rows(label, side):
+    return [json.loads(line) for line in (OUT / f"{label}-{side}.jsonl").read_text().splitlines()]
+
+
+def verdict(a):
+    cross = json.loads((OUT / f"{a.label}-crossing.json").read_text())
+    result = judge(a.label, rows(a.label, "original"), rows(a.label, "port"), cross)
     (OUT / f"{a.label}-verdict.json").write_text(json.dumps(result, indent=1, sort_keys=True) + "\n")
     print(json.dumps({k: result[k] for k in ("label", "crossing_press", "crossing_equal", "stage", "year", "equal")}))
     return 0 if result["equal"] else 1
