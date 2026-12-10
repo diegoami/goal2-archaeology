@@ -34,3 +34,19 @@ Copied from the task's contract when the experiment is created. After the first 
   `out/<label>-verdict.json`, with labels 1990 and 1992; each run's log beside them.
 
 ## Records
+
+- 2026-12-10, main cloud session, at `fe69ec85` and its parents `66a277cd`, `7568b18f` (the port's year branch at `c0b43477`):
+  - `out/1990-original.jsonl`: the original's season from the DOS 1990 start, 28 presses. Press 25 wraps stage 4 →
+    5 with the year word 0 → 1. 22 matches, 7 of them with the harness's legal-eleven swaps (presses 7, 8, 9, 11, 19,
+    20, 27).
+  - `out/1992-original.jsonl`: the DOS 1992 start, 25 presses. Press 22 wraps stage 8 → 2 with the year word 0 → 1.
+    16 matches, 7 with swaps (presses 5, 7, 8, 13, 15, 16, 24).
+  - `out/1990-crossing.json` and `out/1992-crossing.json`: the wrapping press run by the port (PyPy 3.11.13) from
+    the original's state before it. Each is **equal** to the original's state after it, key by key and byte by
+    byte, once the original's dead stack word SS:3EEC is set as T140e sets it. A same-input check of 1992's press 24
+    (swap 135 → 127) first showed that word as the only difference (one byte, linear 0x3C63C), before `crossing`
+    declared it.
+  - `out/1990-port.jsonl` and `out/1992-port.jsonl`: the port's seasons from `route.new_game`, with Unicorn
+    denied and no open of GOAL.EXE. They have the same press counts and make the same swaps at the same presses.
+  - `out/1990-verdict.json` and `out/1992-verdict.json`: every press equal on the seven fields, including press 0
+    (the menu). Both crossings are equal and three presses follow each. `equal` is true on both.
