@@ -1,0 +1,60 @@
+{
+ "after": {
+  "count": 2001,
+  "cursor": 1361,
+  "fields": {
+   "7B62": 58738,
+   "8336": 45769,
+   "A91F": "3ad4a3216e5c6205",
+   "countries": "9b68fba1fd0babaa",
+   "fixtures": "122d36a3e90d50d9",
+   "game": "81b18d69f56aafc4",
+   "players": "add27076cfd7e80b"
+  },
+  "flag40": 1,
+  "rounds": 1,
+  "stage": 5,
+  "year": 1
+ },
+ "argv": [
+  "crossing",
+  "--label",
+  "1990"
+ ],
+ "before": {
+  "count": 1361,
+  "cursor": 1353,
+  "fields": {
+   "7B62": 64732,
+   "8336": 45769,
+   "A91F": "fae0d4fccf96c69e",
+   "countries": "5b3e60c9d5235d46",
+   "fixtures": "734b31b4257d4aed",
+   "game": "0fc0d27136cd16c7",
+   "players": "b91070ed6fda1f6a"
+  },
+  "flag40": 0,
+  "rounds": 1,
+  "stage": 4,
+  "year": 0
+ },
+ "dead_word": {
+  "original": "c277",
+  "set_to": "ACTION_END",
+  "slot": "SS:3EEC"
+ },
+ "differences": {},
+ "equal": true,
+ "goal_exe_opens_refused": 0,
+ "implementation": "pypy",
+ "input_sha256": "bd875d7dbd237ab710d8c4d2e7ffcdb8fb4e2d988ab06a682dc9f04f854c34fa",
+ "label": "1990",
+ "matches": 0,
+ "original_after_sha256": "57deb707fe79e539ab032ee8fe3a578dfea962cec953ecc8cb4fd975eef00f1f",
+ "port_after_sha256": "6243d61a9ebdaaccc51874f569cecb8043413e2586359b8dcb70eee3878adac1",
+ "press": 25,
+ "python": "3.11.13",
+ "seconds": 3.1,
+ "status": "complete",
+ "team": []
+}

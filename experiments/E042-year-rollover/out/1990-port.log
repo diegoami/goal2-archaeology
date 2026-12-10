@@ -1,0 +1,5 @@
+heavy: e042-port-1990: waiting for a slot (2 ahead)
+heavy: e042-port-1990: waiting for a slot (1 ahead)
+heavy: e042-port-1990: got slot 2 after 2 s
+{"press": 0, "what": "new_game", "argv": ["port", "--goal-dat", ".cache/goal2/GOAL.DAT", "--label", "1990"], "python": "3.11.13", "implementation": "pypy", "unicorn_denied": true, "goal_exe_opens_refused": 0, "state_sha256": "928b6cd4205708dc984180394a0d3147979cc414c5585b8d8c346b517265cbc9", "seconds": 2.7, "stage": 2, "rounds": 1, "year": 0, "cursor": 1, "count": 769, "flag40": 0}
+{"press": 1, "status": "complete", "matches": 1, "team": [{"country": 7, "before": [121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140], "swaps": []}], "state_sha256": "f9749442739193c4df98e96dbd53044917f2d1a0e0c22326d05dd865e72f2ae4", "seconds": 103.4, "stage": 2, "rounds": 1, "year": 0, "cursor": 2, "count": 769, "flag40": 0}
