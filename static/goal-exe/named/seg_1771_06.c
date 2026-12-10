@@ -477,7 +477,7 @@ void age_country_squad(int param_1)
 
 
 // ---- 1771:80DA  yearly_ageing  (f_1771_80DA; Ghidra 4000:80DA, __cdecl16near; found by routines.tsv)
-// first ages ALL 128 countries through7FDF; ONLY new stages 2/5 (CS:80BA set0x24) increment game YEAR WORD+0x38 and perform country housekeeping. New stages 3/7 execute the complete ageing subtree while leaving that word and country housekeeping unchanged; no displayed-calendar-year mapping is inferred  [established; F016; read code/seg_1771_12.asm]
+// first ages ALL 128 countries through7FDF; ONLY new stages 2/5 (CS:80BA set0x24) increment game YEAR WORD+0x38 and perform country housekeeping (8118-81E1, per country 1..128: a managed country's best result in the game block, +0x19 + 6*[the OLD +0x40, which 8208 sets after this returns] + manager - 0x80, raised to the country's +0x3B when below it; Move(+0x3B -> +0x41, 0x36); FillChar(+0x3B, 6, 0)). New stages 3/7 execute the complete ageing subtree while leaving that word and country housekeeping unchanged; no displayed-calendar-year mapping is inferred; T144 (port/ageing.py) ports the year branch, proved against the original by tests/test_port_rollover.py  [established; F016; read code/seg_1771_12.asm]
 
 void __cdecl16near yearly_ageing(void)
 
@@ -525,7 +525,7 @@ void __cdecl16near yearly_ageing(void)
 
 
 // ---- 1771:8208  stage_end  (f_1771_8208; Ghidra 4000:8208, __cdecl16far; found by routines.tsv)
-// T124a (runtime/original_match/port/stages.py, proved against the original in the route harness; T124f separately supplies the3/7 in-season80DA closure; annual2/5 remains deferred): decrements the state's rounds byte +0x3D; at 0 advances the stage byte +0x3C by 1 wrapped into [2,8] (214B:1D6F), tests the new stage against the set CS:81E8 = {2,3,5,7} (the ageing gate) and calls 1771:80DA for members, sets +0x40 = (stage > 4) and +0x3D = 1 + (stage == 4) + 3*(stage == 8); before advancing, a build constant (mov al, 0 at 822C) is tested: if it were set and the stage is 8, it returns without advancing the stage; the rounds byte +0x3D has already been decremented and keeps counting down modulo 256 on later calls, so the stage builder 1771:74BE still acts at rounds 4..1 and play is not stopped by this guard alone (F025, Unicorn P2)  [established; F016; F025; read code/seg_1771_12.asm]
+// T124a (runtime/original_match/port/stages.py, proved against the original in the route harness; T124f separately supplies the3/7 in-season80DA closure; T144 the annual 2/5 year branch): decrements the state's rounds byte +0x3D; at 0 advances the stage byte +0x3C by 1 wrapped into [2,8] (214B:1D6F), tests the new stage against the set CS:81E8 = {2,3,5,7} (the ageing gate) and calls 1771:80DA for members, sets +0x40 = (stage > 4) and +0x3D = 1 + (stage == 4) + 3*(stage == 8); before advancing, a build constant (mov al, 0 at 822C) is tested: if it were set and the stage is 8, it returns without advancing the stage; the rounds byte +0x3D has already been decremented and keeps counting down modulo 256 on later calls, so the stage builder 1771:74BE still acts at rounds 4..1 and play is not stopped by this guard alone (F025, Unicorn P2)  [established; F016; F025; read code/seg_1771_12.asm]
 
 /* WARNING: Removing unreachable block (1771:8232) */
 /* WARNING: Removing unreachable block (1771:823C) */

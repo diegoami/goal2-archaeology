@@ -3,7 +3,7 @@
 Published reference executions and positive denied PyPy workers are retained
 under out/T123. Small boundary fixtures below contain no original code bytes.
 """
-import dataclasses,hashlib,json,sys,unittest
+import hashlib,json,sys,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT/'runtime'),str(ROOT/'tools')]
 from original_match import route as R
@@ -46,14 +46,18 @@ class OuterFrames(_RequiredCalls):
 
 
 class Boundary(unittest.TestCase):
-    def test_terminal_entry_returns_immutable_step_without_starting_backend(self):
+    """[T144] A state at T123's deferred year boundary (a port before T144 left one there; the original never returns
+    to the menu in it) is refused by play_round and play_action before anything runs, and no byte of it changes.
+    Before T144 these tests asserted the 'deferred-rollover' step (the owner's 2026-11-04 deferral, superseded on
+    2026-12-10, goal2 #509)."""
+    def test_terminal_entry_is_refused_without_starting_backend(self):
         from port_test_runtime import call_in_pypy
         from original_match.port.tables import to_record
         for stage in (4,8):
             with self.subTest(stage=stage):
                 state,tables=terminal_state(stage)
                 result=call_in_pypy('test_route_sealed','_boundary_report',args=(state,to_record(tables),False))
-                self.assertTrue(result['pure']);self.assertTrue(result['immutable']);self.assertTrue(result['denials'])
+                self.assertTrue(result['pure']);self.assertTrue(result['refused']);self.assertTrue(result['denials'])
 
     def test_repeated_terminal_request_preserves_every_state_byte(self):
         from port_test_runtime import call_in_pypy
@@ -190,17 +194,14 @@ def _boundary_report(state,table_record,repeat):
     _denials()
     from original_match.port.tables import from_record
     tables=from_record(table_record);before=json.dumps(state,sort_keys=True)
-    step=R.play_round(state,tables,R.DEFAULT_KEYS)
-    assert step.status=='deferred-rollover' and step.state==state and step.state is not state
-    assert step.played_fixtures==() and step.news_pages==() and step.match is None and step.continuation is None
-    try:step.status='complete'
-    except dataclasses.FrozenInstanceError:immutable=True
-    else:raise AssertionError('mutable RoundStep')
-    if repeat:
-        second=R.play_round(step.state,tables,None)
-        assert second.status==step.status and second.state==step.state and not second.played_fixtures and not second.news_pages
+    refused=0
+    for entry in ((R.play_round,R.play_action)*(2 if repeat else 1)):
+        try:entry(state,tables,R.DEFAULT_KEYS)
+        except ValueError as error:
+            assert str(error)==R.DEFERRED;refused+=1
+    assert refused==(4 if repeat else 2)
     assert json.dumps(state,sort_keys=True)==before
-    return {'pure':True,'immutable':immutable,'denials':True,'repeated':repeat}
+    return {'pure':True,'refused':True,'denials':True,'repeated':repeat}
 
 
 class ReachedSetLeaves(unittest.TestCase):
