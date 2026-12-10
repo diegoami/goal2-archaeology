@@ -1,4 +1,4 @@
-"""T124f original-oracle ageing and explicit no-write deferred-year boundary.
+"""T124f original-oracle ageing (its deferred-year boundary tests moved to tests/test_port_rollover.py, T144).
 
 Direct cases use the published E006 image and declared byte/word fixtures, never
 optional private captures. Natural C/D actual70E6 contexts are separate immutable
@@ -217,54 +217,5 @@ class Leaves(_Calls):
             with self.subTest(variant=variant),self.assertRaises(ProofError):self.call_age(target,args,before=before,variant=variant)
 
 
-class DeferredBoundary(unittest.TestCase):
-    def test_year_rollover_refuses_before_even_a_same_value_stack_write(self):
-        from original_match.port.mem import PortError
-        for stage in (2,5):
-            with self.subTest(stage=stage):
-                m=PortMachine(bytearray(MEM_SIZE),0)
-                m.wr(0xA923,0x100);m.wr(0xA925,0x5000);m.write(0x50100+0x3C,bytes([stage]))
-                for n,v in [('ss',0x7000),('sp',0x3000),('bp',0x3F00),('ds',m.DS),('cs',0x1771),('eip',0x80DA),('ax',0xCAFE)]:m.set_reg(n,v)
-                word(m,0x73000,0x826D)
-                port.install(m,[(A.PORTS,None)])
-                writes=[];m.on_write(0,MEM_SIZE-1,lambda a,n,v:writes.append((a,n,v)))
-                # Positive observer control: same-value writes still count.
-                m.write_as(0x72FFE,2,m.word_at(0x72FFE),m.lin('1771:80DA'));self.assertTrue(writes);writes.clear()
-                memory=m.read(0,MEM_SIZE);regs=[m.reg(n) for n in REGS]
-                with self.assertRaisesRegex(PortError,'deferred year rollover.*stage '+str(stage)):
-                    m.run(m.lin('1771:826D'),fresh=True)
-                self.assertEqual(writes,[])
-                self.assertEqual(hashlib.sha256(m.read(0,MEM_SIZE)).digest(),hashlib.sha256(memory).digest())
-                self.assertEqual([m.reg(n) for n in REGS],regs)
-
-
-class StageEightTerminalGuard(unittest.TestCase):
-    def test_stage8_annual_play_round_body_stops_before_in_season_ageing(self):
-        # [#689 M4] the port body 000E:70B9 (play_round_body) stops at 000E:70E6 when the annual
-        # deferral flag is set at stage 8 and the fixture cursor equals the count: 1771:8208 is
-        # never entered, from current source, with no private input.
-        from original_match.port import route as port_route
-        m=PortMachine(bytearray(MEM_SIZE),0)
-        m.wr(0xA923,0x100);m.wr(0xA925,0x5000)
-        m.write(0x50100+0x3C,bytes([8,1]))                     # stage 8, annual deferral flag set
-        m.write(0x50100+0x26,(7).to_bytes(2,'little'))         # fixture cursor
-        m.write(0x50100+0x28,(7).to_bytes(2,'little'))         # count: equal, so 70E2/70E4 pass
-        for n,v in [('ss',0x7000),('sp',0x3000),('bp',0x3F00),('ds',m.DS),('es',m.DS),
-                    ('cs',m.seg(0xE)),('eip',0x70B9),('ax',0xCAFE)]:m.set_reg(n,v)
-        entered=[]
-        def _wrong_ageing(replay):
-            entered.append(True);m.stop('1771:8208 entered')
-        loaded=[]
-        for reg,variant in port.load(['all']):                  # the whole candidate kit, as the route loads it
-            real=port.Registry(reg.name,reg.doc)
-            for entry in reg.entries.values():
-                if entry.stub is None:real._add(entry)
-            if real.entries:loaded.append((real,variant))
-        port.install(m,loaded)
-        # [#689 M4] the observer goes in after install: install replaces a site's handlers with its port.
-        m.at('1771:8208',_wrong_ageing)
-        from original_match.port.mem import PortError
-        try:m.run(m.lin('1771:8208')+1,fresh=True)              # the body ends before the call far; a standalone
-        except PortError as exc:                                 # machine has no next port after its hand-back
-            self.assertNotIn('1771:8208',str(exc))
-        self.assertEqual(entered,[])
+# T144 (#748): T124f's DeferredBoundary and StageEightTerminalGuard asserted the 2026-11-04 deferral, superseded by the
+# owner on 2026-12-10 (goal2 #509); their frames now prove the crossing in tests/test_port_rollover.py.

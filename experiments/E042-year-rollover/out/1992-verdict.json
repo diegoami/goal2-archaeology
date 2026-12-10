@@ -1,0 +1,2105 @@
+{
+ "after_crossing": 3,
+ "crossing_equal": true,
+ "crossing_input_is_the_original_before": true,
+ "crossing_press": 22,
+ "equal": true,
+ "label": "1992",
+ "port_goal_exe_opens_refused": 0,
+ "port_unicorn_denied": true,
+ "presses": [
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 0,
+   "refused": null,
+   "stage": 5,
+   "team": [],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 1,
+   "refused": null,
+   "stage": 5,
+   "team": [
+    [
+     "team",
+     {
+      "choices": [
+       {
+        "before": [
+         121,
+         122,
+         123,
+         124,
+         125,
+         126,
+         127,
+         128,
+         129,
+         130,
+         131,
+         132,
+         133,
+         134,
+         135,
+         136,
+         137,
+         138,
+         139,
+         140
+        ],
+        "country": 7,
+        "swaps": []
+       }
+      ],
+      "fixture": 1364,
+      "keys": [
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:CEED"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       }
+      ]
+     }
+    ]
+   ],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 2,
+   "refused": null,
+   "stage": 5,
+   "team": [
+    [
+     "team",
+     {
+      "choices": [
+       {
+        "before": [
+         121,
+         122,
+         123,
+         124,
+         125,
+         126,
+         127,
+         128,
+         129,
+         130,
+         131,
+         132,
+         133,
+         134,
+         135,
+         136,
+         137,
+         138,
+         139,
+         140
+        ],
+        "country": 7,
+        "swaps": []
+       }
+      ],
+      "fixture": 1365,
+      "keys": [
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:CEED"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       }
+      ]
+     }
+    ]
+   ],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 3,
+   "refused": null,
+   "stage": 5,
+   "team": [
+    [
+     "team",
+     {
+      "choices": [
+       {
+        "before": [
+         121,
+         122,
+         123,
+         124,
+         125,
+         126,
+         127,
+         128,
+         129,
+         130,
+         131,
+         132,
+         133,
+         134,
+         135,
+         136,
+         137,
+         138,
+         139,
+         140
+        ],
+        "country": 7,
+        "swaps": []
+       }
+      ],
+      "fixture": 1467,
+      "keys": [
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:CEED"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       }
+      ]
+     }
+    ]
+   ],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 4,
+   "refused": null,
+   "stage": 5,
+   "team": [
+    [
+     "team",
+     {
+      "choices": [
+       {
+        "before": [
+         121,
+         122,
+         123,
+         124,
+         125,
+         126,
+         127,
+         128,
+         129,
+         130,
+         131,
+         132,
+         133,
+         134,
+         135,
+         136,
+         137,
+         138,
+         139,
+         140
+        ],
+        "country": 7,
+        "swaps": []
+       }
+      ],
+      "fixture": 1556,
+      "keys": [
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:CEED"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       }
+      ]
+     }
+    ]
+   ],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 5,
+   "refused": null,
+   "stage": 5,
+   "team": [
+    [
+     "team",
+     {
+      "choices": [
+       {
+        "before": [
+         121,
+         122,
+         123,
+         124,
+         125,
+         126,
+         127,
+         129,
+         130,
+         131,
+         128,
+         132,
+         133,
+         134,
+         135,
+         136,
+         137,
+         138,
+         139,
+         140
+        ],
+        "country": 7,
+        "swaps": [
+         [
+          128,
+          133
+         ]
+        ]
+       }
+      ],
+      "fixture": 1649,
+      "keys": [
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 27,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:CEED"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       }
+      ]
+     }
+    ]
+   ],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 6,
+   "refused": null,
+   "stage": 5,
+   "team": [
+    [
+     "team",
+     {
+      "choices": [
+       {
+        "before": [
+         121,
+         122,
+         133,
+         124,
+         123,
+         125,
+         126,
+         127,
+         129,
+         130,
+         131,
+         132,
+         134,
+         135,
+         136,
+         128,
+         137,
+         138,
+         139,
+         140
+        ],
+        "country": 7,
+        "swaps": []
+       }
+      ],
+      "fixture": 1669,
+      "keys": [
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:CEED"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       }
+      ]
+     }
+    ]
+   ],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 7,
+   "refused": null,
+   "stage": 5,
+   "team": [
+    [
+     "team",
+     {
+      "choices": [
+       {
+        "before": [
+         121,
+         122,
+         133,
+         124,
+         123,
+         125,
+         126,
+         127,
+         129,
+         130,
+         131,
+         132,
+         134,
+         135,
+         136,
+         128,
+         137,
+         138,
+         139,
+         140
+        ],
+        "country": 7,
+        "swaps": [
+         [
+          131,
+          134
+         ]
+        ]
+       }
+      ],
+      "fixture": 1777,
+      "keys": [
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 27,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:CEED"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       }
+      ]
+     }
+    ]
+   ],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 8,
+   "refused": null,
+   "stage": 5,
+   "team": [
+    [
+     "team",
+     {
+      "choices": [
+       {
+        "before": [
+         121,
+         133,
+         124,
+         123,
+         134,
+         125,
+         126,
+         127,
+         129,
+         130,
+         122,
+         132,
+         135,
+         136,
+         128,
+         137,
+         138,
+         131,
+         139,
+         140
+        ],
+        "country": 7,
+        "swaps": [
+         [
+          122,
+          135
+         ]
+        ]
+       }
+      ],
+      "fixture": 1841,
+      "keys": [
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 27,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:CEED"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       }
+      ]
+     }
+    ]
+   ],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 9,
+   "refused": null,
+   "stage": 5,
+   "team": [
+    [
+     "team",
+     {
+      "choices": [
+       {
+        "before": [
+         121,
+         133,
+         124,
+         123,
+         134,
+         125,
+         135,
+         126,
+         127,
+         129,
+         130,
+         132,
+         122,
+         136,
+         128,
+         137,
+         138,
+         131,
+         139,
+         140
+        ],
+        "country": 7,
+        "swaps": []
+       }
+      ],
+      "fixture": 1905,
+      "keys": [
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:CEED"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       }
+      ]
+     }
+    ]
+   ],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 10,
+   "refused": null,
+   "stage": 5,
+   "team": [
+    [
+     "team",
+     {
+      "choices": [
+       {
+        "before": [
+         121,
+         133,
+         124,
+         123,
+         134,
+         125,
+         135,
+         126,
+         127,
+         129,
+         130,
+         132,
+         122,
+         136,
+         128,
+         137,
+         138,
+         131,
+         139,
+         140
+        ],
+        "country": 7,
+        "swaps": []
+       }
+      ],
+      "fixture": 1937,
+      "keys": [
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:CEED"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       }
+      ]
+     }
+    ]
+   ],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 11,
+   "refused": null,
+   "stage": 6,
+   "team": [],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 12,
+   "refused": null,
+   "stage": 7,
+   "team": [],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 13,
+   "refused": null,
+   "stage": 7,
+   "team": [
+    [
+     "team",
+     {
+      "choices": [
+       {
+        "before": [
+         121,
+         124,
+         123,
+         134,
+         125,
+         135,
+         126,
+         127,
+         129,
+         130,
+         133,
+         132,
+         122,
+         136,
+         128,
+         137,
+         138,
+         131,
+         139,
+         140
+        ],
+        "country": 7,
+        "swaps": [
+         [
+          133,
+          122
+         ]
+        ]
+       }
+      ],
+      "fixture": 2025,
+      "keys": [
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 27,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:CEED"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       }
+      ]
+     }
+    ]
+   ],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 14,
+   "refused": null,
+   "stage": 7,
+   "team": [
+    [
+     "team",
+     {
+      "choices": [
+       {
+        "before": [
+         121,
+         122,
+         123,
+         134,
+         124,
+         135,
+         125,
+         126,
+         127,
+         129,
+         130,
+         132,
+         133,
+         136,
+         128,
+         137,
+         138,
+         131,
+         139,
+         140
+        ],
+        "country": 7,
+        "swaps": []
+       }
+      ],
+      "fixture": 2089,
+      "keys": [
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:CEED"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       }
+      ]
+     }
+    ]
+   ],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 15,
+   "refused": null,
+   "stage": 7,
+   "team": [
+    [
+     "team",
+     {
+      "choices": [
+       {
+        "before": [
+         121,
+         123,
+         134,
+         124,
+         135,
+         126,
+         127,
+         130,
+         125,
+         122,
+         129,
+         132,
+         133,
+         136,
+         128,
+         137,
+         138,
+         131,
+         139,
+         140
+        ],
+        "country": 7,
+        "swaps": [
+         [
+          125,
+          133
+         ],
+         [
+          122,
+          136
+         ],
+         [
+          129,
+          128
+         ]
+        ]
+       }
+      ],
+      "fixture": 2153,
+      "keys": [
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 27,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:CEED"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       }
+      ]
+     }
+    ]
+   ],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 16,
+   "refused": null,
+   "stage": 7,
+   "team": [
+    [
+     "team",
+     {
+      "choices": [
+       {
+        "before": [
+         121,
+         133,
+         134,
+         124,
+         123,
+         135,
+         126,
+         136,
+         128,
+         130,
+         127,
+         132,
+         122,
+         125,
+         129,
+         137,
+         138,
+         131,
+         139,
+         140
+        ],
+        "country": 7,
+        "swaps": [
+         [
+          130,
+          122
+         ],
+         [
+          127,
+          125
+         ]
+        ]
+       }
+      ],
+      "fixture": 2217,
+      "keys": [
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 27,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:CEED"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       }
+      ]
+     }
+    ]
+   ],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 17,
+   "refused": null,
+   "stage": 7,
+   "team": [
+    [
+     "team",
+     {
+      "choices": [
+       {
+        "before": [
+         121,
+         133,
+         122,
+         124,
+         123,
+         134,
+         135,
+         125,
+         126,
+         136,
+         128,
+         132,
+         127,
+         129,
+         130,
+         137,
+         138,
+         131,
+         139,
+         140
+        ],
+        "country": 7,
+        "swaps": []
+       }
+      ],
+      "fixture": 2281,
+      "keys": [
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:CEED"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       }
+      ]
+     }
+    ]
+   ],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 18,
+   "refused": null,
+   "stage": 8,
+   "team": [],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 19,
+   "refused": null,
+   "stage": 8,
+   "team": [],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 20,
+   "refused": null,
+   "stage": 8,
+   "team": [],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 21,
+   "refused": null,
+   "stage": 8,
+   "team": [],
+   "year": 0
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 22,
+   "refused": null,
+   "stage": 2,
+   "team": [],
+   "year": 1
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 23,
+   "refused": null,
+   "stage": 2,
+   "team": [],
+   "year": 1
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 24,
+   "refused": null,
+   "stage": 2,
+   "team": [
+    [
+     "team",
+     {
+      "choices": [
+       {
+        "before": [
+         121,
+         133,
+         122,
+         124,
+         123,
+         134,
+         3050,
+         126,
+         136,
+         128,
+         135,
+         132,
+         127,
+         129,
+         130,
+         137,
+         138,
+         131,
+         139,
+         140
+        ],
+        "country": 7,
+        "swaps": [
+         [
+          135,
+          127
+         ]
+        ]
+       }
+      ],
+      "fixture": 3,
+      "keys": [
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 172,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 27,
+        "site": "0791:E61F"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 177,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:CEED"
+       },
+       {
+        "context": "pre_match",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "214B:157C"
+       },
+       {
+        "context": "half_time",
+        "key": 13,
+        "site": "0791:041A"
+       },
+       {
+        "context": "post_match",
+        "key": 13,
+        "site": "214B:157C"
+       }
+      ]
+     }
+    ]
+   ],
+   "year": 1
+  },
+  {
+   "differing": [],
+   "fields_equal": true,
+   "press": 25,
+   "refused": null,
+   "stage": 2,
+   "team": [],
+   "year": 1
+  }
+ ],
+ "presses_original": 25,
+ "presses_port": 25,
+ "stage": [
+  8,
+  2
+ ],
+ "year": [
+  0,
+  1
+ ]
+}
