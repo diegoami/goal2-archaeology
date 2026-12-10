@@ -15,9 +15,10 @@ It stops three presses after the press that wraps the stage (4 -> 5 or 8 -> 2), 
 
 `port` (PyPy): first denies itself Unicorn and every open of GOAL.EXE (E041's `deny`), then builds route.new_game's
 state for the same date, time, country and name with the date-call state's load segment, tick, calibration and top of
-memory (F033), and presses the sealed play_action() as many times as the original's run did, each pending match
-consumed with its default answers. A MatchError (a refused eleven: production chooses no legal eleven) is recorded
-and ends the run.
+memory (F033), and presses the sealed play_action() as many times as the original's run did, with the same harness
+policy as the original's side (`press`: each match's pre_match decision answered with choose_eleven's swaps, pressed
+through the original's SELECT TEAM route; every other decision its default). A MatchError is recorded and ends the
+run.
 
 `crossing` (PyPy, the same denials): the press that wraps the stage, run by the port from the original's own state
 before it (`image.state_of`), compared with `state_of` of the original's memory after it, key by key and byte by byte.
@@ -98,6 +99,30 @@ def summary(state, tab, E):
             "stage": game_word(state, tab, 0x3C), "rounds": game_word(state, tab, 0x3D),
             "year": game_word(state, tab, 0x38, 2), "cursor": game_word(state, tab, 0x26, 2),
             "count": game_word(state, tab, 0x28, 2), "flag40": game_word(state, tab, 0x40)}
+
+
+def press(state, tab, keys, choices):
+    """One sealed play_action press with T124t's harness policy, as RouteMatch applies it on the original's side: each
+    pending match is configured with pre_match_edits (T132), and at its `pre_match` decision the managed eleven is
+    made legal by route_team.choose_eleven's swaps (none when it already is), pressed through the original's own
+    SELECT TEAM route (PreMatchPlan); every other decision takes its default. The swaps go into `choices`."""
+    from runtime.original_match import route
+    from runtime.original_match.route_team import choose_eleven
+    step = route.play_action(state, tab, keys)
+    matches = 0
+    while step.status == "match":
+        match = step.match
+        match.configure_route_entry(pre_match_edits=True)
+        for event in match.events():
+            if event.kind == "decision" and event.data.get("context") == "pre_match":
+                managed = match.opts["managed"]
+                squad = match._squad(managed)
+                swaps = choose_eleven(squad, match._player)
+                choices.append({"country": managed, "before": list(squad), "swaps": [list(x) for x in swaps]})
+                match.answer(substitutions=swaps)
+        matches += 1
+        step = route.resume_round(step.continuation, step.match)
+    return step, matches
 
 
 def wrapped(before, after):
@@ -188,13 +213,15 @@ def port(a):
     keys = route.Keys(dict(route.DEFAULT_KEYS))
     for n in range(1, len(rows)):
         t0 = clock.time()
+        choices = []
         try:
-            step, matches = E.press(state, tab, keys)
+            step, matches = press(state, tab, keys, choices)
         except MatchError as error:
-            emit(path, {"press": n, "refused": str(error), "seconds": round(clock.time() - t0, 1)})
+            emit(path, {"press": n, "refused": str(error), "team": choices, "seconds": round(clock.time() - t0, 1)})
             return 1
         state = step.state
-        emit(path, {"press": n, "status": step.status, "matches": matches, "state_sha256": keep(a.label, "port", n, state),
+        emit(path, {"press": n, "status": step.status, "matches": matches, "team": choices,
+                    "state_sha256": keep(a.label, "port", n, state),
                     "seconds": round(clock.time() - t0, 1), **summary(state, tab, E)})
     return 0
 
@@ -223,6 +250,22 @@ def differences(a, b):
     return out
 
 
+def dead_word(state):
+    """[derived: T140e, tests/test_play_action_sealed.py DEAD] The one byte pair two presses do not share: SS:3EEC,
+    below the press's SP 0x3EEE. The original leaves its last pushed word there and the sealed branch its entry word
+    ACTION_END; it is written by the next press before it is read. Returns (a copy of `state` with the slot set to
+    ACTION_END's word, the original's word there)."""
+    import copy
+    from runtime.original_match import route as R
+    out = copy.deepcopy(state)
+    memory = bytearray(zlib.decompress(base64.b64decode(out["memory"])))
+    slot = (out["load"] + R.SS_PARAGRAPH) * 16 + R.ROUND_SP
+    was = memory[slot:slot + 2].hex()
+    memory[slot:slot + 2] = int(R.ACTION_END.split(":")[1], 16).to_bytes(2, "little")
+    out["memory"] = base64.b64encode(zlib.compress(bytes(memory), 6)).decode()
+    return out, was
+
+
 def crossing(a):
     E = e041()
     refused = E.deny()
@@ -232,9 +275,11 @@ def crossing(a):
     n = next(r["press"] for r in rows if r.get("wrapped"))
     before, after = kept(a.label, "original", n - 1), kept(a.label, "original", n)
     t0 = clock.time()
-    step, matches = E.press(before, tab, route.Keys(dict(route.DEFAULT_KEYS)))
+    choices = []
+    step, matches = press(before, tab, route.Keys(dict(route.DEFAULT_KEYS)), choices)
+    after, was = dead_word(after)
     diff = differences(after, step.state)
-    result = {"argv": sys.argv[1:], "label": a.label, "press": n, "status": step.status, "matches": matches,
+    result = {"dead_word": {"slot": "SS:3EEC", "original": was, "set_to": "ACTION_END"},"argv": sys.argv[1:], "label": a.label, "press": n, "status": step.status, "matches": matches, "team": choices,
               "python": sys.version.split()[0], "implementation": sys.implementation.name,
               "goal_exe_opens_refused": len(refused), "seconds": round(clock.time() - t0, 1),
               "input_sha256": rows[n - 1]["state_sha256"], "original_after_sha256": rows[n]["state_sha256"],
