@@ -171,6 +171,7 @@ def variants_all(state, record):
     out['ask_table'] = ask_table(state1, record, (1, 2, 8, 200, 201, 203, 101, 103))
     out['answers'] = {name: variant(state1, record, {2: {0: TICKED}}, key) for name, key in
                       (('y', KEY_Y), ('Y', ord('Y')), ('n', KEY_N), ('enter', 13), ('esc', 27))}
+    out['unticked'] = variant(state1, record, {2: {0: UNTICKED}}, KEY_Y)
     out['managed_ticked'] = variant(state1, record, {5: {0: TICKED}}, KEY_Y, tracked=(5,))
     out['managed_unticked'] = variant(state1, record, {5: {0: UNTICKED}}, KEY_Y, tracked=(5,))
     out['unplayed_ticked'] = variant(state1, record, {2: {0: TICKED, 2: 0}}, KEY_Y)
@@ -240,13 +241,11 @@ class Headline(unittest.TestCase):
         self.assertNotEqual(self.n['final']['fixtures'][2], self.y1['final']['fixtures'][2])
 
     def test_the_contract_check_is_not_vacuous(self):
-        """The same check fails on the N run (no Match for fixture 2) and on a Y run of an unticked fixture (no question)."""
+        """The same check fails on the N run (no Match for fixture 2) and on the Y run with its question removed."""
         with self.assertRaises(AssertionError):
             check_watched(self.n)
-        unticked = self.call('headline', args=(self.state, self.record, [], KEY_Y, 2))
-        self.assertEqual(unticked['asked'], [])
         with self.assertRaises(AssertionError):
-            check_watched(unticked)
+            check_watched(dict(self.y1, asked=[]))
 
 
 class Variants(unittest.TestCase):
@@ -283,6 +282,13 @@ class Variants(unittest.TestCase):
         self.assertNotEqual(answers['y']['digest'][quiet], answers['n']['digest'][quiet])
         self.assertNotEqual(answers['y']['digest']['memory'], answers['Y']['digest']['memory'], 'the control: the key echo differs')
 
+    def test_an_unticked_fixture_is_not_asked_and_has_no_match_of_its_own(self):
+        """The falsifier of the tick: the same Y policy on fixture 2 at 0xFF is never consulted and the press stops at the managed match."""
+        unticked = self.v['unticked']
+        self.assertEqual(unticked['asked'], [])
+        self.assertEqual([(s['fixture'], s['side']) for s in unticked['presses'][0]['stops']], [(5, 0)])
+        self.assertNotEqual(unticked['digest']['memory_without_key_echo'], self.v['answers']['y']['digest']['memory_without_key_echo'])
+
     def test_a_managed_fixture_is_never_asked_and_an_unticked_one_is_simulated_not_played(self):
         """A managed fixture is 0xFE from the start and is played watched with no question; a managed fixture at 0xFF (which
         the list never makes) is auto-resulted: no managed match, the press goes on to the next ticked or asked fixture."""
@@ -315,7 +321,7 @@ class Contract(unittest.TestCase):
         cls.state, cls.tables = entry_state()
 
     def test_the_reference_round_has_managed_and_unmanaged_fixtures(self):
-        got = {n: fixture_bytes(cls_state, cls_tables, n) for n in (1, 2, 5) for cls_state, cls_tables in [(self.state, self.tables)]}
+        got = {n: fixture_bytes(self.state, self.tables, n) for n in (1, 2, 5)}
         self.assertEqual(got, {1: 'fe0001001b000700', 2: 'ff00010006002000', 5: 'fe01020007000500'})
 
     def test_the_watch_question_is_a_site_of_the_route_and_declined_by_default(self):
