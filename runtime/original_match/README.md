@@ -157,7 +157,7 @@ the match saved at the order and resumed; 0-0 after 90 and 120 minutes, Denmark 
 **Events**: `minute`, `commentary` (the original's line, with its template and players), `goal`,
 `goal_disallowed` (the original takes back a goal it just wrote, in the same action), `booking`, `sending_off`,
 `injury`, `substitution` (both teams), `half_time`, `full_time` (the board's statistics), `decision`, `tactics`,
-`position`, `player_tactics`, `substitution_requested`, `refused`, `end`; `tick` too with `Match(..., ticks=True)`;
+`position`, `player_tactics`, `player_name`, `substitution_requested`, `refused`, `end`; `tick` too with `Match(..., ticks=True)`;
 in a competitive fixture also `extra_time` (extra time begins: the clock set back to 89), `shootout` (the
 shoot-out begins; `score_120`) and `shootout_kick` (team, player, name, scored, round, `shootout_score`).
 `m.pitch()` gives the 22 players' and the ball's positions at any moment (for drawing).
@@ -298,7 +298,8 @@ for exact scope, prepared keeper control and default compatibility.
 | `set_piece` | with `set_piece=True`, the managed side's original taker prompt (`role`: 2 corner, 3 penalty, 4 free kick, 5 goal kick; `eleven`, `available`, `current`) | none | `taker` only |
 
 `answer(substitutions=[(off, on)], tactics={element: bool}, positions={player: code}, marking={player: opponent
-or 0}, own_tactics={player: {element 1..4: True/False/None}}, quick=True, speed=0..5, shootout_order=[player, ...])`; no
+or 0}, own_tactics={player: {element 1..4: True/False/None}}, names={player: text}, edit_only=True, quick=True, speed=0..5,
+shootout_order=[player, ...])`; no
 argument plays on. At `set_piece`, `answer(taker=player)` selects an available eleven player through the original's
 arrow and Enter keys. No answer keeps the original pick. A `set_piece` event reports `role`, `team` and the
 accepted `player`, observed from the original routine's returned AX, after its validation. With the opt-in off,
@@ -691,6 +692,34 @@ it is not inferred from a zero word. No original-owned record or table is
 patched. Plain Play marking and malformed/unconfigured/stale/mixed invalid
 packets refuse without consumption. In-match domains and behavior stay unchanged.
 
+
+### Native rename, F2 (T145)
+
+[confirmed: `named/seg_0791_13.c` E44F, `named/seg_1771_04.c` 4859, `named/seg_214B_02.c` 1086; goal2's T341 for the routine's
+effect] `answer(edit_only=True, names={word: text})` presses the original's F2 on SELECT TEAM at the player's slot (or, at a
+configured `pre_match` decision, his made-pool row after the pane toggle, as T/R do) and types `text`, then Enter, into the
+editor of `1771:4859 edit_player_name` at its one key site `214B:112B`. The original makes the name: the first character is
+the initial (`DS:9B70`'s array, one byte a word), the rest, without one following space, the surname (`DS:9B6C`'s array,
+11-byte Pascal records, at most 10 characters, the first capitalised), `DS:0C1A` is set; the editor itself capitalises
+the first character and each after a space (`q jones` becomes `Q Jones`: initial `Q`, surname `Jones`; `Pele` becomes
+`P Ele`) and takes the 12 characters it is given as its limit; a text equal to the old name stores nothing. A
+`player_name` event (player, initial, name = the surname the commentary prints) precedes the fresh `edited` decision.
+The text is 1..12 printable ASCII characters (0x20..0x7E), the first not a space (it is the initial); the player a
+nonzero word of the managed squad (twenty) or, at `pre_match`, of the made pool. No match tick, substitution budget or
+RNG draw is spent: the main seed and the draws equal those of a match without the rename (every comparison in
+`tests/test_player_rename_t145.py`).
+
+Contexts [confirmed: E44F's F2 is not gated by the pane, the budget or `in_match_menu_used`; the team menu ED8A opens
+SELECT TEAM at each]: `pre_match` (configured), `half_time`, `substitution`, `pause`, `extra_time` (both halves), each shown
+on the sealed port and on the original under Unicorn. At every other decision (`set_piece`, `shootout_order`,
+`post_match`, `substitution_opportunity`, a pre_match decision that is not configured) it is refused with a ValueError that
+names the context; so is a rename without `edit_only` (Play never carries one). At `pause` and `extra_time` it combines
+with `tactics` only (the rest of those menus' edits stay as they were); at the other contexts with whatever the context
+allows; a rename is the last job of a visit, after swaps, positions and own settings. Every refusal precedes the
+consumption of the waiting decision, the replay record and the seeds. The answer is recorded for `save()`/`load()` (a port
+checkpoint replays it to the same memory and registers). The visit's own scratch (the text page and back buffer, the
+editor's stack frames, DS:AAB2, the key bytes) differs from a visit that renames nothing; `experiments/E043-player-rename`
+lists it by class.
 
 ## Optional larger selected bench (T138b, owner goal2#777)
 
