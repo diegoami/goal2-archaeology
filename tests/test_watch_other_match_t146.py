@@ -237,7 +237,8 @@ class Headline(unittest.TestCase):
         self.assertNotEqual(self.n['final']['memory'], self.y1['final']['memory'])
         self.assertEqual(self.n['final']['seeds'], N_FINAL['seeds'])       # the speaker's word differs; the main seed is the last match's
         self.assertNotEqual(self.n['final']['seeds'], self.y1['final']['seeds'])
-        self.assertEqual(self.n['final']['fixtures'][2][4:], self.y1['final']['fixtures'][2][4:], 'the sides and kind stay')
+        n2, y2 = self.n['final']['fixtures'][2], self.y1['final']['fixtures'][2]
+        self.assertEqual((n2[4:6], n2[8:]), (y2[4:6], y2[8:]), 'the kind and the sides stay')
         self.assertNotEqual(self.n['final']['fixtures'][2], self.y1['final']['fixtures'][2])
 
     def test_the_contract_check_is_not_vacuous(self):

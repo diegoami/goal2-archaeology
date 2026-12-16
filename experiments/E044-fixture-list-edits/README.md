@@ -45,7 +45,9 @@ Copied from the task's contract when the experiment is created. After the first 
 - `out/T146/watch-y1-r0001.json`, `watch-y2-r0001.json`, `watch-n-r0001.json`, `watch-unticked-r0001.json`: two presses from
   the entry state with fixture 2 ticked and Y (twice), ticked and N, unticked and Y. The probe of goal2 #570 on this repository's
   sealed route: `Y` 1002 events for fixture 2, final hash `1f0afbdb4633c9d0...`, seeds (9809, 19670); `N` seeds (9809, 61501).
-- `out/T146/refusal-byte-r0001.json`: C29: where the refusal test reads for an empty opponent list, and what is there.
+- `out/T146/refusal-byte-r0001.json`, `refusal-byte-r0002.json`: C29: where the refusal test reads for an empty opponent list (ES:FFFE of the
+  fixtures' segment, linear 0x6DB3E), what is there (0), and that every byte of the free heap above the sixteen blocks is zero, in both
+  states. r0001 did not name the second state's hash; r0002 adds the `sha256` of each state file (r0001 is kept as it is).
 - `out/T146/friendly-r0001.json`: every visit of the list on both backends: keys, sites, differing spans and their class,
   display stubs reached, fixture and list changes, seeds, hashes.
 - `out/T146/effects-r0001.json`: the next press after a cancel and after a rearrange, sealed against the original's route.
