@@ -1,0 +1,4 @@
+listing_segment	ghidra_segment	bytes
+0000	0000	0
+0800	1000	0
+1800	2000	0

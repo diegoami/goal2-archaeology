@@ -1,0 +1,5 @@
+segment:offset	segment	offset	name
+0010:0000	0010	0000	seven_byte_far_routine
+0020:0000	0020	0000	unaffected_neighbor
+0020:0010	0020	0010	ordinary_source
+0020:0016	0020	0016	ordinary_target

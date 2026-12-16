@@ -1,0 +1,5 @@
+name	start	end	linear_start	linear_end	size	initialized	permissions	source
+CODE_0	1000:0000	1000:7fff	00010000	00017FFF	32768	true	rwx	mz
+CODE_1	1800:0000	1800:ffff	00018000	00027FFF	65536	true	rwx	mz
+CODE_2	2800:0000	2800:001f	00028000	0002801F	32	true	rwx	mz
+HEADER	HEADER::00000000	HEADER::0000002f	00000000	0000002F	48	true	---	-
