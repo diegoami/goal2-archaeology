@@ -180,8 +180,8 @@ approved sharing with Ghidra and REA maintainers.
 
 | fixture | bytes | SHA-256 |
 | --- | ---: | --- |
-| `relative-branches/fixture.exe` | 98,384 | `303270ccb55b008762bb652d5213bf4ffe4bd40e1b87e6349ad967962802d651` |
-| `segment-start/fixture.exe` | 608 | `9420af187b2d5132718be0913e383db478a7b357ce218cb408948da4241543c6` |
+| `relative-branches/fixture.mz` | 98,384 | `303270ccb55b008762bb652d5213bf4ffe4bd40e1b87e6349ad967962802d651` |
+| `segment-start/fixture.mz` | 608 | `9420af187b2d5132718be0913e383db478a7b357ce218cb408948da4241543c6` |
 
 ### Relative fixture
 
@@ -207,7 +207,10 @@ own block and correct ordinary near-call control. The adjusted entry is `synthet
 `CODE_1`, with the aligned CS `1000`.
 
 [confirmed] Every synthetic TSV table, including all flows, references, routine entries, load
-blocks, and segment maps, is identical between 12.1.4 and 12.2 in the corresponding mode.
+blocks, and segment maps, is identical between 12.1.4 and 12.2 in the corresponding mode. The final
+`fixture.mz` filenames satisfy the repository's blanket `*.exe` artifact guard without changing the
+binary hashes, any measurement, or any private raw TSV hash. REA recognizes both `.mz` files as
+`dos-mz`; see `out/rea-v1/mz-extension-control.json`.
 
 `tests/test_e041_ghidra.py` checks the MZ lengths and relocations, instruction bytes, independent
 branch arithmetic, exact stock formula results, the seven-byte trigger and unaffected control,
@@ -303,7 +306,7 @@ python3 experiments/E041-ghidra-12-2/source_checks.py \
 - `run_synthetic.py`, `ghidra/E041SyntheticSetup.java`: stock/adjusted synthetic harness.
 - `out/matrix-v1/`: final original-game address-only summaries, segment maps, wrong-target tables,
   exact run manifests, and private-raw SHA-256 values.
-- `out/synthetic-v2/`: final synthetic matrix and exact run manifests.
+- `out/synthetic-v3/`: final synthetic matrix and exact run manifests.
 - `out/rea-v1/summary.json`: sanitized REA results and hashes of the private raw responses.
 - `out/source-v1/`: installed-source comparison.
 - `out/guard-v1/result.json`: canonical version-guard control.

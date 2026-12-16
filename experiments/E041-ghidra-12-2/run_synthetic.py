@@ -43,7 +43,7 @@ def main() -> int:
                 parser.error(f"invalid selection {selection}")
             fixture = fixture_root / fixture_name
             fixture_manifest = json.loads((fixture / "manifest.json").read_text())
-            image = fixture / "fixture.exe"
+            image = fixture / "fixture.mz"
             if sha256(image) != fixture_manifest["sha256"]:
                 raise RuntimeError(f"fixture digest mismatch: {image}")
             version, ghidra_dir, jdk_dir, java_expected, mode = CONFIGS[case]

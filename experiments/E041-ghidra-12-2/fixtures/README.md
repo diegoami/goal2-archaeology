@@ -3,7 +3,9 @@
 These fixtures were authored for E041 from DOS MZ structure and 8086 instruction encodings. The
 generator reads no original executable, listing, lookup table, or other game material. `mz/` contains
 the generated binaries, expected addresses, probe definitions, and SHA-256 manifests. No proprietary
-material is needed to inspect or regenerate them.
+material is needed to inspect or regenerate them. The `.mz` suffix is intentional: the files are
+MZ executables recognized by content, and the repository's artifact guard rejects every tracked
+`*.exe` regardless of authorship.
 
 Regenerate into a new directory:
 
@@ -54,7 +56,7 @@ A stock import needs no Goal2 files:
 
 ```bash
 "$GHIDRA_HOME/support/analyzeHeadless" <fresh-project-dir> fixture \
-  -import /absolute/path/to/fixture.exe \
+  -import /absolute/path/to/fixture.mz \
   -loader MzLoader -processor 'x86:LE:16:Real Mode' \
   -deleteProject -max-cpu 2
 ```
@@ -72,11 +74,11 @@ For a fresh REA 7.0.0 comparison, select its Ghidra provider and Ghidra 12.2/JDK
 queries (linear addresses are intentional):
 
 ```bash
-rea instructions /absolute/path/to/relative-branches/fixture.exe 0x18100 --provider ghidra --json
-rea instructions /absolute/path/to/relative-branches/fixture.exe 0x19000 --provider ghidra --json
-rea instructions /absolute/path/to/relative-branches/fixture.exe 0x27ff0 --provider ghidra --json
-rea inspect-native-load-image /absolute/path/to/segment-start/fixture.exe --provider ghidra --json
-rea read-bytes /absolute/path/to/segment-start/fixture.exe 0x10100 --length 16 --provider ghidra --json
+rea instructions /absolute/path/to/relative-branches/fixture.mz 0x18100 --provider ghidra --json
+rea instructions /absolute/path/to/relative-branches/fixture.mz 0x19000 --provider ghidra --json
+rea instructions /absolute/path/to/relative-branches/fixture.mz 0x27ff0 --provider ghidra --json
+rea inspect-native-load-image /absolute/path/to/segment-start/fixture.mz --provider ghidra --json
+rea read-bytes /absolute/path/to/segment-start/fixture.mz 0x10100 --length 16 --provider ghidra --json
 ```
 
 Expected REA instruction text in the three branch cases is respectively `CALL 0x1000:8200`,

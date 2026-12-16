@@ -33,7 +33,7 @@ class FixtureTests(unittest.TestCase):
         self.temporary.cleanup()
 
     def image(self, name: str) -> bytes:
-        return (self.root / name / "fixture.exe").read_bytes()
+        return (self.root / name / "fixture.mz").read_bytes()
 
     def test_mz_declared_lengths_and_relocations(self):
         for name, manifest in self.manifests.items():

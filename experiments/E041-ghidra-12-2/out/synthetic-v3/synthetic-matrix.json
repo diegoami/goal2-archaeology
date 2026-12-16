@@ -1,5 +1,5 @@
 {
-  "run_id": "synthetic-v2",
+  "run_id": "synthetic-v3",
   "selections": [
     "relative-branches:12.1.4-stock",
     "relative-branches:12.1.4-adjusted",
@@ -10,5 +10,5 @@
     "segment-start:12.2-stock",
     "segment-start:12.2-adjusted"
   ],
-  "finished": "2026-12-16T15:01:52.994852+00:00"
+  "finished": "2026-12-16T15:30:36.904231+00:00"
 }

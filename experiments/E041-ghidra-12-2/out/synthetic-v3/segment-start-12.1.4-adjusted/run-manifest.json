@@ -2,7 +2,7 @@
   "status": "complete",
   "fixture": {
     "name": "segment-start",
-    "description": "The 0010 segment has a seven-byte routine ending in CB at offset 0006. Stock MZ loading keeps every byte at its original linear address but joins those seven bytes to the 0000 block and starts the 0010 block at 0007. The 0020 neighbor has no CB in its first 16 bytes and remains an unaffected control. Its near call is an independent decoder control.",
+    "description": "The 0010 segment starts with a seven-byte routine ending in CB at offset 0006, followed by a 16-byte probe window. Stock MZ loading keeps every byte at its original linear address but joins those seven bytes to the 0000 block and starts the 0010 block at 0007. The 0020 neighbor has no CB in its first 16 bytes and remains an unaffected control. Its near call is an independent decoder control.",
     "authorship": "hand-authored for E041; no original-game input",
     "sha256": "9420af187b2d5132718be0913e383db478a7b357ce218cb408948da4241543c6",
     "bytes": 608,
@@ -81,10 +81,10 @@
       "entry": "0000:0000"
     }
   },
-  "case": "12.1.4-stock",
-  "mode": "stock",
-  "started": "2026-12-16T15:01:32.276928+00:00",
-  "finished": "2026-12-16T15:01:37.802315+00:00",
+  "case": "12.1.4-adjusted",
+  "mode": "adjusted",
+  "started": "2026-12-16T15:30:17.692004+00:00",
+  "finished": "2026-12-16T15:30:24.156041+00:00",
   "ghidra": {
     "application.build.date": "2026-Sep-21 1613 UTC",
     "application.build.date.short": "20260921",
@@ -118,14 +118,15 @@
     "max_cpu": 2
   },
   "raw_audit_sha256": {
-    "branches-auto.tsv": "21f36f5ebc22dd9d0990b572455184b6cadabf804c6c93235b511135bdb33ca5",
-    "branches-forced.tsv": "21f36f5ebc22dd9d0990b572455184b6cadabf804c6c93235b511135bdb33ca5",
+    "branches-auto.tsv": "1a92c4ba61bf9da5458f47739627af118d89622aef5286442539fea186bee3e3",
+    "branches-forced.tsv": "1a92c4ba61bf9da5458f47739627af118d89622aef5286442539fea186bee3e3",
     "load-blocks.tsv": "717c422b2683599db1300b46af274189d39da9f46bf5f410e729e6af34bcc85a",
     "load-probes.tsv": "b00f6568d0603f37328e600f539b19f7f816fd2af6c58312515f5d27beac1cb4",
     "load-summary.tsv": "8549e4fcd30db4d1ea962a96757cc6cfe3efdf28b1c908134d460dcc029c9a4b",
-    "routines-auto.tsv": "3cefb1d7ef4ee6d4f8bff10b4b382f75e41bc8c65848cc4ef75acbeb0a557237",
-    "routines-forced.tsv": "3cefb1d7ef4ee6d4f8bff10b4b382f75e41bc8c65848cc4ef75acbeb0a557237",
-    "ghidra.log": "e9baa180a5cd8e98cd708645c22db2369f162dc20abc6efe12cb7864d711ccff"
+    "routines-auto.tsv": "8e55ca48765d637be41c5a3f49453a564e67b1b8075286fa0e0438e26e9dd9ad",
+    "routines-forced.tsv": "8e55ca48765d637be41c5a3f49453a564e67b1b8075286fa0e0438e26e9dd9ad",
+    "segmap.tsv": "0cfc27abd2ff4929cdabe44da81ff4bf3fb4797e949b585256dbf92e2abb6e62",
+    "ghidra.log": "af46a2c35ecb736406b19dce4fa15179b5c03880d9f64bc3f2abd5f783ca0889"
   },
-  "summary_sha256": "ab3653f7c7b29b414a9693dfc8d0c62ab5518bd78baef02f4a4813f29b4e38be"
+  "summary_sha256": "a92f4f4f67bdf8371d4b64728b7d3b18c1b8de51b501bdf08cac54f450c251a1"
 }

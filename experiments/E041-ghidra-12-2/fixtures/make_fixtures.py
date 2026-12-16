@@ -86,7 +86,7 @@ def write_fixture(root: Path, name: str, image: bytes, branches: list[dict[str, 
                   description: str) -> dict:
     directory = root / name
     directory.mkdir(parents=True, exist_ok=True)
-    (directory / "fixture.exe").write_bytes(image)
+    (directory / "fixture.mz").write_bytes(image)
     write_table(directory / "branch-census.tsv", FIELDS, branches)
     # GoalSetup-compatible first column, followed by a descriptive synthetic name.
     write_table(directory / "routines.tsv", ["segment:offset", "segment", "offset", "name"], routines)

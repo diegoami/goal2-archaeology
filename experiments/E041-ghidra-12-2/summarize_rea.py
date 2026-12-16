@@ -14,7 +14,10 @@ CASES = {
     "original-ordinary": {"source": "0x1062b", "listing": "000E:054B", "expected": "000E:045D"},
     "original-crossing": {"source": "0x19e91", "listing": "0791:2581", "expected": "0791:A260"},
     "original-wrap": {"source": "0x30f20", "listing": "1771:9810", "expected": "1771:10E7"},
+    "synthetic-mz-crossing": {"source": "0x19000", "listing": "0800:1000", "expected": "0800:8F03"},
 }
+PRIMARY_CASES = ("synthetic-ordinary", "synthetic-crossing", "synthetic-wrap",
+                 "original-ordinary", "original-crossing", "original-wrap")
 EXPECTED_INPUTS = {
     "synthetic": "303270ccb55b008762bb652d5213bf4ffe4bd40e1b87e6349ad967962802d651",
     "original": "6fd8c5ef995358ff8e5e47d60de61dccd7bdf8e73f2f584018fcfe4c8c713188",
@@ -128,7 +131,7 @@ def main() -> int:
                  "provider_scope_healthy": all(check["ok"] for check in doctor["scope_checks"]),
                  "environment_healthy": doctor["environment_healthy"],
                  "environment_note": "Unrelated optional clients/providers are not configured; no registration was changed."},
-        "branch_cases": {name: instruction(args.raw, name) for name in CASES},
+        "branch_cases": {name: instruction(args.raw, name) for name in PRIMARY_CASES},
         "synthetic_segment": {
             "load_image": load_image(args.raw, "synthetic-segment-load", False),
             "byte_read": byte_read(args.raw, "synthetic-segment-bytes", False),
@@ -150,6 +153,16 @@ def main() -> int:
             if observation["input_sha256"] != expected:
                 raise RuntimeError(f"{group}: unexpected input digest")
     (args.output / "summary.json").write_text(json.dumps(result, indent=2) + "\n")
+    if (args.raw / "synthetic-mz-crossing.json").is_file():
+        extension = {
+            "crossing": instruction(args.raw, "synthetic-mz-crossing"),
+            "segment_load": load_image(args.raw, "synthetic-mz-segment-load", False),
+        }
+        if extension["crossing"]["input_sha256"] != EXPECTED_INPUTS["synthetic"]:
+            raise RuntimeError("mz crossing: unexpected input digest")
+        if extension["segment_load"]["input_sha256"] != EXPECTED_INPUTS["segment-synthetic"]:
+            raise RuntimeError("mz segment: unexpected input digest")
+        (args.output / "mz-extension-control.json").write_text(json.dumps(extension, indent=2) + "\n")
     print(json.dumps({"tool": result["tool"],
                       "instructions": {name: case["observed_instruction"]
                                        for name, case in result["branch_cases"].items()},
