@@ -1,0 +1,303 @@
+{
+ "at_the_stop": {
+  "classes": {
+   "dead_stack_bytes": 183,
+   "unclassified": [],
+   "unclassified_count": 0
+  },
+  "memory_ported": "ad89447fd3e53f8883c08dae76a234789a0234e88f31240c5178c07ee4e726dc",
+  "memory_written": "56e75dc3e908536e13f96d36530e6d26226aa25b40cd6a989a10dbba3830d715",
+  "seeds": [
+   63284,
+   36441
+  ],
+  "seeds_equal": true,
+  "spans": [
+   [
+    "0x3b3da",
+    9
+   ],
+   [
+    "0x3b3e4",
+    1
+   ],
+   [
+    "0x3b3e6",
+    10
+   ],
+   [
+    "0x3b4e0",
+    9
+   ],
+   [
+    "0x3b4ea",
+    1
+   ],
+   [
+    "0x3b4ec",
+    27
+   ],
+   [
+    "0x3b508",
+    1
+   ],
+   [
+    "0x3b50a",
+    19
+   ],
+   [
+    "0x3b5f4",
+    11
+   ],
+   [
+    "0x3b600",
+    1
+   ],
+   [
+    "0x3b602",
+    11
+   ],
+   [
+    "0x3b60e",
+    1
+   ],
+   [
+    "0x3b610",
+    13
+   ],
+   [
+    "0x3b61e",
+    1
+   ],
+   [
+    "0x3b620",
+    15
+   ],
+   [
+    "0x3b714",
+    1
+   ],
+   [
+    "0x3b716",
+    13
+   ],
+   [
+    "0x3b724",
+    7
+   ],
+   [
+    "0x3b72c",
+    1
+   ],
+   [
+    "0x3b72e",
+    9
+   ],
+   [
+    "0x3b738",
+    7
+   ],
+   [
+    "0x3b740",
+    3
+   ],
+   [
+    "0x3b744",
+    1
+   ],
+   [
+    "0x3b746",
+    1
+   ],
+   [
+    "0x3b748",
+    1
+   ],
+   [
+    "0x3b74a",
+    1
+   ],
+   [
+    "0x3b74c",
+    1
+   ],
+   [
+    "0x3b74e",
+    7
+   ]
+  ],
+  "stops": [
+   {
+    "first": 6,
+    "fixture": 2,
+    "kind": 1,
+    "managed": 7,
+    "played": false,
+    "second": 32,
+    "side": null
+   }
+  ],
+  "stops_equal": true
+ },
+ "inputs": {
+  "state_asset": "e0afff6751747233-e006-1000-r0001.sav",
+  "state_asset_sha256": "e0afff6751747233f6ab8b9ba73dab0790b7509f15257ed7ae24f528b935657d",
+  "tables_sha256": {
+   "code_data": "3325b696a32433cc403673ff5f54b99038af39beef94d4a9ffd63fd7df467a17",
+   "ds": "049efefc6274a87f2e3484b571898fb7ec104aedf8c59e319b8e159b059797f5"
+  }
+ },
+ "played_to_the_end": {
+  "classes": {
+   "dead_stack_bytes": 183,
+   "unclassified": [],
+   "unclassified_count": 0
+  },
+  "memory_ported": "fc9966fd66fc3efa3cf56bc0500d019187c732bfcf72d7746e7b7e419084feb2",
+  "memory_written": "3c23982ca875bd134cd078fcfe1a619030586d4e115e90c2ee040ccb1a8094ff",
+  "seeds": [
+   53263,
+   23406
+  ],
+  "seeds_equal": true,
+  "spans": [
+   [
+    "0x3b3da",
+    9
+   ],
+   [
+    "0x3b3e4",
+    1
+   ],
+   [
+    "0x3b3e6",
+    10
+   ],
+   [
+    "0x3b4e0",
+    9
+   ],
+   [
+    "0x3b4ea",
+    1
+   ],
+   [
+    "0x3b4ec",
+    27
+   ],
+   [
+    "0x3b508",
+    1
+   ],
+   [
+    "0x3b50a",
+    19
+   ],
+   [
+    "0x3b5f4",
+    11
+   ],
+   [
+    "0x3b600",
+    1
+   ],
+   [
+    "0x3b602",
+    11
+   ],
+   [
+    "0x3b60e",
+    1
+   ],
+   [
+    "0x3b610",
+    13
+   ],
+   [
+    "0x3b61e",
+    1
+   ],
+   [
+    "0x3b620",
+    15
+   ],
+   [
+    "0x3b714",
+    1
+   ],
+   [
+    "0x3b716",
+    13
+   ],
+   [
+    "0x3b724",
+    7
+   ],
+   [
+    "0x3b72c",
+    1
+   ],
+   [
+    "0x3b72e",
+    9
+   ],
+   [
+    "0x3b738",
+    7
+   ],
+   [
+    "0x3b740",
+    3
+   ],
+   [
+    "0x3b744",
+    1
+   ],
+   [
+    "0x3b746",
+    1
+   ],
+   [
+    "0x3b748",
+    1
+   ],
+   [
+    "0x3b74a",
+    1
+   ],
+   [
+    "0x3b74c",
+    1
+   ],
+   [
+    "0x3b74e",
+    7
+   ]
+  ],
+  "stops": [
+   {
+    "decisions": 0,
+    "events": 1002,
+    "first": 6,
+    "fixture": 2,
+    "kind": 1,
+    "managed": 7,
+    "over": true,
+    "played": true,
+    "second": 32,
+    "side": null
+   },
+   {
+    "first": 7,
+    "fixture": 5,
+    "kind": 2,
+    "managed": 7,
+    "played": false,
+    "second": 5,
+    "side": 0
+   }
+  ],
+  "stops_equal": true
+ },
+ "seconds": 393
+}

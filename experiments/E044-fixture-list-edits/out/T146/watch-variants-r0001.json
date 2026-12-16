@@ -1,0 +1,716 @@
+{
+ "answers": {
+  "Y": {
+   "after": {
+    "2": "fe00010006002000"
+   },
+   "asked": [
+    {
+     "fixture": 2,
+     "record": "fe00010006002000",
+     "site": "214B:157C<0791:E86E"
+    }
+   ],
+   "before": {
+    "2": "fe00010006002000"
+   },
+   "digest": {
+    "memory": "1fe3e4837cd96688fbaf18dd107e30b8899fc754525e10b789b0545c2ed839f3",
+    "seeds": [
+     63284,
+     36441
+    ]
+   },
+   "edits": {
+    "2": {
+     "0": 254
+    }
+   },
+   "presses": [
+    {
+     "asked_before": 1,
+     "press": 1,
+     "status": [
+      "match"
+     ],
+     "stops": [
+      {
+       "first": 6,
+       "fixture": 2,
+       "kind": 1,
+       "managed": 7,
+       "played": false,
+       "second": 32,
+       "side": null
+      }
+     ]
+    }
+   ]
+  },
+  "enter": {
+   "after": {
+    "2": "fe00010006002000"
+   },
+   "asked": [
+    {
+     "fixture": 2,
+     "record": "fe00010006002000",
+     "site": "214B:157C<0791:E86E"
+    }
+   ],
+   "before": {
+    "2": "fe00010006002000"
+   },
+   "digest": {
+    "memory": "ee4e086173cc57623d1e7bcefb379d0287211556f50cf6d438fe8b44d0eb94e0",
+    "seeds": [
+     63284,
+     36441
+    ]
+   },
+   "edits": {
+    "2": {
+     "0": 254
+    }
+   },
+   "presses": [
+    {
+     "asked_before": 1,
+     "press": 1,
+     "status": [
+      "match"
+     ],
+     "stops": [
+      {
+       "first": 6,
+       "fixture": 2,
+       "kind": 1,
+       "managed": 7,
+       "played": false,
+       "second": 32,
+       "side": null
+      }
+     ]
+    }
+   ]
+  },
+  "esc": {
+   "after": {
+    "2": "0300010006002000"
+   },
+   "asked": [
+    {
+     "fixture": 2,
+     "record": "fe00010006002000",
+     "site": "214B:157C<0791:E86E"
+    }
+   ],
+   "before": {
+    "2": "fe00010006002000"
+   },
+   "digest": {
+    "memory": "67e3fdca7e75975560a22c9e4d5fa533792906db3abc1d634c9a8bd836d02de7",
+    "seeds": [
+     53263,
+     36441
+    ]
+   },
+   "edits": {
+    "2": {
+     "0": 254
+    }
+   },
+   "presses": [
+    {
+     "asked_before": 1,
+     "press": 1,
+     "status": [
+      "match"
+     ],
+     "stops": [
+      {
+       "first": 7,
+       "fixture": 5,
+       "kind": 2,
+       "managed": 7,
+       "played": false,
+       "second": 5,
+       "side": 0
+      }
+     ]
+    }
+   ]
+  },
+  "n": {
+   "after": {
+    "2": "0300010006002000"
+   },
+   "asked": [
+    {
+     "fixture": 2,
+     "record": "fe00010006002000",
+     "site": "214B:157C<0791:E86E"
+    }
+   ],
+   "before": {
+    "2": "fe00010006002000"
+   },
+   "digest": {
+    "memory": "67e3fdca7e75975560a22c9e4d5fa533792906db3abc1d634c9a8bd836d02de7",
+    "seeds": [
+     53263,
+     36441
+    ]
+   },
+   "edits": {
+    "2": {
+     "0": 254
+    }
+   },
+   "presses": [
+    {
+     "asked_before": 1,
+     "press": 1,
+     "status": [
+      "match"
+     ],
+     "stops": [
+      {
+       "first": 7,
+       "fixture": 5,
+       "kind": 2,
+       "managed": 7,
+       "played": false,
+       "second": 5,
+       "side": 0
+      }
+     ]
+    }
+   ]
+  },
+  "y": {
+   "after": {
+    "2": "fe00010006002000"
+   },
+   "asked": [
+    {
+     "fixture": 2,
+     "record": "fe00010006002000",
+     "site": "214B:157C<0791:E86E"
+    }
+   ],
+   "before": {
+    "2": "fe00010006002000"
+   },
+   "digest": {
+    "memory": "56e75dc3e908536e13f96d36530e6d26226aa25b40cd6a989a10dbba3830d715",
+    "seeds": [
+     63284,
+     36441
+    ]
+   },
+   "edits": {
+    "2": {
+     "0": 254
+    }
+   },
+   "presses": [
+    {
+     "asked_before": 1,
+     "press": 1,
+     "status": [
+      "match"
+     ],
+     "stops": [
+      {
+       "first": 6,
+       "fixture": 2,
+       "kind": 1,
+       "managed": 7,
+       "played": false,
+       "second": 32,
+       "side": null
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "ask_table": {
+  "1/0xfe": {
+   "after": "0300010006002000",
+   "asked": 1,
+   "first_stop": [
+    {
+     "first": 7,
+     "fixture": 5,
+     "kind": 2,
+     "managed": 7,
+     "played": false,
+     "second": 5,
+     "side": 0
+    }
+   ]
+  },
+  "1/0xff": {
+   "after": "0300010006002000",
+   "asked": 0,
+   "first_stop": [
+    {
+     "first": 7,
+     "fixture": 5,
+     "kind": 2,
+     "managed": 7,
+     "played": false,
+     "second": 5,
+     "side": 0
+    }
+   ]
+  },
+  "101/0xfe": {
+   "after": "0300650006002000",
+   "asked": 2,
+   "first_stop": [
+    {
+     "first": 7,
+     "fixture": 5,
+     "kind": 2,
+     "managed": 7,
+     "played": false,
+     "second": 5,
+     "side": 0
+    }
+   ]
+  },
+  "101/0xff": {
+   "after": "0300650006002000",
+   "asked": 1,
+   "first_stop": [
+    {
+     "first": 7,
+     "fixture": 5,
+     "kind": 2,
+     "managed": 7,
+     "played": false,
+     "second": 5,
+     "side": 0
+    }
+   ]
+  },
+  "103/0xfe": {
+   "after": "0300670006002000",
+   "asked": 2,
+   "first_stop": [
+    {
+     "first": 7,
+     "fixture": 5,
+     "kind": 2,
+     "managed": 7,
+     "played": false,
+     "second": 5,
+     "side": 0
+    }
+   ]
+  },
+  "103/0xff": {
+   "after": "0300670006002000",
+   "asked": 1,
+   "first_stop": [
+    {
+     "first": 7,
+     "fixture": 5,
+     "kind": 2,
+     "managed": 7,
+     "played": false,
+     "second": 5,
+     "side": 0
+    }
+   ]
+  },
+  "2/0xfe": {
+   "after": "0300020006002000",
+   "asked": 1,
+   "first_stop": [
+    {
+     "first": 7,
+     "fixture": 5,
+     "kind": 2,
+     "managed": 7,
+     "played": false,
+     "second": 5,
+     "side": 0
+    }
+   ]
+  },
+  "2/0xff": {
+   "after": "0300020006002000",
+   "asked": 0,
+   "first_stop": [
+    {
+     "first": 7,
+     "fixture": 5,
+     "kind": 2,
+     "managed": 7,
+     "played": false,
+     "second": 5,
+     "side": 0
+    }
+   ]
+  },
+  "200/0xfe": {
+   "after": "0300c80006002000",
+   "asked": 2,
+   "first_stop": [
+    {
+     "first": 7,
+     "fixture": 5,
+     "kind": 2,
+     "managed": 7,
+     "played": false,
+     "second": 5,
+     "side": 0
+    }
+   ]
+  },
+  "200/0xff": {
+   "after": "0300c80006002000",
+   "asked": 1,
+   "first_stop": [
+    {
+     "first": 7,
+     "fixture": 5,
+     "kind": 2,
+     "managed": 7,
+     "played": false,
+     "second": 5,
+     "side": 0
+    }
+   ]
+  },
+  "201/0xfe": {
+   "after": "0300c90006002000",
+   "asked": 2,
+   "first_stop": [
+    {
+     "first": 7,
+     "fixture": 5,
+     "kind": 2,
+     "managed": 7,
+     "played": false,
+     "second": 5,
+     "side": 0
+    }
+   ]
+  },
+  "201/0xff": {
+   "after": "0300c90006002000",
+   "asked": 1,
+   "first_stop": [
+    {
+     "first": 7,
+     "fixture": 5,
+     "kind": 2,
+     "managed": 7,
+     "played": false,
+     "second": 5,
+     "side": 0
+    }
+   ]
+  },
+  "203/0xfe": {
+   "after": "0300cb0006002000",
+   "asked": 2,
+   "first_stop": [
+    {
+     "first": 7,
+     "fixture": 5,
+     "kind": 2,
+     "managed": 7,
+     "played": false,
+     "second": 5,
+     "side": 0
+    }
+   ]
+  },
+  "203/0xff": {
+   "after": "0300cb0006002000",
+   "asked": 1,
+   "first_stop": [
+    {
+     "first": 7,
+     "fixture": 5,
+     "kind": 2,
+     "managed": 7,
+     "played": false,
+     "second": 5,
+     "side": 0
+    }
+   ]
+  },
+  "8/0xfe": {
+   "after": "0300080006002000",
+   "asked": 2,
+   "first_stop": [
+    {
+     "first": 7,
+     "fixture": 5,
+     "kind": 2,
+     "managed": 7,
+     "played": false,
+     "second": 5,
+     "side": 0
+    }
+   ]
+  },
+  "8/0xff": {
+   "after": "0300080006002000",
+   "asked": 1,
+   "first_stop": [
+    {
+     "first": 7,
+     "fixture": 5,
+     "kind": 2,
+     "managed": 7,
+     "played": false,
+     "second": 5,
+     "side": 0
+    }
+   ]
+  }
+ },
+ "inputs": {
+  "state_asset": "e0afff6751747233-e006-1000-r0001.sav",
+  "state_asset_sha256": "e0afff6751747233f6ab8b9ba73dab0790b7509f15257ed7ae24f528b935657d",
+  "tables_sha256": {
+   "code_data": "3325b696a32433cc403673ff5f54b99038af39beef94d4a9ffd63fd7df467a17",
+   "ds": "049efefc6274a87f2e3484b571898fb7ec104aedf8c59e319b8e159b059797f5"
+  }
+ },
+ "later_round_ticked": {
+  "after": {
+   "7": "fe0001001f000300"
+  },
+  "asked": [],
+  "before": {
+   "7": "fe0001001f000300"
+  },
+  "digest": {
+   "memory": "d8055133fbe4ab3f0742d286120cf5346c56dc8645c781967031559faf603194",
+   "seeds": [
+    53263,
+    36441
+   ]
+  },
+  "edits": {
+   "7": {
+    "0": 254
+   }
+  },
+  "presses": [
+   {
+    "asked_before": 0,
+    "press": 1,
+    "status": [
+     "match"
+    ],
+    "stops": [
+     {
+      "first": 7,
+      "fixture": 5,
+      "kind": 2,
+      "managed": 7,
+      "played": false,
+      "second": 5,
+      "side": 0
+     }
+    ]
+   }
+  ]
+ },
+ "managed_ticked": {
+  "after": {
+   "5": "fe01020007000500"
+  },
+  "asked": [],
+  "before": {
+   "5": "fe01020007000500"
+  },
+  "digest": {
+   "memory": "66a560b00faca5599acb5f7734e09084fcc28c838ed70ec6985fa6e96a742581",
+   "seeds": [
+    53263,
+    36441
+   ]
+  },
+  "edits": {
+   "5": {
+    "0": 254
+   }
+  },
+  "presses": [
+   {
+    "asked_before": 0,
+    "press": 1,
+    "status": [
+     "match"
+    ],
+    "stops": [
+     {
+      "first": 7,
+      "fixture": 5,
+      "kind": 2,
+      "managed": 7,
+      "played": false,
+      "second": 5,
+      "side": 0
+     }
+    ]
+   }
+  ]
+ },
+ "managed_unticked": {
+  "after": {
+   "5": "0200020007000500"
+  },
+  "asked": [
+   {
+    "fixture": 97,
+    "record": "fe01020020001a00",
+    "site": "214B:157C<0791:E86E"
+   }
+  ],
+  "before": {
+   "5": "ff01020007000500"
+  },
+  "digest": {
+   "memory": "069c19e67cb50795b4fcb38331125b0205842a859e607f7167d54d474d912e4f",
+   "seeds": [
+    18187,
+    36441
+   ]
+  },
+  "edits": {
+   "5": {
+    "0": 255
+   }
+  },
+  "presses": [
+   {
+    "asked_before": 1,
+    "press": 1,
+    "status": [
+     "match"
+    ],
+    "stops": [
+     {
+      "first": 32,
+      "fixture": 97,
+      "kind": 2,
+      "managed": 7,
+      "played": false,
+      "second": 26,
+      "side": null
+     }
+    ]
+   }
+  ]
+ },
+ "seconds": 130,
+ "start": {
+  "memory": "b389db3215b6b70deb5ab88d313f6a81ec9a2d65468cf09ff6b484ed6f80f762",
+  "seeds": [
+   53095,
+   36441
+  ]
+ },
+ "unplayed_ticked": {
+  "after": {
+   "2": "0000000006002000"
+  },
+  "asked": [
+   {
+    "fixture": 2,
+    "record": "fe00000006002000",
+    "site": "214B:157C<0791:E86E"
+   }
+  ],
+  "before": {
+   "2": "fe00000006002000"
+  },
+  "digest": {
+   "memory": "658e44465f8f3370649b26b181f2f371f59f3683576c51a0dc29e7d9c3e0b23b",
+   "seeds": [
+    53263,
+    36441
+   ]
+  },
+  "edits": {
+   "2": {
+    "0": 254,
+    "2": 0
+   }
+  },
+  "presses": [
+   {
+    "asked_before": 1,
+    "press": 1,
+    "status": [
+     "match"
+    ],
+    "stops": [
+     {
+      "first": 7,
+      "fixture": 5,
+      "kind": 2,
+      "managed": 7,
+      "played": false,
+      "second": 5,
+      "side": 0
+     }
+    ]
+   }
+  ]
+ },
+ "unplayed_unticked": {
+  "after": {
+   "2": "0300000006002000"
+  },
+  "asked": [],
+  "before": {
+   "2": "ff00000006002000"
+  },
+  "digest": {
+   "memory": "fcb6a3a02929e9ce5c2701c0f4fc6210017f0b92edceea1e7a120f2f082a53e7",
+   "seeds": [
+    53263,
+    36441
+   ]
+  },
+  "edits": {
+   "2": {
+    "0": 255,
+    "2": 0
+   }
+  },
+  "presses": [
+   {
+    "asked_before": 0,
+    "press": 1,
+    "status": [
+     "match"
+    ],
+    "stops": [
+     {
+      "first": 7,
+      "fixture": 5,
+      "kind": 2,
+      "managed": 7,
+      "played": false,
+      "second": 5,
+      "side": 0
+     }
+    ]
+   }
+  ]
+ }
+}

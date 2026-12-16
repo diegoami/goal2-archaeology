@@ -423,13 +423,20 @@ class Effects(unittest.TestCase):
         return sealed, route, classes
 
     def test_a_cancelled_managed_fixture_bounds_the_press_with_the_unplayed_preparation(self):
-        """Fixture 1 cancelled (kind 0): 0791:BB2F prepares it, no Match is made, the press ends after it; the mark byte becomes 0."""
+        """Fixture 1 cancelled (kind 0): 0791:BB2F prepares it (RNG drawn, first byte 0), no Match is made and the press ends
+        after it, as the original's route does: its record holds draws of the main seed and no match."""
+        r = Matrix.result('cancel-f1')
         sealed, route, classes = self.compare_press('cancel-f1', stops=False)
-        self.assertNotEqual(sealed['status'], 'match')
+        self.assertEqual(sealed['status'], 'complete')
         self.assertIn(('action', 'play_round'), sealed['record'])
-        after = F.View(Image.from_state(sealed['state'], self.tables).memory, Image.from_state(sealed['state'], self.tables).DS)
-        self.assertEqual(after.fixture(1)[0], 0)
-        self.assertEqual(after.fixture(1)[2], 0)
+        self.assertEqual(route.matches, [])
+        self.assertTrue([e for e in route.record if e[0] == 'rng'], 'BB2F draws')
+        after = Image.from_state(sealed['state'], self.tables)
+        view = F.View(after.memory, after.DS)
+        self.assertEqual(view.fixture(1)[0], 0)
+        self.assertEqual(view.fixture(1)[2], 0)
+        before = F.View(r['original']['memory'], after.DS)
+        self.assertNotEqual(view.ds16(0x7B62), before.ds16(0x7B62))
 
     def test_a_rearranged_friendly_plays_as_a_friendly_against_the_new_opponent(self):
         sealed, route, classes = self.compare_press('rearrange-f1-to-3', stops=True)

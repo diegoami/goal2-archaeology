@@ -28,6 +28,7 @@ IMAGE_SHA = 'e0afff6751747233f6ab8b9ba73dab0790b7509f15257ed7ae24f528b935657d'
 WATCH_ASK = R.MENU_SITE + '<0791:E86E'          # [confirmed: F030 section 3] ask_watch_match's key read through 214B:1560
 KEY_Y, KEY_N = ord('y'), ord('n')
 TICKED, UNTICKED = 0xFE, 0xFF                   # [confirmed: F030, 1771:7DF6-7E08] to be watched; auto result
+KEYS = 0xA976                                   # [confirmed: 214B:08DD] the key and the last key
 SEEDS = (0x7B62, 0x8336)                        # [confirmed: F004, F006] the main and the speaker seeds
 
 
@@ -60,7 +61,11 @@ def edited(state, tables, edits):
 def digest(state, tables):
     """The whole guest memory's hash and the two seeds of a state."""
     image = Image.from_state(state, tables)
-    return dict(memory=hashlib.sha256(bytes(image.memory[:MEM_SIZE])).hexdigest(), seeds=[image.rd(a) for a in SEEDS])
+    memory = bytes(image.memory[:MEM_SIZE])
+    quiet = bytearray(memory)
+    quiet[image.DS * 16 + KEYS:image.DS * 16 + KEYS + 2] = bytes(2)         # the key echo DS:A976/A977 (08DD)
+    return dict(memory=hashlib.sha256(memory).hexdigest(), seeds=[image.rd(a) for a in SEEDS],
+                memory_without_key_echo=hashlib.sha256(bytes(quiet)).hexdigest())
 
 
 def drive(state, tables, answers, presses, tracked=(), play=lambda step: True):
@@ -189,11 +194,14 @@ def check_watched(result):
     assert (cvc['fixture'], cvc['side'], cvc['decisions'], cvc['over']) == (2, None, 0, True), cvc
     assert cvc['events'] > 0
     assert (managed['fixture'], managed['side'], managed['over']) == (5, 0, True), managed
-    assert result['final']['fixtures']['2'][0:2] != 'fe' and int(result['final']['fixtures']['2'][:2], 16) < 0xFE, 'played'
+    assert int(result['final']['fixtures'][2][:2], 16) < 0xFE, 'played'
 
 
 # [measured: E044 out/T146/watch-y1-r0001.json, watch-y2-r0001.json, watch-n-r0001.json] the two seeds and the whole memory's hash
 Y_FINAL = dict(memory='1f0afbdb4633c9d07af00aa227007d9874206e9dd618c89633ce632f4d22a1aa', seeds=[9809, 19670], fixture2='0102010106002000')
+
+
+N_FINAL = dict(memory='d4cdb17f244055e604b1c4b0d70fecd171ea31f27d96b6d134c0f2fe7b2565c1', seeds=[9809, 61501], fixture2='0300010006002000')
 
 
 class Headline(unittest.TestCase):
@@ -211,7 +219,8 @@ class Headline(unittest.TestCase):
 
     def test_a_ticked_fixture_is_asked_once_and_watched_with_no_managed_side(self):
         check_watched(self.y1)
-        self.assertEqual(self.y1['final'], dict(memory=Y_FINAL['memory'], seeds=Y_FINAL['seeds'], fixtures={'2': Y_FINAL['fixture2']}))
+        self.assertEqual({k: v for k, v in self.y1['final'].items() if k != 'memory_without_key_echo'},
+                         dict(memory=Y_FINAL['memory'], seeds=Y_FINAL['seeds'], fixtures={2: Y_FINAL['fixture2']}))
 
     def test_two_runs_with_the_same_answers_end_in_the_same_state_and_seeds(self):
         self.assertEqual(self.y1['final'], self.y2['final'])
@@ -222,10 +231,13 @@ class Headline(unittest.TestCase):
         """N: the same question, no Match for fixture 2 (it is simulated), a different state and a different main seed."""
         self.assertEqual([a['fixture'] for a in self.n['asked']], [2])
         self.assertEqual([s['fixture'] for s in self.n['presses'][1]['stops']], [5])
+        self.assertEqual(self.n['final']['memory'], N_FINAL['memory'])
+        self.assertEqual(self.n['final']['fixtures'][2], N_FINAL['fixture2'])
         self.assertNotEqual(self.n['final']['memory'], self.y1['final']['memory'])
-        self.assertNotEqual(self.n['final']['seeds'][0], self.y1['final']['seeds'][0])
-        self.assertEqual(self.n['final']['fixtures']['2'][4:], self.y1['final']['fixtures']['2'][4:], 'the sides and kind stay')
-        self.assertNotEqual(self.n['final']['fixtures']['2'], self.y1['final']['fixtures']['2'])
+        self.assertEqual(self.n['final']['seeds'], N_FINAL['seeds'])       # the speaker's word differs; the main seed is the last match's
+        self.assertNotEqual(self.n['final']['seeds'], self.y1['final']['seeds'])
+        self.assertEqual(self.n['final']['fixtures'][2][4:], self.y1['final']['fixtures'][2][4:], 'the sides and kind stay')
+        self.assertNotEqual(self.n['final']['fixtures'][2], self.y1['final']['fixtures'][2])
 
     def test_the_contract_check_is_not_vacuous(self):
         """The same check fails on the N run (no Match for fixture 2) and on a Y run of an unticked fixture (no question)."""
@@ -260,13 +272,16 @@ class Variants(unittest.TestCase):
         """y and Y: the pending Match is the computer's (side None); Enter takes the previous answer (DS:0ABE, 1 in this state:
         yes); n and Esc simulate it, leaving the managed match of fixture 5 as the first stop."""
         answers = self.v['answers']
+        quiet = 'memory_without_key_echo'          # the answers' keys differ in DS:A976/7 and nowhere else
         for name in ('y', 'Y', 'enter'):
             self.assertEqual([(s['fixture'], s['side']) for s in answers[name]['presses'][0]['stops']], [(2, None)], name)
-            self.assertEqual(answers[name]['digest'], answers['y']['digest'])
+            self.assertEqual(answers[name]['digest'][quiet], answers['y']['digest'][quiet], name)
+            self.assertEqual(answers[name]['digest']['seeds'], answers['y']['digest']['seeds'], name)
         for name in ('n', 'esc'):
             self.assertEqual([(s['fixture'], s['side']) for s in answers[name]['presses'][0]['stops']], [(5, 0)], name)
-            self.assertEqual(answers[name]['digest'], answers['n']['digest'])
-        self.assertNotEqual(answers['y']['digest'], answers['n']['digest'])
+            self.assertEqual(answers[name]['digest'][quiet], answers['n']['digest'][quiet], name)
+        self.assertNotEqual(answers['y']['digest'][quiet], answers['n']['digest'][quiet])
+        self.assertNotEqual(answers['y']['digest']['memory'], answers['Y']['digest']['memory'], 'the control: the key echo differs')
 
     def test_a_managed_fixture_is_never_asked_and_an_unticked_one_is_simulated_not_played(self):
         """A managed fixture is 0xFE from the start and is played watched with no question; a managed fixture at 0xFF (which
@@ -276,20 +291,20 @@ class Variants(unittest.TestCase):
         self.assertEqual([(s['fixture'], s['side']) for s in ticked['presses'][0]['stops']], [(5, 0)])
         unticked = self.v['managed_unticked']
         self.assertNotIn(5, [s['fixture'] for s in unticked['presses'][0]['stops']])
-        self.assertEqual(unticked['after']['5'][:2], '02')           # the record holds a result now
+        self.assertEqual(unticked['after'][5][:2], '02')           # the record holds a result now
 
     def test_a_ticked_fixture_of_the_unplayed_class_is_asked_and_prepared_not_played(self):
         """Kind 0 (cancelled), ticked: the question, then 0791:BB2F on Y: no Match, the first byte 0; unticked: not asked."""
         ticked = self.v['unplayed_ticked']
         self.assertEqual([a['fixture'] for a in ticked['asked']], [2])
         self.assertEqual([(s['fixture'], s['side']) for s in ticked['presses'][0]['stops']], [(5, 0)])
-        self.assertEqual(ticked['after']['2'], '0000000006002000')
+        self.assertEqual(ticked['after'][2], '0000000006002000')
         self.assertEqual(self.v['unplayed_unticked']['asked'], [])
 
     def test_a_tick_on_a_later_round_waits_for_its_round(self):
         later = self.v['later_round_ticked']
         self.assertEqual(later['asked'], [])
-        self.assertEqual(later['after']['7'], 'fe0001001f000300')
+        self.assertEqual(later['after'][7], 'fe0001001f000300')
 
 
 class Contract(unittest.TestCase):

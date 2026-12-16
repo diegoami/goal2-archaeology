@@ -133,3 +133,9 @@ Static only (CLAUDE.md rule 22). Read the named view (`seg_0791_11.c` for `DAF8`
 ## Where the evidence is
 
 `experiments/E037-exchange-windows/` (`predicate.py`, `cases.tsv`, `test_cases.py`, `tours.py`, `mutate.py`, `out/tours.txt`, `out/mutation*.txt`, `notes.md` with hashes); `static/goal-exe/code/seg_0791_22.asm`, `seg_0791_23.asm`, `seg_0791_17.asm`, `seg_0791_19.asm`, `seg_1771_04.asm`, `seg_1771_08.asm`, `seg_1771_09.asm`, `seg_1771_10.asm`, `seg_1771_11.asm`, `seg_1771_01.asm`, `seg_2139_01.asm`, `seg_000E_07.asm`, `seg_000E_09.asm`; `static/goal-exe/strings.tsv`; annotation rows in `static/goal-exe/annotations/routines.tsv` and `globals.tsv` (basis F031).
+
+## Amendment (T146, F041): C29
+
+- **C29 is answered for the record it reads, not for a run of `DB38` itself.** `DB38`'s walk at `DB80` and its record pointer at `DBBA` use the same 16-bit offset arithmetic as the refusal test of `7A9A` (`7ADC`): for a zero list word the record is the wrapped one at ES:FFFE (`[A92B]` is 5DB4:0006 in both reference states), so byte +0 and +1 are the free heap's ES:FFFE and ES:FFFF, and the kind (+2), side A (+4) and side B (+6) are the six bytes before fixture 1 at ES:0000..0005, not "the 8 bytes before fixture 1". All eight are zero in E006-r0001 and E040-r0004, and every byte of the free heap above the sixteen blocks (0x66F46 to 0x88510) is zero. So the walk stops (+0 below 0xFE), and `1771:5A38` on a record of kind 0 is false: `on_tour` returns 0, "not on tour", for a country rearranging its first friendly abroad before its first fixture. [derived: E044 `out/T146/refusal-byte-r0002.json`, `routines.tsv` 5A38; `DB38` was not run on such a state]. The refusal test of `7A9A` reads the same wrapped byte for a list whose first word is zero and is not refused when it is zero [measured: E044, F041].
+- The row stays `proposed`: it is read and derived from measured zero bytes, not run.
+

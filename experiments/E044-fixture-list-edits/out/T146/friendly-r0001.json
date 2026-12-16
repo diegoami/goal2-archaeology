@@ -1,0 +1,3306 @@
+{
+ "cases": {
+  "cancel-f1": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 0,
+   "display_stubs_reached": [],
+   "edits": 0,
+   "fixtures_changed": {
+    "1": [
+     "fe0001001b000700",
+     "fe0000001b000700"
+    ]
+   },
+   "key_names": [
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "6877c690700119f09d046faa4565e18d2d91c523eed6ea6b8f3340382a385063",
+   "memory_after_port": "0e253dc985a90eb43e1a53c820fac5029ef6163fa8342279d976cba369fe3475",
+   "memory_before": "2dfa0a42cc45cfd41c7078166856e0dd9c334da8ce2b67d66a4380f827142c54",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:7D9F": 2
+   },
+   "spans": [],
+   "unclassified_count": 0,
+   "why": "kind 1 -> 0, nothing else"
+  },
+  "cancel-f1-and-f104": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 0,
+   "display_stubs_reached": [],
+   "edits": 0,
+   "fixtures_changed": {
+    "1": [
+     "fe0001001b000700",
+     "fe0000001b000700"
+    ],
+    "104": [
+     "fe00010007001400",
+     "fe00000007001400"
+    ]
+   },
+   "key_names": [
+    "ENTER",
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    177,
+    177,
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "50a5fb60eb377d720ea535e0df1a6c16ca8c667c259bbd11f8b59857906afa91",
+   "memory_after_port": "7272aa120fd8560dd801b1efd645e50a845021109058e2cd7a311b70b1bb1279",
+   "memory_before": "2dfa0a42cc45cfd41c7078166856e0dd9c334da8ce2b67d66a4380f827142c54",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:7D9F": 5
+   },
+   "spans": [],
+   "unclassified_count": 0,
+   "why": "two cancels in one visit"
+  },
+  "cancel-f104": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 0,
+   "display_stubs_reached": [],
+   "edits": 0,
+   "fixtures_changed": {
+    "104": [
+     "fe00010007001400",
+     "fe00000007001400"
+    ]
+   },
+   "key_names": [
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    177,
+    177,
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "eaab70efd6d0ebed4ed4f9ef3ee851a0ac3b911a9d5b490a98c8fe0e1ac6fb27",
+   "memory_after_port": "efc649873b149d834b624043672c9f9771fb35428c911f23196913277667a057",
+   "memory_before": "2dfa0a42cc45cfd41c7078166856e0dd9c334da8ce2b67d66a4380f827142c54",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:7D9F": 4
+   },
+   "spans": [],
+   "unclassified_count": 0,
+   "why": "a friendly four rows down"
+  },
+  "cancel-played-friendly": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 0,
+   "display_stubs_reached": [],
+   "edits": 1,
+   "fixtures_changed": {},
+   "key_names": [
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "7e26f339a44c81a21183dba18fce9f0e744331b64d15cdfe718e5b839deae843",
+   "memory_after_port": "5e41bc23940a589b4d836aedde509819e2c52ff6463aa83151c0facfc4b62246",
+   "memory_before": "9c64c77214df55960dba27d5fe158ffdcd53d70b46c3f94c389b55801c26d38e",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:7D9F": 2
+   },
+   "spans": [],
+   "unclassified_count": 0,
+   "why": "a played friendly: no change"
+  },
+  "enter-managed-friendly-f1-other-list": {
+   "base": "entry",
+   "country": 27,
+   "dead_stack_bytes": 0,
+   "display_stubs_reached": [],
+   "edits": 0,
+   "fixtures_changed": {},
+   "key_names": [
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "cffb2ccd24f7ad0637211d58fc992601c8f69479e914e18d53cc1d47e5c1718b",
+   "memory_after_port": "eea7cb6ad91fb8726649f290df631c9e49582410768aa290fccba5935f7255c3",
+   "memory_before": "2dfa0a42cc45cfd41c7078166856e0dd9c334da8ce2b67d66a4380f827142c54",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:7D9F": 2
+   },
+   "spans": [],
+   "unclassified_count": 0,
+   "why": "cancel needs the managed list: no change"
+  },
+  "enter-managed-kind2-f5-other-list": {
+   "base": "entry",
+   "country": 5,
+   "dead_stack_bytes": 0,
+   "display_stubs_reached": [],
+   "edits": 0,
+   "fixtures_changed": {},
+   "key_names": [
+    "DOWN",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    177,
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "b5fad7e2e1ec173cb6e2bbee65dda82aca236606b8a06d77da5410f6b9739202",
+   "memory_after_port": "b47d74aa6b29114b441433e6aae408062cf1eb98aa3c1d3fa3284152334c2c1e",
+   "memory_before": "2dfa0a42cc45cfd41c7078166856e0dd9c334da8ce2b67d66a4380f827142c54",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:7D9F": 3
+   },
+   "spans": [],
+   "unclassified_count": 0,
+   "why": "from the opponent's list: no change"
+  },
+  "enter-managed-kind2-f5-own-list": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 0,
+   "display_stubs_reached": [],
+   "edits": 0,
+   "fixtures_changed": {},
+   "key_names": [
+    "DOWN",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    177,
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "94d7fc879ec0733197d2dbd70199ba9f91544febe2ec53a6a4e2506a93f66249",
+   "memory_after_port": "f28711b72044589bf86989b87645dda65672d803c1f7af8ee450edd23781199d",
+   "memory_before": "2dfa0a42cc45cfd41c7078166856e0dd9c334da8ce2b67d66a4380f827142c54",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:7D9F": 3
+   },
+   "spans": [],
+   "unclassified_count": 0,
+   "why": "a managed fixture, not a friendly: no change"
+  },
+  "p1-cancel-f104": {
+   "base": "press1",
+   "country": 7,
+   "dead_stack_bytes": 0,
+   "display_stubs_reached": [],
+   "edits": 0,
+   "fixtures_changed": {
+    "104": [
+     "fe00010007001400",
+     "fe00000007001400"
+    ]
+   },
+   "key_names": [
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    177,
+    177,
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "0acb4583478f8dde93060721d908e63620e52b61a24f7a6d15f8e8dca7cc7ad8",
+   "memory_after_port": "86319afe1baffa7828324f5dc58bf99a6c0b048a30fdd708ad8b44559b035e26",
+   "memory_before": "9dfac090c9d6cfbe933960d0ae296ffe9d5344b84e197183cb46e2b3c023b7c8",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    53095,
+    36441
+   ],
+   "seeds_before": [
+    53095,
+    36441
+   ],
+   "sites": {
+    "read 1771:7D9F": 4
+   },
+   "spans": [],
+   "unclassified_count": 0,
+   "why": "the next friendly"
+  },
+  "p1-cancel-played-f1": {
+   "base": "press1",
+   "country": 7,
+   "dead_stack_bytes": 0,
+   "display_stubs_reached": [],
+   "edits": 0,
+   "fixtures_changed": {},
+   "key_names": [
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "e3da45255dd18a790a174e304a1b59eaff1061c4dc89c3de4648936b3804e77c",
+   "memory_after_port": "c521334e64dcf40b9b1942db6b8971f07105928aafdb443c1090e2e73d23ee76",
+   "memory_before": "9dfac090c9d6cfbe933960d0ae296ffe9d5344b84e197183cb46e2b3c023b7c8",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    53095,
+    36441
+   ],
+   "seeds_before": [
+    53095,
+    36441
+   ],
+   "sites": {
+    "read 1771:7D9F": 2
+   },
+   "spans": [],
+   "unclassified_count": 0,
+   "why": "the friendly just played: no change"
+  },
+  "p1-rearrange-f104-to-3": {
+   "base": "press1",
+   "country": 7,
+   "dead_stack_bytes": 13,
+   "display_stubs_reached": [
+    "1771:0AF8",
+    "1771:1527"
+   ],
+   "edits": 0,
+   "fixtures_changed": {
+    "104": [
+     "fe00010007001400",
+     "fe00010007000300"
+    ]
+   },
+   "key_names": [
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ENTER",
+    "HOME",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    177,
+    177,
+    13,
+    13,
+    171,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    13,
+    27
+   ],
+   "lists_changed": {
+    "20": {
+     "after": [
+      6,
+      12,
+      212,
+      296,
+      300,
+      396,
+      402,
+      488,
+      612,
+      676,
+      740
+     ],
+     "before": [
+      6,
+      12,
+      104,
+      212,
+      296,
+      300,
+      396,
+      402,
+      488,
+      612,
+      676,
+      740
+     ]
+    },
+    "3": {
+     "after": [
+      7,
+      10,
+      100,
+      104,
+      199,
+      202,
+      290,
+      302,
+      391,
+      496,
+      578,
+      674,
+      706
+     ],
+     "before": [
+      7,
+      10,
+      100,
+      199,
+      202,
+      290,
+      302,
+      391,
+      496,
+      578,
+      674,
+      706
+     ]
+    }
+   },
+   "memory_after_original": "e061268af7121df54ca3fb5129beaf3b5cf5913ea53b70197478791654543463",
+   "memory_after_port": "a38e6d15736044e377c73a14f77ad2e886fcb8148ccc05c3d5d7d17666e5a9f5",
+   "memory_before": "9dfac090c9d6cfbe933960d0ae296ffe9d5344b84e197183cb46e2b3c023b7c8",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    53095,
+    36441
+   ],
+   "seeds_before": [
+    53095,
+    36441
+   ],
+   "sites": {
+    "read 1771:28F5": 24,
+    "read 1771:7D9F": 5
+   },
+   "spans": [
+    [
+     "0x3b2de",
+     11
+    ],
+    [
+     "0x3b2ea",
+     2
+    ]
+   ],
+   "unclassified_count": 0,
+   "why": "the next friendly, a new opponent"
+  },
+  "p1-tick-f2-list-of-6": {
+   "base": "press1",
+   "country": 6,
+   "dead_stack_bytes": 0,
+   "display_stubs_reached": [],
+   "edits": 0,
+   "fixtures_changed": {
+    "2": [
+     "ff00010006002000",
+     "fe00010006002000"
+    ]
+   },
+   "key_names": [
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "c5d4539a47b96017c76ebaf695e4fb0b1a984743936b47ca3bca7210268d52cd",
+   "memory_after_port": "099b35bd60a96d60d11a3590fbb57f72fcf0479cdfac8463b7bde0c6fcb1347a",
+   "memory_before": "9dfac090c9d6cfbe933960d0ae296ffe9d5344b84e197183cb46e2b3c023b7c8",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    53095,
+    36441
+   ],
+   "seeds_before": [
+    53095,
+    36441
+   ],
+   "sites": {
+    "read 1771:7D9F": 2
+   },
+   "spans": [],
+   "unclassified_count": 0,
+   "why": "the first computer match of the second press"
+  },
+  "rearrange-c29-record0-byte-0xFD-passes": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 13,
+   "display_stubs_reached": [
+    "1771:0AF8",
+    "1771:1527"
+   ],
+   "edits": 1,
+   "fixtures_changed": {
+    "1": [
+     "fe0001001b000700",
+     "fe00010003000700"
+    ]
+   },
+   "key_names": [
+    "ENTER",
+    "ENTER",
+    "HOME",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    13,
+    171,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    13,
+    27
+   ],
+   "lists_changed": {
+    "27": {
+     "after": [
+      11,
+      99,
+      203,
+      207,
+      291,
+      395,
+      397,
+      483,
+      579,
+      643,
+      707
+     ],
+     "before": [
+      1,
+      11,
+      99,
+      203,
+      207,
+      291,
+      395,
+      397,
+      483,
+      579,
+      643,
+      707
+     ]
+    },
+    "3": {
+     "after": [
+      1,
+      7,
+      10,
+      100,
+      199,
+      202,
+      290,
+      302,
+      391,
+      496,
+      578,
+      674,
+      706
+     ],
+     "before": [
+      7,
+      10,
+      100,
+      199,
+      202,
+      290,
+      302,
+      391,
+      496,
+      578,
+      674,
+      706
+     ]
+    }
+   },
+   "memory_after_original": "99028dd34de2000c44d2b1e5c1dc257a2e4b9abe80bf5ab5e10809ab5ef4f3c9",
+   "memory_after_port": "2afcebcefdbe83f3bf899a3491184fea72c27476dc58a1d24b369a5bed804220",
+   "memory_before": "fff7dd59c2113790b7b9e3a9ee41cbe796551ed7e8d9e9f16acbdfa6eed99482",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:28F5": 24,
+    "read 1771:7D9F": 3
+   },
+   "spans": [
+    [
+     "0x3b2de",
+     11
+    ],
+    [
+     "0x3b2ea",
+     2
+    ]
+   ],
+   "unclassified_count": 0,
+   "why": "0xFD does not"
+  },
+  "rearrange-c29-record0-byte-0xFE-refuses": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 13,
+   "display_stubs_reached": [
+    "1771:0AF8",
+    "1771:1527"
+   ],
+   "edits": 1,
+   "fixtures_changed": {
+    "1": [
+     "fe0001001b000700",
+     "fe0000001b000700"
+    ]
+   },
+   "key_names": [
+    "ENTER",
+    "ENTER",
+    "HOME",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    13,
+    171,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    13,
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "78db66e4456bf7f640361cb74cc7c775902d2a77e328d2699c8c5d6c8b759f53",
+   "memory_after_port": "588ce1a7df2af012b2ba7751d3c46dd0051cfdf6aa4883f9c13224530c4de35f",
+   "memory_before": "a68cb084152553bafcec01a9b7569398d838488bc482cef380f8aaee14e5d135",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:28F5": 24,
+    "read 1771:7D9F": 3,
+    "read 214B:098A": 1
+   },
+   "spans": [
+    [
+     "0x3b2de",
+     11
+    ],
+    [
+     "0x3b2ea",
+     2
+    ]
+   ],
+   "unclassified_count": 0,
+   "why": "list word 0 zero: the test reads ES:[FFFE]; 0xFE refuses"
+  },
+  "rearrange-f1-escape-in-picker": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 13,
+   "display_stubs_reached": [
+    "1771:0AF8",
+    "1771:1527"
+   ],
+   "edits": 0,
+   "fixtures_changed": {
+    "1": [
+     "fe0001001b000700",
+     "fe0000001b000700"
+    ]
+   },
+   "key_names": [
+    "ENTER",
+    "ENTER",
+    "ESC",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    13,
+    27,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "fc90ca7266983609dc51ddb1d5bf843cb7a1fb8c44e11d59bd090ce76de3e63f",
+   "memory_after_port": "5e661f79efab788e2be1bab405f7e43ef3a304a76da8a00871d02259b0c1486a",
+   "memory_before": "2dfa0a42cc45cfd41c7078166856e0dd9c334da8ce2b67d66a4380f827142c54",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:28F5": 1,
+    "read 1771:7D9F": 3
+   },
+   "spans": [
+    [
+     "0x3b2de",
+     11
+    ],
+    [
+     "0x3b2ea",
+     2
+    ]
+   ],
+   "unclassified_count": 0,
+   "why": "Esc: stays cancelled"
+  },
+  "rearrange-f1-then-cancel-and-rearrange-again": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 13,
+   "display_stubs_reached": [
+    "1771:0AF8",
+    "1771:1527"
+   ],
+   "edits": 0,
+   "fixtures_changed": {
+    "1": [
+     "fe0001001b000700",
+     "fe00010004000700"
+    ]
+   },
+   "key_names": [
+    "ENTER",
+    "ENTER",
+    "HOME",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ENTER",
+    "ENTER",
+    "HOME",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    13,
+    171,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    13,
+    13,
+    13,
+    171,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    13,
+    27
+   ],
+   "lists_changed": {
+    "27": {
+     "after": [
+      11,
+      99,
+      203,
+      207,
+      291,
+      395,
+      397,
+      483,
+      579,
+      643,
+      707
+     ],
+     "before": [
+      1,
+      11,
+      99,
+      203,
+      207,
+      291,
+      395,
+      397,
+      483,
+      579,
+      643,
+      707
+     ]
+    },
+    "4": {
+     "after": [
+      1,
+      3,
+      101,
+      103,
+      203,
+      209,
+      293,
+      399,
+      485,
+      487,
+      611,
+      643,
+      739
+     ],
+     "before": [
+      3,
+      101,
+      103,
+      203,
+      209,
+      293,
+      399,
+      485,
+      487,
+      611,
+      643,
+      739
+     ]
+    }
+   },
+   "memory_after_original": "cd1544974e170affc2b309cca78529f80c472c69f162c41f4e65c919e8e0a0f8",
+   "memory_after_port": "98c75a36969e611524b44a3ef4b20a557ec0356a5a23e7fb703d6cf652fcf702",
+   "memory_before": "2dfa0a42cc45cfd41c7078166856e0dd9c334da8ce2b67d66a4380f827142c54",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:28F5": 44,
+    "read 1771:7D9F": 5
+   },
+   "spans": [
+    [
+     "0x3b2de",
+     11
+    ],
+    [
+     "0x3b2ea",
+     2
+    ]
+   ],
+   "unclassified_count": 0,
+   "why": "cancel, rearrange to 3, cancel the rearranged one, rearrange to 4"
+  },
+  "rearrange-f1-to-3": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 13,
+   "display_stubs_reached": [
+    "1771:0AF8",
+    "1771:1527"
+   ],
+   "edits": 0,
+   "fixtures_changed": {
+    "1": [
+     "fe0001001b000700",
+     "fe00010003000700"
+    ]
+   },
+   "key_names": [
+    "ENTER",
+    "ENTER",
+    "HOME",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    13,
+    171,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    13,
+    27
+   ],
+   "lists_changed": {
+    "27": {
+     "after": [
+      11,
+      99,
+      203,
+      207,
+      291,
+      395,
+      397,
+      483,
+      579,
+      643,
+      707
+     ],
+     "before": [
+      1,
+      11,
+      99,
+      203,
+      207,
+      291,
+      395,
+      397,
+      483,
+      579,
+      643,
+      707
+     ]
+    },
+    "3": {
+     "after": [
+      1,
+      7,
+      10,
+      100,
+      199,
+      202,
+      290,
+      302,
+      391,
+      496,
+      578,
+      674,
+      706
+     ],
+     "before": [
+      7,
+      10,
+      100,
+      199,
+      202,
+      290,
+      302,
+      391,
+      496,
+      578,
+      674,
+      706
+     ]
+    }
+   },
+   "memory_after_original": "db7c19ca8c52f9039f118575a0932ba00d0fd94e9d0bb735f19df4bf9f849e96",
+   "memory_after_port": "26c3cf069e8d40e9254936086972dfcdd1c55e4af026ea54b2d0c039d2b29cdb",
+   "memory_before": "2dfa0a42cc45cfd41c7078166856e0dd9c334da8ce2b67d66a4380f827142c54",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:28F5": 24,
+    "read 1771:7D9F": 3
+   },
+   "spans": [
+    [
+     "0x3b2de",
+     11
+    ],
+    [
+     "0x3b2ea",
+     2
+    ]
+   ],
+   "unclassified_count": 0,
+   "why": "kind 0 -> 1, the opponent 27 -> 3, mark 0xFE; lists 27 and 3"
+  },
+  "rearrange-f1-to-6-the-other-matchs-country": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 13,
+   "display_stubs_reached": [
+    "1771:0AF8",
+    "1771:1527"
+   ],
+   "edits": 0,
+   "fixtures_changed": {
+    "1": [
+     "fe0001001b000700",
+     "fe00010006000700"
+    ]
+   },
+   "key_names": [
+    "ENTER",
+    "ENTER",
+    "HOME",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    13,
+    171,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    13,
+    27
+   ],
+   "lists_changed": {
+    "27": {
+     "after": [
+      11,
+      99,
+      203,
+      207,
+      291,
+      395,
+      397,
+      483,
+      579,
+      643,
+      707
+     ],
+     "before": [
+      1,
+      11,
+      99,
+      203,
+      207,
+      291,
+      395,
+      397,
+      483,
+      579,
+      643,
+      707
+     ]
+    },
+    "6": {
+     "after": [
+      1,
+      2,
+      11,
+      100,
+      208,
+      292,
+      295,
+      398,
+      484,
+      487,
+      611,
+      675,
+      707
+     ],
+     "before": [
+      2,
+      11,
+      100,
+      208,
+      292,
+      295,
+      398,
+      484,
+      487,
+      611,
+      675,
+      707
+     ]
+    }
+   },
+   "memory_after_original": "4cedfdd34bd3c293bd448c7de5033fd4f73916c3be3d4b29acbc77b05d0afe59",
+   "memory_after_port": "472e464939514fd283a6282b5d683809f9c2ed2a837a85e66d9f16490700c4e5",
+   "memory_before": "2dfa0a42cc45cfd41c7078166856e0dd9c334da8ce2b67d66a4380f827142c54",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:28F5": 12,
+    "read 1771:7D9F": 3
+   },
+   "spans": [
+    [
+     "0x3b2de",
+     11
+    ],
+    [
+     "0x3b2ea",
+     2
+    ]
+   ],
+   "unclassified_count": 0,
+   "why": "a country that plays fixture 2 this round"
+  },
+  "rearrange-f1-to-first-in-picker": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 13,
+   "display_stubs_reached": [
+    "1771:0AF8",
+    "1771:1527"
+   ],
+   "edits": 0,
+   "fixtures_changed": {
+    "1": [
+     "fe0001001b000700",
+     "fe0000001b000700"
+    ]
+   },
+   "key_names": [
+    "ENTER",
+    "ENTER",
+    "HOME",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    13,
+    171,
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "3f23c31830ed239268f5908b4ae7af7e811210cd262d9af01024e095c3be3e36",
+   "memory_after_port": "152bcbceb7dca6fbfc7e4610cf96a2f1e06348d56c0db6e52a2b2e8b1cceec04",
+   "memory_before": "2dfa0a42cc45cfd41c7078166856e0dd9c334da8ce2b67d66a4380f827142c54",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:28F5": 2,
+    "read 1771:7D9F": 3
+   },
+   "spans": [
+    [
+     "0x3b2de",
+     11
+    ],
+    [
+     "0x3b2ea",
+     2
+    ]
+   ],
+   "unclassified_count": 0,
+   "why": "the picker's first position"
+  },
+  "rearrange-f1-to-last-in-picker": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 13,
+   "display_stubs_reached": [
+    "1771:0AF8",
+    "1771:1527"
+   ],
+   "edits": 0,
+   "fixtures_changed": {
+    "1": [
+     "fe0001001b000700",
+     "fe00010076000700"
+    ]
+   },
+   "key_names": [
+    "ENTER",
+    "ENTER",
+    "HOME",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    13,
+    171,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    13,
+    27
+   ],
+   "lists_changed": {
+    "118": {
+     "after": [
+      1,
+      90,
+      182,
+      188,
+      270,
+      378,
+      474,
+      478,
+      555,
+      566,
+      638,
+      670,
+      734
+     ],
+     "before": [
+      90,
+      182,
+      188,
+      270,
+      378,
+      474,
+      478,
+      555,
+      566,
+      638,
+      670,
+      734
+     ]
+    },
+    "27": {
+     "after": [
+      11,
+      99,
+      203,
+      207,
+      291,
+      395,
+      397,
+      483,
+      579,
+      643,
+      707
+     ],
+     "before": [
+      1,
+      11,
+      99,
+      203,
+      207,
+      291,
+      395,
+      397,
+      483,
+      579,
+      643,
+      707
+     ]
+    }
+   },
+   "memory_after_original": "7aa2a9281411479b84416e7688ab37462a1cb2817f49cd2486f0ec207dbd1d95",
+   "memory_after_port": "8f3b3a1d511ff693563b60150b51307b8f8adb53a24a8f93365afde398d37b5a",
+   "memory_before": "2dfa0a42cc45cfd41c7078166856e0dd9c334da8ce2b67d66a4380f827142c54",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:28F5": 129,
+    "read 1771:7D9F": 3
+   },
+   "spans": [
+    [
+     "0x3b2de",
+     11
+    ],
+    [
+     "0x3b2ea",
+     2
+    ]
+   ],
+   "unclassified_count": 0,
+   "why": "the picker's last position, eight pages down"
+  },
+  "rearrange-f1-to-old-opponent-27": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 13,
+   "display_stubs_reached": [
+    "1771:0AF8",
+    "1771:1527"
+   ],
+   "edits": 0,
+   "fixtures_changed": {},
+   "key_names": [
+    "ENTER",
+    "ENTER",
+    "HOME",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    13,
+    171,
+    177,
+    177,
+    177,
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "b7b82b5a6feeaf83ca4703e561f2c0a661814ae18fff09b9d4661df807dadf8f",
+   "memory_after_port": "a220374299341b064d27b5b74e99eafab2467467cf60cb2c064b6c378ae6f1fc",
+   "memory_before": "2dfa0a42cc45cfd41c7078166856e0dd9c334da8ce2b67d66a4380f827142c54",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:28F5": 5,
+    "read 1771:7D9F": 3
+   },
+   "spans": [
+    [
+     "0x3b2de",
+     11
+    ],
+    [
+     "0x3b2ea",
+     2
+    ]
+   ],
+   "unclassified_count": 0,
+   "why": "back to the same opponent"
+  },
+  "rearrange-f1-to-own-country-7": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 13,
+   "display_stubs_reached": [
+    "1771:0AF8",
+    "1771:1527"
+   ],
+   "edits": 0,
+   "fixtures_changed": {
+    "1": [
+     "fe0001001b000700",
+     "fe0000001b000700"
+    ]
+   },
+   "key_names": [
+    "ENTER",
+    "ENTER",
+    "HOME",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    13,
+    171,
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "3f23c31830ed239268f5908b4ae7af7e811210cd262d9af01024e095c3be3e36",
+   "memory_after_port": "152bcbceb7dca6fbfc7e4610cf96a2f1e06348d56c0db6e52a2b2e8b1cceec04",
+   "memory_before": "2dfa0a42cc45cfd41c7078166856e0dd9c334da8ce2b67d66a4380f827142c54",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:28F5": 2,
+    "read 1771:7D9F": 3
+   },
+   "spans": [
+    [
+     "0x3b2de",
+     11
+    ],
+    [
+     "0x3b2ea",
+     2
+    ]
+   ],
+   "unclassified_count": 0,
+   "why": "the list's own country is not an opponent: stays cancelled"
+  },
+  "rearrange-f1-world-order-picker": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 13,
+   "display_stubs_reached": [
+    "1771:0AF8",
+    "1771:1527"
+   ],
+   "edits": 1,
+   "fixtures_changed": {
+    "1": [
+     "fe0001001b000700",
+     "fe00010003000700"
+    ]
+   },
+   "key_names": [
+    "ENTER",
+    "ENTER",
+    "HOME",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    13,
+    171,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    13,
+    27
+   ],
+   "lists_changed": {
+    "27": {
+     "after": [
+      11,
+      99,
+      203,
+      207,
+      291,
+      395,
+      397,
+      483,
+      579,
+      643,
+      707
+     ],
+     "before": [
+      1,
+      11,
+      99,
+      203,
+      207,
+      291,
+      395,
+      397,
+      483,
+      579,
+      643,
+      707
+     ]
+    },
+    "3": {
+     "after": [
+      1,
+      7,
+      10,
+      100,
+      199,
+      202,
+      290,
+      302,
+      391,
+      496,
+      578,
+      674,
+      706
+     ],
+     "before": [
+      7,
+      10,
+      100,
+      199,
+      202,
+      290,
+      302,
+      391,
+      496,
+      578,
+      674,
+      706
+     ]
+    }
+   },
+   "memory_after_original": "7d653c9ae982bfa14ca4b85ae8f9b6b6e3437d50f9eb619c2ea73f132ce08332",
+   "memory_after_port": "175627aaffd445c8ee1f0a0ce1b8a4104c0f05cd7cc4e08c05e20ef47dccd8c7",
+   "memory_before": "1288c6790795e5844a3a57a7cdca488f6a2b603a5cd703ec5c465a5e32e63394",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:28F5": 12,
+    "read 1771:7D9F": 3
+   },
+   "spans": [
+    [
+     "0x3b2de",
+     11
+    ],
+    [
+     "0x3b2ea",
+     2
+    ]
+   ],
+   "unclassified_count": 0,
+   "why": "[game + 0x40] = 1: the picker's world order"
+  },
+  "rearrange-f104-to-3": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 13,
+   "display_stubs_reached": [
+    "1771:0AF8",
+    "1771:1527"
+   ],
+   "edits": 0,
+   "fixtures_changed": {
+    "104": [
+     "fe00010007001400",
+     "fe00010007000300"
+    ]
+   },
+   "key_names": [
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ENTER",
+    "HOME",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    177,
+    177,
+    13,
+    13,
+    171,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    13,
+    27
+   ],
+   "lists_changed": {
+    "20": {
+     "after": [
+      6,
+      12,
+      212,
+      296,
+      300,
+      396,
+      402,
+      488,
+      612,
+      676,
+      740
+     ],
+     "before": [
+      6,
+      12,
+      104,
+      212,
+      296,
+      300,
+      396,
+      402,
+      488,
+      612,
+      676,
+      740
+     ]
+    },
+    "3": {
+     "after": [
+      7,
+      10,
+      100,
+      104,
+      199,
+      202,
+      290,
+      302,
+      391,
+      496,
+      578,
+      674,
+      706
+     ],
+     "before": [
+      7,
+      10,
+      100,
+      199,
+      202,
+      290,
+      302,
+      391,
+      496,
+      578,
+      674,
+      706
+     ]
+    }
+   },
+   "memory_after_original": "14170439da6e4ebf0e018621a46b95b993397cdc17bd326a777632c9c7866a74",
+   "memory_after_port": "4b7b796aed77a9dca582900825b887cdf36b256b31b0931df815c16bbe5359a6",
+   "memory_before": "2dfa0a42cc45cfd41c7078166856e0dd9c334da8ce2b67d66a4380f827142c54",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:28F5": 24,
+    "read 1771:7D9F": 5
+   },
+   "spans": [
+    [
+     "0x3b2de",
+     11
+    ],
+    [
+     "0x3b2ea",
+     2
+    ]
+   ],
+   "unclassified_count": 0,
+   "why": "the managed side first: the second side is replaced"
+  },
+  "rearrange-f193-to-3": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 13,
+   "display_stubs_reached": [
+    "1771:0AF8",
+    "1771:1527"
+   ],
+   "edits": 0,
+   "fixtures_changed": {
+    "193": [
+     "fe00010002000700",
+     "fe00010003000700"
+    ]
+   },
+   "key_names": [
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ENTER",
+    "HOME",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    177,
+    177,
+    177,
+    13,
+    13,
+    171,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    13,
+    27
+   ],
+   "lists_changed": {
+    "2": {
+     "after": [
+      13,
+      17,
+      109,
+      111,
+      205,
+      301,
+      397,
+      488,
+      581,
+      709,
+      741
+     ],
+     "before": [
+      13,
+      17,
+      109,
+      111,
+      193,
+      205,
+      301,
+      397,
+      488,
+      581,
+      709,
+      741
+     ]
+    },
+    "3": {
+     "after": [
+      7,
+      10,
+      100,
+      193,
+      199,
+      202,
+      290,
+      302,
+      391,
+      496,
+      578,
+      674,
+      706
+     ],
+     "before": [
+      7,
+      10,
+      100,
+      199,
+      202,
+      290,
+      302,
+      391,
+      496,
+      578,
+      674,
+      706
+     ]
+    }
+   },
+   "memory_after_original": "e5397916734e05bb65d67ca8b0af3a982c54ada953ec64b178bb0b143b454b89",
+   "memory_after_port": "69ef3d23938e1986eca780cb28a68c96a5b6950c807b82463120b5715e6a4284",
+   "memory_before": "2dfa0a42cc45cfd41c7078166856e0dd9c334da8ce2b67d66a4380f827142c54",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:28F5": 24,
+    "read 1771:7D9F": 6
+   },
+   "spans": [
+    [
+     "0x3b2de",
+     11
+    ],
+    [
+     "0x3b2ea",
+     2
+    ]
+   ],
+   "unclassified_count": 0,
+   "why": "the managed side second: the first side is replaced"
+  },
+  "rearrange-full-list-oldest-played-drops-it": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 13,
+   "display_stubs_reached": [
+    "1771:0AF8",
+    "1771:1527"
+   ],
+   "edits": 2,
+   "fixtures_changed": {
+    "1": [
+     "fe0001001b000700",
+     "fe00010003000700"
+    ]
+   },
+   "key_names": [
+    "ENTER",
+    "ENTER",
+    "HOME",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    13,
+    171,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    13,
+    27
+   ],
+   "lists_changed": {
+    "27": {
+     "after": [
+      11,
+      99,
+      203,
+      207,
+      291,
+      395,
+      397,
+      483,
+      579,
+      643,
+      707
+     ],
+     "before": [
+      1,
+      11,
+      99,
+      203,
+      207,
+      291,
+      395,
+      397,
+      483,
+      579,
+      643,
+      707
+     ]
+    },
+    "3": {
+     "after": [
+      1,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135
+     ],
+     "before": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135
+     ]
+    }
+   },
+   "memory_after_original": "56acdb096eadc527e9002dc9db6819c7be78f7cc84bdfea83864f3d41afe03c0",
+   "memory_after_port": "0662e46a39d201456bf8bf98e3e907d953540c87e6f1a34a52acc9be8e714fa1",
+   "memory_before": "8be8ba1ae2bd07e971bdc4a1863da6151ff0b54f0e4fc777cd00231ee6b8f493",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:28F5": 24,
+    "read 1771:7D9F": 3
+   },
+   "spans": [
+    [
+     "0x3b2de",
+     11
+    ],
+    [
+     "0x3b2ea",
+     2
+    ]
+   ],
+   "unclassified_count": 0,
+   "why": "a list of 36: the appended number pushes the oldest out"
+  },
+  "rearrange-not-refused-oldest-entry-played": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 13,
+   "display_stubs_reached": [
+    "1771:0AF8",
+    "1771:1527"
+   ],
+   "edits": 2,
+   "fixtures_changed": {
+    "1": [
+     "fe0001001b000700",
+     "fe00010003000700"
+    ]
+   },
+   "key_names": [
+    "ENTER",
+    "ENTER",
+    "HOME",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    13,
+    171,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    13,
+    27
+   ],
+   "lists_changed": {
+    "27": {
+     "after": [
+      11,
+      99,
+      203,
+      207,
+      291,
+      395,
+      397,
+      483,
+      579,
+      643,
+      707
+     ],
+     "before": [
+      1,
+      11,
+      99,
+      203,
+      207,
+      291,
+      395,
+      397,
+      483,
+      579,
+      643,
+      707
+     ]
+    },
+    "3": {
+     "after": [
+      1,
+      7,
+      10,
+      100,
+      199,
+      202,
+      290,
+      302,
+      391,
+      496,
+      578,
+      674,
+      706
+     ],
+     "before": [
+      2,
+      7,
+      10,
+      100,
+      199,
+      202,
+      290,
+      302,
+      391,
+      496,
+      578,
+      674,
+      706
+     ]
+    }
+   },
+   "memory_after_original": "59880723c61a431ff516411a56e73de49b3cb19aab9afed4df0448cec17666bb",
+   "memory_after_port": "dd8e4574d34e7b8dd1ccccc777f85bea3f494b9e45345692dafffbdbb8534aed",
+   "memory_before": "078da75e12d3d35c8e5aedda2ca35d82f95f70ce6d072aaf8c64c90be50ded7b",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:28F5": 24,
+    "read 1771:7D9F": 3
+   },
+   "spans": [
+    [
+     "0x3b2de",
+     11
+    ],
+    [
+     "0x3b2ea",
+     2
+    ]
+   ],
+   "unclassified_count": 0,
+   "why": "word 0 played: no refusal"
+  },
+  "rearrange-refused-oldest-entry-pending": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 13,
+   "display_stubs_reached": [
+    "1771:0AF8",
+    "1771:1527"
+   ],
+   "edits": 1,
+   "fixtures_changed": {
+    "1": [
+     "fe0001001b000700",
+     "fe0000001b000700"
+    ]
+   },
+   "key_names": [
+    "ENTER",
+    "ENTER",
+    "HOME",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    13,
+    171,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    13,
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "abfeb4beadfac0e3b0db888455fd37f815d267775ae2219883ee5aa2eed4b2b6",
+   "memory_after_port": "97e72aef74b2c42e9d7208d514fcf6ce30a2c4b507fa8164206010bb6723cc9b",
+   "memory_before": "01195b3173c73b9de97dd2ef8f3885969920f1b59cbc1f951c1116c73ab4ecb1",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:28F5": 24,
+    "read 1771:7D9F": 3,
+    "read 214B:098A": 1
+   },
+   "spans": [
+    [
+     "0x3b2de",
+     11
+    ],
+    [
+     "0x3b2ea",
+     2
+    ]
+   ],
+   "unclassified_count": 0,
+   "why": "only word 0 pending"
+  },
+  "rearrange-refused-opponent-list-full-of-pending": {
+   "base": "entry",
+   "country": 7,
+   "dead_stack_bytes": 13,
+   "display_stubs_reached": [
+    "1771:0AF8",
+    "1771:1527"
+   ],
+   "edits": 1,
+   "fixtures_changed": {
+    "1": [
+     "fe0001001b000700",
+     "fe0000001b000700"
+    ]
+   },
+   "key_names": [
+    "ENTER",
+    "ENTER",
+    "HOME",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    13,
+    171,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    177,
+    13,
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "a310ebc32a55db604832fe15263a826e8b24a0421541f18a8e25aa477d64d545",
+   "memory_after_port": "95263ec8e7b34bfa69af0eece5fff0d4d5d3d945a215264aaa6ea759f7b269e9",
+   "memory_before": "4dac9e68ecb49eb165e2a6988b762aa24381e8c691aa72213ab63c883079af50",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:28F5": 24,
+    "read 1771:7D9F": 3,
+    "read 214B:098A": 1
+   },
+   "spans": [
+    [
+     "0x3b2de",
+     11
+    ],
+    [
+     "0x3b2ea",
+     2
+    ]
+   ],
+   "unclassified_count": 0,
+   "why": "word 0 of country 3's list is pending: the refusal; stays cancelled"
+  },
+  "tick-cancelled-f2": {
+   "base": "entry",
+   "country": 6,
+   "dead_stack_bytes": 0,
+   "display_stubs_reached": [],
+   "edits": 1,
+   "fixtures_changed": {
+    "2": [
+     "ff00000006002000",
+     "fe00000006002000"
+    ]
+   },
+   "key_names": [
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "c5a0069e073f6a08e7aeef6ee6ab57472cbaa8d56c6f6a88e727b0ddb00da8d2",
+   "memory_after_port": "64fe38c85baaccfeb755328747a765aab5f9ec3c889c056eeab4b46cb405be81",
+   "memory_before": "2f1d861c5aec9df2ad14a73a3f6b7c322b254021409e6ed90a32166e93c890b2",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:7D9F": 2
+   },
+   "spans": [],
+   "unclassified_count": 0,
+   "why": "a cancelled one: ticked all the same"
+  },
+  "tick-f100-later-round": {
+   "base": "entry",
+   "country": 6,
+   "dead_stack_bytes": 0,
+   "display_stubs_reached": [],
+   "edits": 0,
+   "fixtures_changed": {
+    "100": [
+     "ff00010003000600",
+     "fe00010003000600"
+    ]
+   },
+   "key_names": [
+    "DOWN",
+    "DOWN",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    177,
+    177,
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "e7546e43ae212b9ef5851c95e6fd8706385c36b76ed4432f67bafdebe52b47fe",
+   "memory_after_port": "854044b863b8da3fe05aff448bda0229f2e538b7a161528c2c3da7536df4889b",
+   "memory_before": "2dfa0a42cc45cfd41c7078166856e0dd9c334da8ce2b67d66a4380f827142c54",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:7D9F": 4
+   },
+   "spans": [],
+   "unclassified_count": 0,
+   "why": "a fixture three rounds on"
+  },
+  "tick-f2-list-of-32": {
+   "base": "entry",
+   "country": 32,
+   "dead_stack_bytes": 0,
+   "display_stubs_reached": [],
+   "edits": 0,
+   "fixtures_changed": {
+    "2": [
+     "ff00010006002000",
+     "fe00010006002000"
+    ]
+   },
+   "key_names": [
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "10d47738d95472cc13967f7ff054d8201fd3182285a499deba468bc62755a600",
+   "memory_after_port": "80d9ad8d7d531276aa7cf3d025f27d17b44356be1ac191d730e75890bc6dbeff",
+   "memory_before": "2dfa0a42cc45cfd41c7078166856e0dd9c334da8ce2b67d66a4380f827142c54",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:7D9F": 2
+   },
+   "spans": [],
+   "unclassified_count": 0,
+   "why": "the same fixture from the other side's list"
+  },
+  "tick-f2-list-of-6": {
+   "base": "entry",
+   "country": 6,
+   "dead_stack_bytes": 0,
+   "display_stubs_reached": [],
+   "edits": 0,
+   "fixtures_changed": {
+    "2": [
+     "ff00010006002000",
+     "fe00010006002000"
+    ]
+   },
+   "key_names": [
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "0f7c15e1cb4b7d9b63aa5257451537596dd829b04051030a3a801d85192e5f93",
+   "memory_after_port": "4d82668c3afeadc3a0c8bff33404a7f77d13545b9d8ee67418e9d2464d8d761e",
+   "memory_before": "2dfa0a42cc45cfd41c7078166856e0dd9c334da8ce2b67d66a4380f827142c54",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:7D9F": 2
+   },
+   "spans": [],
+   "unclassified_count": 0,
+   "why": "0xFF -> 0xFE"
+  },
+  "tick-f2-twice": {
+   "base": "entry",
+   "country": 6,
+   "dead_stack_bytes": 0,
+   "display_stubs_reached": [],
+   "edits": 0,
+   "fixtures_changed": {},
+   "key_names": [
+    "ENTER",
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "97bc28d626aed226f8e8bd2cf882eb732ed4e20e7682854501d96408e3babb8e",
+   "memory_after_port": "363a8afb383e7851fb169b375e263968de38f90441ab326469ed3c42f79a0bbc",
+   "memory_before": "2dfa0a42cc45cfd41c7078166856e0dd9c334da8ce2b67d66a4380f827142c54",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:7D9F": 3
+   },
+   "spans": [],
+   "unclassified_count": 0,
+   "why": "0xFF -> 0xFE -> 0xFF"
+  },
+  "tick-played-f2": {
+   "base": "entry",
+   "country": 6,
+   "dead_stack_bytes": 0,
+   "display_stubs_reached": [],
+   "edits": 1,
+   "fixtures_changed": {},
+   "key_names": [
+    "ENTER",
+    "ESC"
+   ],
+   "keys": [
+    13,
+    27
+   ],
+   "lists_changed": {},
+   "memory_after_original": "7c0fb25757e1b4daedb4c30abdf5691c5dcd0ca0da5527fe831b0977c215400d",
+   "memory_after_port": "8d95047f70786745a06741d53b74591da1ad1771bba63e42e89bb114fdc736a3",
+   "memory_before": "7163c60f5b768dff78e0ddc889e6775d1b88b121491ea17f6e10502412ab13e6",
+   "port_sites_equal": true,
+   "regs_equal": true,
+   "seeds_after": [
+    60994,
+    78
+   ],
+   "seeds_before": [
+    60994,
+    78
+   ],
+   "sites": {
+    "read 1771:7D9F": 2
+   },
+   "spans": [],
+   "unclassified_count": 0,
+   "why": "a played fixture: no change"
+  }
+ },
+ "inputs": {
+  "state_asset": "e0afff6751747233-e006-1000-r0001.sav",
+  "state_asset_sha256": "e0afff6751747233f6ab8b9ba73dab0790b7509f15257ed7ae24f528b935657d",
+  "tables_sha256": {
+   "code_data": "3325b696a32433cc403673ff5f54b99038af39beef94d4a9ffd63fd7df467a17",
+   "ds": "049efefc6274a87f2e3484b571898fb7ec104aedf8c59e319b8e159b059797f5"
+  }
+ },
+ "keys": "UP 0xAC, DOWN 0xB1, HOME 0xAB, ENTER 0x0D, ESC 0x1B",
+ "seconds": 166
+}
