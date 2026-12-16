@@ -1,0 +1,81 @@
+{
+  "name": "segment-start",
+  "description": "The 0010 segment starts with a seven-byte routine ending in CB at offset 0006, followed by a 16-byte probe window. Stock MZ loading keeps every byte at its original linear address but joins those seven bytes to the 0000 block and starts the 0010 block at 0007. The 0020 neighbor has no CB in its first 16 bytes and remains an unaffected control. Its near call is an independent decoder control.",
+  "authorship": "hand-authored for E041; no original-game input",
+  "sha256": "9420af187b2d5132718be0913e383db478a7b357ce218cb408948da4241543c6",
+  "bytes": 608,
+  "required_branches": [
+    "0020:0010"
+  ],
+  "required_routines": [
+    "0010:0000",
+    "0020:0000",
+    "0020:0010",
+    "0020:0016"
+  ],
+  "branches": [
+    {
+      "opcode": "E80300",
+      "mnemonic": "call",
+      "segment": "0020",
+      "offset": "0010",
+      "length": 3,
+      "displacement": 3,
+      "target": "0016",
+      "ip_wrap": 0
+    }
+  ],
+  "routines": [
+    {
+      "segment:offset": "0010:0000",
+      "segment": "0010",
+      "offset": "0000",
+      "name": "seven_byte_far_routine"
+    },
+    {
+      "segment:offset": "0020:0000",
+      "segment": "0020",
+      "offset": "0000",
+      "name": "unaffected_neighbor"
+    },
+    {
+      "segment:offset": "0020:0010",
+      "segment": "0020",
+      "offset": "0010",
+      "name": "ordinary_source"
+    },
+    {
+      "segment:offset": "0020:0016",
+      "segment": "0020",
+      "offset": "0016",
+      "name": "ordinary_target"
+    }
+  ],
+  "probes": [
+    {
+      "case": "segment-repair",
+      "segment": "0010",
+      "offset": "0000",
+      "length": 16
+    },
+    {
+      "case": "unaffected-neighbor",
+      "segment": "0020",
+      "offset": "0000",
+      "length": 16
+    },
+    {
+      "case": "ordinary",
+      "segment": "0020",
+      "offset": "0010",
+      "length": 3
+    }
+  ],
+  "header_bytes": 48,
+  "header": {
+    "pages": 2,
+    "bytes_in_last_page": 96,
+    "relocations": 2,
+    "entry": "0000:0000"
+  }
+}

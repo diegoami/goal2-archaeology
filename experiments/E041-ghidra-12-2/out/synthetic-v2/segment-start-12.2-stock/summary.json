@@ -1,0 +1,243 @@
+{
+  "load": {
+    "summary": {
+      "language": "x86:LE:16:Real Mode",
+      "compiler_spec": "default",
+      "blocks": "4",
+      "relocations": "2",
+      "executable_sha256": "9420af187b2d5132718be0913e383db478a7b357ce218cb408948da4241543c6"
+    },
+    "probes": [
+      {
+        "case": "segment-repair",
+        "listing": "0010:0000",
+        "ghidra": "1010:0000",
+        "block": "CODE_0",
+        "block_start": "1000:0000",
+        "block_end": "1000:0106",
+        "length": "16",
+        "bytes_equal": "true"
+      },
+      {
+        "case": "unaffected-neighbor",
+        "listing": "0020:0000",
+        "ghidra": "1020:0000",
+        "block": "CODE_2",
+        "block_start": "1020:0000",
+        "block_end": "1020:002f",
+        "length": "16",
+        "bytes_equal": "true"
+      },
+      {
+        "case": "ordinary",
+        "listing": "0020:0010",
+        "ghidra": "1020:0010",
+        "block": "CODE_2",
+        "block_start": "1020:0000",
+        "block_end": "1020:002f",
+        "length": "3",
+        "bytes_equal": "true"
+      }
+    ],
+    "all_probe_bytes_equal_unpacked_file": true,
+    "blocks": 4
+  },
+  "branches": {
+    "auto": {
+      "branches": 1,
+      "decoded": 1,
+      "missing_decode": 0,
+      "missing_decode_sources": [],
+      "correct_flow_target": 1,
+      "wrong_flow_target": 0,
+      "correct_flow_reference": 1,
+      "wrong_flow_reference": 0,
+      "wrong_flow_by_segment": {},
+      "wrong_flow_by_mnemonic": {},
+      "near_calls": 1,
+      "decoded_near_calls": 1,
+      "wrong_near_calls": 0,
+      "decoded_ip_wraps": 0,
+      "wrong_ip_wraps": 0
+    },
+    "forced": {
+      "branches": 1,
+      "decoded": 1,
+      "missing_decode": 0,
+      "missing_decode_sources": [],
+      "correct_flow_target": 1,
+      "wrong_flow_target": 0,
+      "correct_flow_reference": 1,
+      "wrong_flow_reference": 0,
+      "wrong_flow_by_segment": {},
+      "wrong_flow_by_mnemonic": {},
+      "near_calls": 1,
+      "decoded_near_calls": 1,
+      "wrong_near_calls": 0,
+      "decoded_ip_wraps": 0,
+      "wrong_ip_wraps": 0
+    }
+  },
+  "required_branch_cases": {
+    "0020:0010": {
+      "auto": {
+        "listing_source": "0020:0010",
+        "ghidra_source": "1020:0010",
+        "expected_listing": "0020:0016",
+        "expected_ghidra": "1020:0016",
+        "decoded": "true",
+        "instruction": "CALL 0x1000:0216",
+        "source_cs": "1020",
+        "target_cs": "1020",
+        "source_block": "CODE_2",
+        "target_block": "CODE_2",
+        "flows": "1020:0016",
+        "flow_linear": "00010216",
+        "flow_target_match": "true",
+        "flow_references": "1020:0016",
+        "reference_linear": "00010216",
+        "reference_target_match": "true",
+        "function_at_expected": "FUN_1020_0016",
+        "functions_at_flows": "1020:0016=FUN_1020_0016",
+        "containing_function": "FUN_1020_0000",
+        "ip_wrap": "0"
+      },
+      "forced": {
+        "listing_source": "0020:0010",
+        "ghidra_source": "1020:0010",
+        "expected_listing": "0020:0016",
+        "expected_ghidra": "1020:0016",
+        "decoded": "true",
+        "instruction": "CALL 0x1000:0216",
+        "source_cs": "1020",
+        "target_cs": "1020",
+        "source_block": "CODE_2",
+        "target_block": "CODE_2",
+        "flows": "1020:0016",
+        "flow_linear": "00010216",
+        "flow_target_match": "true",
+        "flow_references": "1020:0016",
+        "reference_linear": "00010216",
+        "reference_target_match": "true",
+        "function_at_expected": "FUN_1020_0016",
+        "functions_at_flows": "1020:0016=FUN_1020_0016",
+        "containing_function": "FUN_1020_0000",
+        "ip_wrap": "0"
+      }
+    }
+  },
+  "routines": {
+    "total": 4,
+    "auto_function_entries": 3,
+    "forced_function_entries": 3,
+    "required_entries": {
+      "0010:0000": {
+        "auto": {
+          "listing": "0010:0000",
+          "ghidra": "1010:0000",
+          "block": "CODE_0",
+          "decoded": "true",
+          "function_at_entry": "FUN_1000_0100",
+          "containing_function": "FUN_1000_0100",
+          "cs": "1000",
+          "reference_count": "1",
+          "reference_sources": "1000:0000:UNCONDITIONAL_CALL"
+        },
+        "forced": {
+          "listing": "0010:0000",
+          "ghidra": "1010:0000",
+          "block": "CODE_0",
+          "decoded": "true",
+          "function_at_entry": "FUN_1000_0100",
+          "containing_function": "FUN_1000_0100",
+          "cs": "1000",
+          "reference_count": "1",
+          "reference_sources": "1000:0000:UNCONDITIONAL_CALL"
+        }
+      },
+      "0020:0000": {
+        "auto": {
+          "listing": "0020:0000",
+          "ghidra": "1020:0000",
+          "block": "CODE_2",
+          "decoded": "true",
+          "function_at_entry": "FUN_1020_0000",
+          "containing_function": "FUN_1020_0000",
+          "cs": "1020",
+          "reference_count": "1",
+          "reference_sources": "1000:0005:UNCONDITIONAL_CALL"
+        },
+        "forced": {
+          "listing": "0020:0000",
+          "ghidra": "1020:0000",
+          "block": "CODE_2",
+          "decoded": "true",
+          "function_at_entry": "FUN_1020_0000",
+          "containing_function": "FUN_1020_0000",
+          "cs": "1020",
+          "reference_count": "1",
+          "reference_sources": "1000:0005:UNCONDITIONAL_CALL"
+        }
+      },
+      "0020:0010": {
+        "auto": {
+          "listing": "0020:0010",
+          "ghidra": "1020:0010",
+          "block": "CODE_2",
+          "decoded": "true",
+          "function_at_entry": "",
+          "containing_function": "FUN_1020_0000",
+          "cs": "1020",
+          "reference_count": "1",
+          "reference_sources": "1020:0006:UNCONDITIONAL_JUMP"
+        },
+        "forced": {
+          "listing": "0020:0010",
+          "ghidra": "1020:0010",
+          "block": "CODE_2",
+          "decoded": "true",
+          "function_at_entry": "",
+          "containing_function": "FUN_1020_0000",
+          "cs": "1020",
+          "reference_count": "1",
+          "reference_sources": "1020:0006:UNCONDITIONAL_JUMP"
+        }
+      },
+      "0020:0016": {
+        "auto": {
+          "listing": "0020:0016",
+          "ghidra": "1020:0016",
+          "block": "CODE_2",
+          "decoded": "true",
+          "function_at_entry": "FUN_1020_0016",
+          "containing_function": "FUN_1020_0016",
+          "cs": "1020",
+          "reference_count": "1",
+          "reference_sources": "1020:0010:UNCONDITIONAL_CALL"
+        },
+        "forced": {
+          "listing": "0020:0016",
+          "ghidra": "1020:0016",
+          "block": "CODE_2",
+          "decoded": "true",
+          "function_at_entry": "FUN_1020_0016",
+          "containing_function": "FUN_1020_0016",
+          "cs": "1020",
+          "reference_count": "1",
+          "reference_sources": "1020:0010:UNCONDITIONAL_CALL"
+        }
+      }
+    }
+  },
+  "goalsetup_log_lines": [],
+  "private_raw_sha256": {
+    "branches-auto.tsv": "21f36f5ebc22dd9d0990b572455184b6cadabf804c6c93235b511135bdb33ca5",
+    "branches-forced.tsv": "21f36f5ebc22dd9d0990b572455184b6cadabf804c6c93235b511135bdb33ca5",
+    "load-blocks.tsv": "717c422b2683599db1300b46af274189d39da9f46bf5f410e729e6af34bcc85a",
+    "load-probes.tsv": "b00f6568d0603f37328e600f539b19f7f816fd2af6c58312515f5d27beac1cb4",
+    "load-summary.tsv": "8549e4fcd30db4d1ea962a96757cc6cfe3efdf28b1c908134d460dcc029c9a4b",
+    "routines-auto.tsv": "3cefb1d7ef4ee6d4f8bff10b4b382f75e41bc8c65848cc4ef75acbeb0a557237",
+    "routines-forced.tsv": "3cefb1d7ef4ee6d4f8bff10b4b382f75e41bc8c65848cc4ef75acbeb0a557237",
+    "ghidra.log": "651174d9c6af0c946c9c0a607bd9ae26f60dba1cee4d20a445b91276cb9b68f1"
+  }
+}

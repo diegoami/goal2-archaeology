@@ -1,0 +1,17 @@
+{
+  "run_id": "matrix-v1",
+  "finished": "2026-12-16T14:53:16.669408+00:00",
+  "cases": [
+    "12.1.4-stock",
+    "12.1.4-adjusted",
+    "12.2-stock",
+    "12.2-adjusted"
+  ],
+  "input_packed_sha256": "a6928b0bb7cda0303ac8daf8690efc56ef1792dddaccb5c6f3d85af1f68d3664",
+  "input_unpacked_sha256": "6fd8c5ef995358ff8e5e47d60de61dccd7bdf8e73f2f584018fcfe4c8c713188",
+  "canonical_sha256": {
+    "tools/static/ghidra/GoalSetup.java": "68e7e5d77c918633a860048e93b88cf9d8f76e6303125d53e213cd7b075b3971",
+    "tools/static/decompile.sh": "d534bff23dcd9bb7169749daac3ebd38d3d4a33d9ef19d7453641c5c6b4b25a0",
+    "static/goal-exe/decompiled/README.md": "2d0c51fe668d488293a5eee581fa2083e9df4100f19d6d2f04424f84e37673eb"
+  }
+}

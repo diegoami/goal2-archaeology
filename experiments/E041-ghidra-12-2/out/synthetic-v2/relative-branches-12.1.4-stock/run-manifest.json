@@ -1,0 +1,180 @@
+{
+  "status": "complete",
+  "fixture": {
+    "name": "relative-branches",
+    "description": "Stock load segment is 1800 (linear base 18000). Ordinary 0800:0100->0200 is correct. 0800:1000->8F03 crosses a linear 64 KiB boundary in Ghidra's rel16 calculation; the wrong stock destination is linear 10F03 instead of 20F03. 0800:FFF0->0013 wraps IP; the wrong stock destination is linear 20013 instead of 18013. Aligning block bases to 64 KiB makes all three destinations agree with CS:((IP+3+signed_disp) mod 65536).",
+    "authorship": "hand-authored for E041; no original-game input",
+    "sha256": "303270ccb55b008762bb652d5213bf4ffe4bd40e1b87e6349ad967962802d651",
+    "bytes": 98384,
+    "required_branches": [
+      "0800:0100",
+      "0800:1000",
+      "0800:FFF0"
+    ],
+    "required_routines": [
+      "0800:0100",
+      "0800:0200",
+      "0800:1000",
+      "0800:8F03",
+      "0800:FFF0",
+      "0800:0013",
+      "1800:0000"
+    ],
+    "branches": [
+      {
+        "opcode": "E8FD00",
+        "mnemonic": "call",
+        "segment": "0800",
+        "offset": "0100",
+        "length": 3,
+        "displacement": 253,
+        "target": "0200",
+        "ip_wrap": 0
+      },
+      {
+        "opcode": "E8007F",
+        "mnemonic": "call",
+        "segment": "0800",
+        "offset": "1000",
+        "length": 3,
+        "displacement": 32512,
+        "target": "8F03",
+        "ip_wrap": 0
+      },
+      {
+        "opcode": "E82000",
+        "mnemonic": "call",
+        "segment": "0800",
+        "offset": "FFF0",
+        "length": 3,
+        "displacement": 32,
+        "target": "0013",
+        "ip_wrap": 1
+      }
+    ],
+    "routines": [
+      {
+        "segment:offset": "0800:0100",
+        "segment": "0800",
+        "offset": "0100",
+        "name": "ordinary_source"
+      },
+      {
+        "segment:offset": "0800:0200",
+        "segment": "0800",
+        "offset": "0200",
+        "name": "ordinary_target"
+      },
+      {
+        "segment:offset": "0800:1000",
+        "segment": "0800",
+        "offset": "1000",
+        "name": "crossing_source"
+      },
+      {
+        "segment:offset": "0800:8F03",
+        "segment": "0800",
+        "offset": "8F03",
+        "name": "crossing_target"
+      },
+      {
+        "segment:offset": "0800:FFF0",
+        "segment": "0800",
+        "offset": "FFF0",
+        "name": "wrap_source"
+      },
+      {
+        "segment:offset": "0800:0013",
+        "segment": "0800",
+        "offset": "0013",
+        "name": "wrap_target"
+      },
+      {
+        "segment:offset": "1800:0000",
+        "segment": "1800",
+        "offset": "0000",
+        "name": "unaffected_neighbor"
+      }
+    ],
+    "probes": [
+      {
+        "case": "ordinary",
+        "segment": "0800",
+        "offset": "0100",
+        "length": 3
+      },
+      {
+        "case": "crossing",
+        "segment": "0800",
+        "offset": "1000",
+        "length": 3
+      },
+      {
+        "case": "wrap",
+        "segment": "0800",
+        "offset": "FFF0",
+        "length": 3
+      },
+      {
+        "case": "unaffected-neighbor",
+        "segment": "1800",
+        "offset": "0000",
+        "length": 16
+      }
+    ],
+    "header_bytes": 48,
+    "header": {
+      "pages": 193,
+      "bytes_in_last_page": 80,
+      "relocations": 4,
+      "entry": "0000:0000"
+    }
+  },
+  "case": "12.1.4-stock",
+  "mode": "stock",
+  "started": "2026-12-16T15:01:10.308554+00:00",
+  "finished": "2026-12-16T15:01:15.785218+00:00",
+  "ghidra": {
+    "application.build.date": "2026-Sep-21 1613 UTC",
+    "application.build.date.short": "20260921",
+    "application.gradle.max": "",
+    "application.gradle.min": "8.5",
+    "application.java.compiler": "21",
+    "application.java.max": "",
+    "application.java.min": "21",
+    "application.layout.version": "3",
+    "application.name": "Ghidra",
+    "application.python.supported": "3.14, 3.13, 3.12, 3.11, 3.10, 3.9",
+    "application.release.marking": "",
+    "application.release.name": "PUBLIC",
+    "application.revision.ghidra": "8b6bbb857accdfa20dc5b2f5dea471178c2e9fbc",
+    "application.revision.ghidra.bin": "788632a845aed8079296b685132a565069102348",
+    "application.revision.ghidra.ext-u": "ff2fbadb140bf28b07ba2d337e4bc597204a97ac",
+    "application.version": "12.1.4"
+  },
+  "jdk_version_output": [
+    "openjdk version \"21.0.12.1\" 2026-08-18 LTS",
+    "OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)",
+    "OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)"
+  ],
+  "loader": {
+    "name": "MzLoader",
+    "processor": "x86:LE:16:Real Mode",
+    "compiler_spec": "default",
+    "initial_segment": "1000",
+    "analysis": "Ghidra defaults",
+    "fresh_project": true,
+    "max_cpu": 2
+  },
+  "raw_audit_sha256": {
+    "branches-auto.tsv": "bc1b609dc63f5c28e56c606084fb92197e687f9a6be490a89d75e195fbf35f6b",
+    "branches-forced.tsv": "bc1b609dc63f5c28e56c606084fb92197e687f9a6be490a89d75e195fbf35f6b",
+    "load-blocks.tsv": "60f478dec27af99abd6ead9328203a35357562d1fbdf95118a98806fdea6fd90",
+    "load-probes.tsv": "965477107f4a60e4d8595a10c0c00490a2f0853a13660a7ea7a1d9de119ae621",
+    "load-summary.tsv": "6843aeefff07eaf5ece79c171afc0bcb45a35cc16ef3970bbaeee89e74006c41",
+    "routines-auto.tsv": "872e82238a79803ffb1c77b5e24d9ef76aff47f9b24b899adcbee7667d2c0ae1",
+    "routines-forced.tsv": "872e82238a79803ffb1c77b5e24d9ef76aff47f9b24b899adcbee7667d2c0ae1",
+    "ghidra.log": "57d08702cb43783c26246c147141488f12239a3cdce08c2ef21e053206257033"
+  },
+  "summary_sha256": "63d913c1065c6b047a64359d74d5b027c13c844a7456f5efa9d3ad5845489fbe"
+}

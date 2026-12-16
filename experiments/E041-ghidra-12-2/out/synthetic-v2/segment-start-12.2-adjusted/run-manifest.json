@@ -1,0 +1,132 @@
+{
+  "status": "complete",
+  "fixture": {
+    "name": "segment-start",
+    "description": "The 0010 segment has a seven-byte routine ending in CB at offset 0006. Stock MZ loading keeps every byte at its original linear address but joins those seven bytes to the 0000 block and starts the 0010 block at 0007. The 0020 neighbor has no CB in its first 16 bytes and remains an unaffected control. Its near call is an independent decoder control.",
+    "authorship": "hand-authored for E041; no original-game input",
+    "sha256": "9420af187b2d5132718be0913e383db478a7b357ce218cb408948da4241543c6",
+    "bytes": 608,
+    "required_branches": [
+      "0020:0010"
+    ],
+    "required_routines": [
+      "0010:0000",
+      "0020:0000",
+      "0020:0010",
+      "0020:0016"
+    ],
+    "branches": [
+      {
+        "opcode": "E80300",
+        "mnemonic": "call",
+        "segment": "0020",
+        "offset": "0010",
+        "length": 3,
+        "displacement": 3,
+        "target": "0016",
+        "ip_wrap": 0
+      }
+    ],
+    "routines": [
+      {
+        "segment:offset": "0010:0000",
+        "segment": "0010",
+        "offset": "0000",
+        "name": "seven_byte_far_routine"
+      },
+      {
+        "segment:offset": "0020:0000",
+        "segment": "0020",
+        "offset": "0000",
+        "name": "unaffected_neighbor"
+      },
+      {
+        "segment:offset": "0020:0010",
+        "segment": "0020",
+        "offset": "0010",
+        "name": "ordinary_source"
+      },
+      {
+        "segment:offset": "0020:0016",
+        "segment": "0020",
+        "offset": "0016",
+        "name": "ordinary_target"
+      }
+    ],
+    "probes": [
+      {
+        "case": "segment-repair",
+        "segment": "0010",
+        "offset": "0000",
+        "length": 16
+      },
+      {
+        "case": "unaffected-neighbor",
+        "segment": "0020",
+        "offset": "0000",
+        "length": 16
+      },
+      {
+        "case": "ordinary",
+        "segment": "0020",
+        "offset": "0010",
+        "length": 3
+      }
+    ],
+    "header_bytes": 48,
+    "header": {
+      "pages": 2,
+      "bytes_in_last_page": 96,
+      "relocations": 2,
+      "entry": "0000:0000"
+    }
+  },
+  "case": "12.2-adjusted",
+  "mode": "adjusted",
+  "started": "2026-12-16T15:01:47.922337+00:00",
+  "finished": "2026-12-16T15:01:52.994711+00:00",
+  "ghidra": {
+    "application.build.date": "2026-Oct-16 1220 UTC",
+    "application.build.date.short": "20261016",
+    "application.gradle.max": "",
+    "application.gradle.min": "9.1",
+    "application.java.compiler": "25",
+    "application.java.max": "",
+    "application.java.min": "25",
+    "application.layout.version": "3",
+    "application.name": "Ghidra",
+    "application.python.supported": "3.15, 3.14, 3.13, 3.12, 3.11, 3.10, 3.9",
+    "application.release.marking": "",
+    "application.release.name": "PUBLIC",
+    "application.revision.ghidra": "8ca9077040cc43cd790babcfccf19475622a3e9a",
+    "application.revision.ghidra.bin": "f8282ebbe9ea7a680df9c32c70f844e38f175eb1",
+    "application.revision.ghidra.ext-u": "ab6d49a83769bb210e93abee2e4439fbfd1c9414",
+    "application.version": "12.2"
+  },
+  "jdk_version_output": [
+    "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+    "OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)",
+    "OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)"
+  ],
+  "loader": {
+    "name": "MzLoader",
+    "processor": "x86:LE:16:Real Mode",
+    "compiler_spec": "default",
+    "initial_segment": "1000",
+    "analysis": "Ghidra defaults",
+    "fresh_project": true,
+    "max_cpu": 2
+  },
+  "raw_audit_sha256": {
+    "branches-auto.tsv": "1a92c4ba61bf9da5458f47739627af118d89622aef5286442539fea186bee3e3",
+    "branches-forced.tsv": "1a92c4ba61bf9da5458f47739627af118d89622aef5286442539fea186bee3e3",
+    "load-blocks.tsv": "717c422b2683599db1300b46af274189d39da9f46bf5f410e729e6af34bcc85a",
+    "load-probes.tsv": "b00f6568d0603f37328e600f539b19f7f816fd2af6c58312515f5d27beac1cb4",
+    "load-summary.tsv": "8549e4fcd30db4d1ea962a96757cc6cfe3efdf28b1c908134d460dcc029c9a4b",
+    "routines-auto.tsv": "8e55ca48765d637be41c5a3f49453a564e67b1b8075286fa0e0438e26e9dd9ad",
+    "routines-forced.tsv": "8e55ca48765d637be41c5a3f49453a564e67b1b8075286fa0e0438e26e9dd9ad",
+    "segmap.tsv": "0cfc27abd2ff4929cdabe44da81ff4bf3fb4797e949b585256dbf92e2abb6e62",
+    "ghidra.log": "7ca6437a404a170bd1fbd3c6156afeb5aa81a97607aed0b0b0c76da581932527"
+  },
+  "summary_sha256": "6faccdd490b984cc8e9b81c813ef2405f747b9e2b9acea7a0e3396760b59aad4"
+}

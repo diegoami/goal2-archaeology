@@ -1,0 +1,451 @@
+{
+  "tool": {
+    "rea": "7.0.0",
+    "node": "24.22.1",
+    "ghidra": "12.2",
+    "java": "25.0.5.1; 64-bit; JDK; /home/diego/tools/jdk-25.0.5.1+2; accepted a 64-bit full JDK 25 or newer",
+    "provider_scope_healthy": true,
+    "environment_healthy": false,
+    "environment_note": "Unrelated optional clients/providers are not configured; no registration was changed."
+  },
+  "branch_cases": {
+    "synthetic-ordinary": {
+      "source": "0x18100",
+      "listing": "0800:0100",
+      "expected": "0800:0200",
+      "input_sha256": "303270ccb55b008762bb652d5213bf4ffe4bd40e1b87e6349ad967962802d651",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "loader": "MzLoader",
+      "language": "x86:LE:16:Real Mode",
+      "compiler_spec": "default",
+      "address_coordinates": "linear-byte-offset",
+      "procedure": {
+        "address": "0x18100",
+        "name": "FUN_1800_0100",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x18100",
+              "end": "0x18103"
+            }
+          ],
+          "total_bytes": 4,
+          "span_bytes": 4,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      },
+      "observed_instruction": "0x18100: CALL 0x1000:8200",
+      "raw_response_sha256": "520b80fd88130ddeaee954be72f0a19bd4027ab4f323c44e6e94c88c2426c423"
+    },
+    "synthetic-crossing": {
+      "source": "0x19000",
+      "listing": "0800:1000",
+      "expected": "0800:8F03",
+      "input_sha256": "303270ccb55b008762bb652d5213bf4ffe4bd40e1b87e6349ad967962802d651",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "loader": "MzLoader",
+      "language": "x86:LE:16:Real Mode",
+      "compiler_spec": "default",
+      "address_coordinates": "linear-byte-offset",
+      "procedure": {
+        "address": "0x19000",
+        "name": "FUN_1800_1000",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x19000",
+              "end": "0x19003"
+            }
+          ],
+          "total_bytes": 4,
+          "span_bytes": 4,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      },
+      "observed_instruction": "0x19000: CALL 0x1000:0f03",
+      "raw_response_sha256": "a3c154b02ba4b79d81459efef438b64053aa04e2051d6720e8b322fed1a1bc5e"
+    },
+    "synthetic-wrap": {
+      "source": "0x27ff0",
+      "listing": "0800:FFF0",
+      "expected": "0800:0013",
+      "input_sha256": "303270ccb55b008762bb652d5213bf4ffe4bd40e1b87e6349ad967962802d651",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "loader": "MzLoader",
+      "language": "x86:LE:16:Real Mode",
+      "compiler_spec": "default",
+      "address_coordinates": "linear-byte-offset",
+      "procedure": {
+        "address": "0x27ff0",
+        "name": "FUN_1800_fff0",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x27ff0",
+              "end": "0x27ff3"
+            }
+          ],
+          "total_bytes": 4,
+          "span_bytes": 4,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      },
+      "observed_instruction": "0x27ff0: CALL 0x2000:8013",
+      "raw_response_sha256": "1856468a0187a77f87e14b39a5134c2431dd5c59bbf21e0568ea9b4d808fe74d"
+    },
+    "original-ordinary": {
+      "source": "0x1062b",
+      "listing": "000E:054B",
+      "expected": "000E:045D",
+      "input_sha256": "6fd8c5ef995358ff8e5e47d60de61dccd7bdf8e73f2f584018fcfe4c8c713188",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "loader": "MzLoader",
+      "language": "x86:LE:16:Real Mode",
+      "compiler_spec": "default",
+      "address_coordinates": "linear-byte-offset",
+      "procedure": {
+        "address": "0x105d5",
+        "name": "FUN_100e_04f5",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x105d5",
+              "end": "0x1063e"
+            }
+          ],
+          "total_bytes": 106,
+          "span_bytes": 106,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      },
+      "observed_instruction": "0x1062b: CALL 0x1000:053d",
+      "raw_response_sha256": "ff7311478965f22f0e1e34beac7c0b20146d7f4a8eb44f9053785dd4fc8d68a1"
+    },
+    "original-crossing": {
+      "source": "0x19e91",
+      "listing": "0791:2581",
+      "expected": "0791:A260",
+      "input_sha256": "6fd8c5ef995358ff8e5e47d60de61dccd7bdf8e73f2f584018fcfe4c8c713188",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "loader": "MzLoader",
+      "language": "x86:LE:16:Real Mode",
+      "compiler_spec": "default",
+      "address_coordinates": "linear-byte-offset",
+      "procedure": {
+        "address": "0x19c1c",
+        "name": "FUN_1791_230c",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x19c1c",
+              "end": "0x19f29"
+            }
+          ],
+          "total_bytes": 782,
+          "span_bytes": 782,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      },
+      "observed_instruction": "0x19e91: CALL 0x1000:1b70",
+      "raw_response_sha256": "deb8a522463a65a9ff42c01ffe54684dd98fbc505d1471f69c68498263c932a5"
+    },
+    "original-wrap": {
+      "source": "0x30f20",
+      "listing": "1771:9810",
+      "expected": "1771:10E7",
+      "input_sha256": "6fd8c5ef995358ff8e5e47d60de61dccd7bdf8e73f2f584018fcfe4c8c713188",
+      "provider": {
+        "id": "ghidra",
+        "name": "Ghidra",
+        "version": "12.2"
+      },
+      "loader": "MzLoader",
+      "language": "x86:LE:16:Real Mode",
+      "compiler_spec": "default",
+      "address_coordinates": "linear-byte-offset",
+      "procedure": {
+        "address": "0x30edc",
+        "name": "FUN_2771_97cc",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x30edc",
+              "end": "0x30f82"
+            }
+          ],
+          "total_bytes": 167,
+          "span_bytes": 167,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      },
+      "observed_instruction": "0x30f20: CALL 0x3000:87f7",
+      "raw_response_sha256": "e48b93c47d01c9539975d212d89c954128dc86abee7134801d65e5b5a956f196"
+    }
+  },
+  "synthetic_segment": {
+    "load_image": {
+      "input_sha256": "9420af187b2d5132718be0913e383db478a7b357ce218cb408948da4241543c6",
+      "status": "verified",
+      "header_bytes": 48,
+      "module_bytes": 560,
+      "overlay_bytes": 0,
+      "entry": {
+        "relative_segment": 0,
+        "offset": 0,
+        "linear_address": "0x10000"
+      },
+      "mappings": [
+        {
+          "block": "CODE_0",
+          "start": "0x10000",
+          "end": "0x10106",
+          "address_space": "ram",
+          "initialized": true,
+          "loaded": true,
+          "overlay": false,
+          "readable": true,
+          "writable": true,
+          "executable": true,
+          "length": 263,
+          "source_file_index": 0,
+          "file_offset": 48,
+          "sha256": "e4611128ebb74f15d2207fda75876b9ee4799266254776fa7b5d093f91b2d61b"
+        },
+        {
+          "block": "CODE_1",
+          "start": "0x10107",
+          "end": "0x101ff",
+          "address_space": "ram",
+          "initialized": true,
+          "loaded": true,
+          "overlay": false,
+          "readable": true,
+          "writable": true,
+          "executable": true,
+          "length": 249,
+          "source_file_index": 0,
+          "file_offset": 311,
+          "sha256": "9fb3871386d4d5abf3149a8fce19470ba4385fdc156f5da4642ba86489f1414e"
+        },
+        {
+          "block": "CODE_2",
+          "start": "0x10200",
+          "end": "0x1022f",
+          "address_space": "ram",
+          "initialized": true,
+          "loaded": true,
+          "overlay": false,
+          "readable": true,
+          "writable": true,
+          "executable": true,
+          "length": 48,
+          "source_file_index": 0,
+          "file_offset": 560,
+          "sha256": "07cb7898540b966f811b590ddc148c19212b811021e7e354a662d48b7a5bc769"
+        },
+        {
+          "block": "HEADER",
+          "start": "HEADER:0x0",
+          "end": "HEADER:0x2f",
+          "address_space": "HEADER",
+          "initialized": true,
+          "loaded": false,
+          "overlay": true,
+          "readable": false,
+          "writable": false,
+          "executable": false,
+          "length": 48,
+          "source_file_index": 0,
+          "file_offset": 0,
+          "sha256": "09fee1313a797e6ba52c0aad0b39a4699e0438c15574e01ed6cc8e232014607c"
+        }
+      ],
+      "relocation_count": 2,
+      "entry_points": [
+        "0x10000"
+      ],
+      "failed_checks": [],
+      "raw_response_sha256": "3dd4c35ca8b1d5708d81b5bdb1eed594657d6fa8c6af42dfca1a4c1c14cf614d"
+    },
+    "byte_read": {
+      "input_sha256": "9420af187b2d5132718be0913e383db478a7b357ce218cb408948da4241543c6",
+      "address": "0x10100",
+      "requested_bytes": 16,
+      "returned_bytes": 16,
+      "complete": true,
+      "bytes_sha256": "f9e305fa6519a14c468cf4b6a19383924d84b2a5316dda5fb217797e85f2c3fa",
+      "raw_response_sha256": "6d8f63c9ce49c711416153884894b6940bf047a1ab23c885baeaac6bf4fb68bd",
+      "bytes_hex": "558bec89ec5dcb000000000000000000"
+    },
+    "function": {
+      "input_sha256": "9420af187b2d5132718be0913e383db478a7b357ce218cb408948da4241543c6",
+      "procedure": {
+        "address": "0x10100",
+        "name": "FUN_1000_0100",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x10100",
+              "end": "0x10106"
+            }
+          ],
+          "total_bytes": 7,
+          "span_bytes": 7,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      },
+      "instruction_count": 5,
+      "raw_response_sha256": "06fc3ec547eec213b0c83b940a0c05cf25eb5c250fb1a6558086251701912b1d",
+      "instructions": [
+        "0x10100: PUSH BP",
+        "0x10101: MOV BP, SP",
+        "0x10103: MOV SP, BP",
+        "0x10105: POP BP",
+        "0x10106: RETF"
+      ]
+    }
+  },
+  "original_segment": {
+    "load_image": {
+      "input_sha256": "6fd8c5ef995358ff8e5e47d60de61dccd7bdf8e73f2f584018fcfe4c8c713188",
+      "status": "verified",
+      "header_bytes": 8192,
+      "module_bytes": 185216,
+      "overlay_bytes": 0,
+      "entry": {
+        "relative_segment": 0,
+        "offset": 0,
+        "linear_address": "0x10000"
+      },
+      "mappings": [
+        {
+          "block": "CODE_4",
+          "start": "0x27710",
+          "end": "0x31386",
+          "address_space": "ram",
+          "initialized": true,
+          "loaded": true,
+          "overlay": false,
+          "readable": true,
+          "writable": true,
+          "executable": true,
+          "length": 40055,
+          "source_file_index": 0,
+          "file_offset": 104208,
+          "sha256": "ddaa8f2738fe3a8fb0b931a0d0555a47d40eb0ea50b7de70eeb6c54aa9ad9591"
+        },
+        {
+          "block": "CODE_5",
+          "start": "0x31387",
+          "end": "0x3138f",
+          "address_space": "ram",
+          "initialized": true,
+          "loaded": true,
+          "overlay": false,
+          "readable": true,
+          "writable": true,
+          "executable": true,
+          "length": 9,
+          "source_file_index": 0,
+          "file_offset": 144263,
+          "sha256": "3e7077fd2f66d689e0cee6a7cf5b37bf2dca7c979af356d0a31cbc5c85605c7d"
+        },
+        {
+          "block": "CODE_6",
+          "start": "0x31390",
+          "end": "0x314af",
+          "address_space": "ram",
+          "initialized": true,
+          "loaded": true,
+          "overlay": false,
+          "readable": true,
+          "writable": true,
+          "executable": true,
+          "length": 288,
+          "source_file_index": 0,
+          "file_offset": 144272,
+          "sha256": "6b5dbe75597a2baad81a44dec8dc3f774b2ffd699011e3b8724951635779dd0d"
+        }
+      ],
+      "relocation_count": 1916,
+      "entry_points": [
+        "0x10000"
+      ],
+      "failed_checks": [],
+      "raw_response_sha256": "4949f7412353c7c31aac14da816ce26855cd6a7086575eca368d218d4f604fea"
+    },
+    "byte_read": {
+      "input_sha256": "6fd8c5ef995358ff8e5e47d60de61dccd7bdf8e73f2f584018fcfe4c8c713188",
+      "address": "0x31380",
+      "requested_bytes": 16,
+      "returned_bytes": 16,
+      "complete": true,
+      "bytes_sha256": "60dc623be1ae786271a0618fc81da5aeb3cc1b65681a287897756189e65958cd",
+      "raw_response_sha256": "d28383a4b4142e36716a3f61c4edd766a340a57a6565224640e5269ac0b8e765"
+    },
+    "function": {
+      "input_sha256": "6fd8c5ef995358ff8e5e47d60de61dccd7bdf8e73f2f584018fcfe4c8c713188",
+      "procedure": {
+        "address": "0x31380",
+        "name": "FUN_2771_9c70",
+        "body": {
+          "available": true,
+          "provenance": "ghidra-function-body-address-set",
+          "ranges": [
+            {
+              "start": "0x31380",
+              "end": "0x31386"
+            }
+          ],
+          "total_bytes": 7,
+          "span_bytes": 7,
+          "non_contiguous": false,
+          "contains_entry": true
+        }
+      },
+      "instruction_count": 5,
+      "raw_response_sha256": "7ba1dd45f3fa14de7f14579087d5604099f0dcde35a63b6f555f1b94925ebb18"
+    }
+  }
+}

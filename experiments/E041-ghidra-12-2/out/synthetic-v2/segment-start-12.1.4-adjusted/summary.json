@@ -1,0 +1,244 @@
+{
+  "load": {
+    "summary": {
+      "language": "x86:LE:16:Real Mode",
+      "compiler_spec": "default",
+      "blocks": "4",
+      "relocations": "2",
+      "executable_sha256": "9420af187b2d5132718be0913e383db478a7b357ce218cb408948da4241543c6"
+    },
+    "probes": [
+      {
+        "case": "segment-repair",
+        "listing": "0010:0000",
+        "ghidra": "1010:0000",
+        "block": "CODE_0",
+        "block_start": "1000:0000",
+        "block_end": "1000:0106",
+        "length": "16",
+        "bytes_equal": "true"
+      },
+      {
+        "case": "unaffected-neighbor",
+        "listing": "0020:0000",
+        "ghidra": "1020:0000",
+        "block": "CODE_2",
+        "block_start": "1020:0000",
+        "block_end": "1020:002f",
+        "length": "16",
+        "bytes_equal": "true"
+      },
+      {
+        "case": "ordinary",
+        "listing": "0020:0010",
+        "ghidra": "1020:0010",
+        "block": "CODE_2",
+        "block_start": "1020:0000",
+        "block_end": "1020:002f",
+        "length": "3",
+        "bytes_equal": "true"
+      }
+    ],
+    "all_probe_bytes_equal_unpacked_file": true,
+    "blocks": 4
+  },
+  "branches": {
+    "auto": {
+      "branches": 1,
+      "decoded": 1,
+      "missing_decode": 0,
+      "missing_decode_sources": [],
+      "correct_flow_target": 1,
+      "wrong_flow_target": 0,
+      "correct_flow_reference": 1,
+      "wrong_flow_reference": 0,
+      "wrong_flow_by_segment": {},
+      "wrong_flow_by_mnemonic": {},
+      "near_calls": 1,
+      "decoded_near_calls": 1,
+      "wrong_near_calls": 0,
+      "decoded_ip_wraps": 0,
+      "wrong_ip_wraps": 0
+    },
+    "forced": {
+      "branches": 1,
+      "decoded": 1,
+      "missing_decode": 0,
+      "missing_decode_sources": [],
+      "correct_flow_target": 1,
+      "wrong_flow_target": 0,
+      "correct_flow_reference": 1,
+      "wrong_flow_reference": 0,
+      "wrong_flow_by_segment": {},
+      "wrong_flow_by_mnemonic": {},
+      "near_calls": 1,
+      "decoded_near_calls": 1,
+      "wrong_near_calls": 0,
+      "decoded_ip_wraps": 0,
+      "wrong_ip_wraps": 0
+    }
+  },
+  "required_branch_cases": {
+    "0020:0010": {
+      "auto": {
+        "listing_source": "0020:0010",
+        "ghidra_source": "2000:0010",
+        "expected_listing": "0020:0016",
+        "expected_ghidra": "2000:0016",
+        "decoded": "true",
+        "instruction": "CALL 0x2000:0016",
+        "source_cs": "2000",
+        "target_cs": "2000",
+        "source_block": "CODE_2",
+        "target_block": "CODE_2",
+        "flows": "2000:0016",
+        "flow_linear": "00020016",
+        "flow_target_match": "true",
+        "flow_references": "2000:0016",
+        "reference_linear": "00020016",
+        "reference_target_match": "true",
+        "function_at_expected": "synthetic_0020_0016",
+        "functions_at_flows": "2000:0016=synthetic_0020_0016",
+        "containing_function": "synthetic_0020_0010",
+        "ip_wrap": "0"
+      },
+      "forced": {
+        "listing_source": "0020:0010",
+        "ghidra_source": "2000:0010",
+        "expected_listing": "0020:0016",
+        "expected_ghidra": "2000:0016",
+        "decoded": "true",
+        "instruction": "CALL 0x2000:0016",
+        "source_cs": "2000",
+        "target_cs": "2000",
+        "source_block": "CODE_2",
+        "target_block": "CODE_2",
+        "flows": "2000:0016",
+        "flow_linear": "00020016",
+        "flow_target_match": "true",
+        "flow_references": "2000:0016",
+        "reference_linear": "00020016",
+        "reference_target_match": "true",
+        "function_at_expected": "synthetic_0020_0016",
+        "functions_at_flows": "2000:0016=synthetic_0020_0016",
+        "containing_function": "synthetic_0020_0010",
+        "ip_wrap": "0"
+      }
+    }
+  },
+  "routines": {
+    "total": 4,
+    "auto_function_entries": 4,
+    "forced_function_entries": 4,
+    "required_entries": {
+      "0010:0000": {
+        "auto": {
+          "listing": "0010:0000",
+          "ghidra": "1000:0000",
+          "block": "CODE_1",
+          "decoded": "true",
+          "function_at_entry": "synthetic_0010_0000",
+          "containing_function": "synthetic_0010_0000",
+          "cs": "1000",
+          "reference_count": "2",
+          "reference_sources": "Entry Point:EXTERNAL,0000:0000:UNCONDITIONAL_CALL"
+        },
+        "forced": {
+          "listing": "0010:0000",
+          "ghidra": "1000:0000",
+          "block": "CODE_1",
+          "decoded": "true",
+          "function_at_entry": "synthetic_0010_0000",
+          "containing_function": "synthetic_0010_0000",
+          "cs": "1000",
+          "reference_count": "2",
+          "reference_sources": "Entry Point:EXTERNAL,0000:0000:UNCONDITIONAL_CALL"
+        }
+      },
+      "0020:0000": {
+        "auto": {
+          "listing": "0020:0000",
+          "ghidra": "2000:0000",
+          "block": "CODE_2",
+          "decoded": "true",
+          "function_at_entry": "synthetic_0020_0000",
+          "containing_function": "synthetic_0020_0000",
+          "cs": "2000",
+          "reference_count": "1",
+          "reference_sources": "0000:0005:UNCONDITIONAL_CALL"
+        },
+        "forced": {
+          "listing": "0020:0000",
+          "ghidra": "2000:0000",
+          "block": "CODE_2",
+          "decoded": "true",
+          "function_at_entry": "synthetic_0020_0000",
+          "containing_function": "synthetic_0020_0000",
+          "cs": "2000",
+          "reference_count": "1",
+          "reference_sources": "0000:0005:UNCONDITIONAL_CALL"
+        }
+      },
+      "0020:0010": {
+        "auto": {
+          "listing": "0020:0010",
+          "ghidra": "2000:0010",
+          "block": "CODE_2",
+          "decoded": "true",
+          "function_at_entry": "synthetic_0020_0010",
+          "containing_function": "synthetic_0020_0010",
+          "cs": "2000",
+          "reference_count": "1",
+          "reference_sources": "2000:0006:UNCONDITIONAL_CALL"
+        },
+        "forced": {
+          "listing": "0020:0010",
+          "ghidra": "2000:0010",
+          "block": "CODE_2",
+          "decoded": "true",
+          "function_at_entry": "synthetic_0020_0010",
+          "containing_function": "synthetic_0020_0010",
+          "cs": "2000",
+          "reference_count": "1",
+          "reference_sources": "2000:0006:UNCONDITIONAL_CALL"
+        }
+      },
+      "0020:0016": {
+        "auto": {
+          "listing": "0020:0016",
+          "ghidra": "2000:0016",
+          "block": "CODE_2",
+          "decoded": "true",
+          "function_at_entry": "synthetic_0020_0016",
+          "containing_function": "synthetic_0020_0016",
+          "cs": "2000",
+          "reference_count": "1",
+          "reference_sources": "2000:0010:UNCONDITIONAL_CALL"
+        },
+        "forced": {
+          "listing": "0020:0016",
+          "ghidra": "2000:0016",
+          "block": "CODE_2",
+          "decoded": "true",
+          "function_at_entry": "synthetic_0020_0016",
+          "containing_function": "synthetic_0020_0016",
+          "cs": "2000",
+          "reference_count": "1",
+          "reference_sources": "2000:0010:UNCONDITIONAL_CALL"
+        }
+      }
+    }
+  },
+  "goalsetup_log_lines": [],
+  "private_raw_sha256": {
+    "branches-auto.tsv": "1a92c4ba61bf9da5458f47739627af118d89622aef5286442539fea186bee3e3",
+    "branches-forced.tsv": "1a92c4ba61bf9da5458f47739627af118d89622aef5286442539fea186bee3e3",
+    "load-blocks.tsv": "717c422b2683599db1300b46af274189d39da9f46bf5f410e729e6af34bcc85a",
+    "load-probes.tsv": "b00f6568d0603f37328e600f539b19f7f816fd2af6c58312515f5d27beac1cb4",
+    "load-summary.tsv": "8549e4fcd30db4d1ea962a96757cc6cfe3efdf28b1c908134d460dcc029c9a4b",
+    "routines-auto.tsv": "8e55ca48765d637be41c5a3f49453a564e67b1b8075286fa0e0438e26e9dd9ad",
+    "routines-forced.tsv": "8e55ca48765d637be41c5a3f49453a564e67b1b8075286fa0e0438e26e9dd9ad",
+    "segmap.tsv": "0cfc27abd2ff4929cdabe44da81ff4bf3fb4797e949b585256dbf92e2abb6e62",
+    "ghidra.log": "2645749322e9d5b64d8678824d9aabb49075f12ecafdc431cb3bcaa3b6fe0ca7"
+  }
+}

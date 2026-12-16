@@ -1,0 +1,4 @@
+opcode	mnemonic	segment	offset	length	displacement	target	ip_wrap
+E8FD00	call	0800	0100	3	253	0200	0
+E8007F	call	0800	1000	3	32512	8F03	0
+E82000	call	0800	FFF0	3	32	0013	1

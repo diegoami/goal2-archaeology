@@ -1,0 +1,14 @@
+{
+  "fixtures": [
+    {
+      "name": "relative-branches",
+      "sha256": "303270ccb55b008762bb652d5213bf4ffe4bd40e1b87e6349ad967962802d651",
+      "bytes": 98384
+    },
+    {
+      "name": "segment-start",
+      "sha256": "9420af187b2d5132718be0913e383db478a7b357ce218cb408948da4241543c6",
+      "bytes": 608
+    }
+  ]
+}
