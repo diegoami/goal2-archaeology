@@ -24,3 +24,21 @@ Copied from the task's contract when the experiment is created. After the first 
   (T341's whole script on the manager-menu state against the match's regions), `contexts` (the decider match through
   pre_match, half_time, pause, substitution and both extra_time menus with a rename at each, and the same match without
   them, both backends). Each run writes a new `out/T145/<name>-<run>.json`, never over an existing file.
+
+## Records (append-only)
+
+- `out/T145/reference-r0001.json`: T341's whole script (PREPARE 1771:52CC, 1771:4859 with the typed text and Enter at 214B:112B,
+  EXIT 1771:5532) on the manager-menu state E006-r0001, the editor alone on the same state, the match's F2 on the entry state
+  and the derived rule, for the ten texts of `tests/test_player_rename_t145.TEXTS`: all four equal for every text.
+- `out/T145/bytes-r0001.json`, `bytes-r0002.json`: the first two revisions of `rename.py bytes`. r0001 compared the byte counts of the
+  decision-to-rename difference across the backends, which differ by a byte of stack residue (T80: no raw cross-backend identity);
+  r0002 still compared screen-cell counts, which differ by a few cells. Kept as they are; r0003/r0004 compare what is claimed.
+- `out/T145/bytes-r0003.json`, `bytes-r0004.json`: the changed bytes of a rename visit against a visit that renames nothing
+  (`noop_visit_to_rename`) and against the decision before it (`held_to_rename`), by class, for six cases, on the sealed port and on
+  the original under Unicorn: identical per class for the first; the same classes for the others; unclassified bytes none.
+  r0004 adds the regions (r0003 dropped them from the file).
+- `out/T145/contexts-r0001.json`: the decider match (kind 8, seed 5, substitution_control) through pre_match, half_time, pause,
+  substitution and both extra_time menus with a rename at each, and without; sealed port and original under Unicorn; a saved
+  match replayed at each visit (the port at five, the original at six): every comparison true; the digests of the events and draws.
+- Inputs' hashes are in each record (`inputs`): the entry state `f8b22081eeb072e5-e006-1337-r0004.sav`, the tables' sha256, and
+  for `reference` the manager-menu state's own sha256.
