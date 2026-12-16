@@ -1,0 +1,1508 @@
+{
+ "cases": [
+  {
+   "domain": "xi",
+   "held_to_noop_visit_same_classes": true,
+   "held_to_rename_same_classes": true,
+   "noop_visit_to_rename_equal": true,
+   "original_under_unicorn": {
+    "domain": "xi",
+    "held": {
+     "BP": 16016,
+     "DS": 186944,
+     "SP": 15994,
+     "SS": 231248
+    },
+    "held_to_noop_visit": {
+     "changed_bytes_by_class": {
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3209,
+      "held menu frame, BP-2": 1,
+      "stack below the held SP (the editor's frames)": 452,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "text page (DS:A96A far pointer, 25 rows)": 3209
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "held_to_rename": {
+     "changed_bytes_by_class": {
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3207,
+      "held menu frame, BP-2": 1,
+      "initial of the player": 1,
+      "stack below the held SP (the editor's frames)": 526,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "surname record of the player": 6,
+      "text page (DS:A96A far pointer, 25 rows)": 3207
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "noop_visit_to_rename": {
+     "changed_bytes_by_class": {
+      "back buffer (DS:A96E far pointer, 25 rows)": 22,
+      "held menu frame, BP-2": 1,
+      "initial of the player": 1,
+      "stack below the held SP (the editor's frames)": 76,
+      "surname record of the player": 6,
+      "text page (DS:A96A far pointer, 25 rows)": 22
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "regions": [
+     "51",
+     "054a6f6e6573696368656c",
+     "01"
+    ],
+    "text": "q jones",
+    "word": 121
+   },
+   "port": {
+    "domain": "xi",
+    "held": {
+     "BP": 16016,
+     "DS": 186944,
+     "SP": 15994,
+     "SS": 231248
+    },
+    "held_to_noop_visit": {
+     "changed_bytes_by_class": {
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3209,
+      "held menu frame, BP-2": 1,
+      "stack below the held SP (the editor's frames)": 453,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "text page (DS:A96A far pointer, 25 rows)": 3209
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "held_to_rename": {
+     "changed_bytes_by_class": {
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3207,
+      "held menu frame, BP-2": 1,
+      "initial of the player": 1,
+      "stack below the held SP (the editor's frames)": 527,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "surname record of the player": 6,
+      "text page (DS:A96A far pointer, 25 rows)": 3207
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "noop_visit_to_rename": {
+     "changed_bytes_by_class": {
+      "back buffer (DS:A96E far pointer, 25 rows)": 22,
+      "held menu frame, BP-2": 1,
+      "initial of the player": 1,
+      "stack below the held SP (the editor's frames)": 76,
+      "surname record of the player": 6,
+      "text page (DS:A96A far pointer, 25 rows)": 22
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "reference_changes": {
+     "changed_bytes_by_class": {
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "initial of the player": 1,
+      "surname record of the player": 6,
+      "text page (DS:A96A far pointer, 25 rows)": 147
+     },
+     "unclassified_count": 490,
+     "unclassified_spans": [
+      [
+       "0x3affa",
+       "0x3affe"
+      ],
+      [
+       "0x3b000",
+       "0x3b004"
+      ],
+      [
+       "0x3b006",
+       "0x3b00d"
+      ],
+      [
+       "0x3b0fc",
+       "0x3b104"
+      ],
+      [
+       "0x3b106",
+       "0x3b106"
+      ],
+      [
+       "0x3b108",
+       "0x3b10d"
+      ],
+      [
+       "0x3b10f",
+       "0x3b11c"
+      ],
+      [
+       "0x3b202",
+       "0x3b208"
+      ],
+      [
+       "0x3b20a",
+       "0x3b20a"
+      ],
+      [
+       "0x3b20e",
+       "0x3b21a"
+      ],
+      [
+       "0x3b21c",
+       "0x3b21c"
+      ],
+      [
+       "0x3b21e",
+       "0x3b22e"
+      ],
+      [
+       "0x3b2cc",
+       "0x3b2d1"
+      ],
+      [
+       "0x3b2f0",
+       "0x3b2f8"
+      ],
+      [
+       "0x3b2fa",
+       "0x3b301"
+      ],
+      [
+       "0x3b303",
+       "0x3b306"
+      ],
+      [
+       "0x3b308",
+       "0x3b327"
+      ],
+      [
+       "0x3b329",
+       "0x3b32b"
+      ],
+      [
+       "0x3b41e",
+       "0x3b422"
+      ],
+      [
+       "0x3b424",
+       "0x3b428"
+      ],
+      [
+       "0x3b42a",
+       "0x3b526"
+      ],
+      [
+       "0x3b528",
+       "0x3b540"
+      ],
+      [
+       "0x3b62a",
+       "0x3b62a"
+      ],
+      [
+       "0x3b62c",
+       "0x3b62c"
+      ],
+      [
+       "0x3b62e",
+       "0x3b636"
+      ],
+      [
+       "0x3b638",
+       "0x3b63f"
+      ],
+      [
+       "0x3b641",
+       "0x3b64d"
+      ],
+      [
+       "0x3b741",
+       "0x3b74f"
+      ],
+      [
+       "0x3b751",
+       "0x3b754"
+      ],
+      [
+       "0x3b756",
+       "0x3b756"
+      ],
+      [
+       "0x3b758",
+       "0x3b758"
+      ]
+     ]
+    },
+    "regions": [
+     "51",
+     "054a6f6e6573696368656c",
+     "01"
+    ],
+    "text": "q jones",
+    "word": 121
+   },
+   "seconds": 3.1,
+   "text": "q jones"
+  },
+  {
+   "domain": "xi",
+   "held_to_noop_visit_same_classes": true,
+   "held_to_rename_same_classes": true,
+   "noop_visit_to_rename_equal": true,
+   "original_under_unicorn": {
+    "domain": "xi",
+    "held": {
+     "BP": 16016,
+     "DS": 186944,
+     "SP": 15994,
+     "SS": 231248
+    },
+    "held_to_noop_visit": {
+     "changed_bytes_by_class": {
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3209,
+      "held menu frame, BP-2": 1,
+      "stack below the held SP (the editor's frames)": 452,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "text page (DS:A96A far pointer, 25 rows)": 3209
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "held_to_rename": {
+     "changed_bytes_by_class": {
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3207,
+      "held menu frame, BP-2": 1,
+      "initial of the player": 1,
+      "stack below the held SP (the editor's frames)": 526,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "surname record of the player": 6,
+      "text page (DS:A96A far pointer, 25 rows)": 3207
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "noop_visit_to_rename": {
+     "changed_bytes_by_class": {
+      "back buffer (DS:A96E far pointer, 25 rows)": 22,
+      "held menu frame, BP-2": 1,
+      "initial of the player": 1,
+      "stack below the held SP (the editor's frames)": 76,
+      "surname record of the player": 6,
+      "text page (DS:A96A far pointer, 25 rows)": 22
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "regions": [
+     "58",
+     "055a6f72726f696368656c",
+     "01"
+    ],
+    "text": "X Zorro",
+    "word": 121
+   },
+   "port": {
+    "domain": "xi",
+    "held": {
+     "BP": 16016,
+     "DS": 186944,
+     "SP": 15994,
+     "SS": 231248
+    },
+    "held_to_noop_visit": {
+     "changed_bytes_by_class": {
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3209,
+      "held menu frame, BP-2": 1,
+      "stack below the held SP (the editor's frames)": 453,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "text page (DS:A96A far pointer, 25 rows)": 3209
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "held_to_rename": {
+     "changed_bytes_by_class": {
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3207,
+      "held menu frame, BP-2": 1,
+      "initial of the player": 1,
+      "stack below the held SP (the editor's frames)": 527,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "surname record of the player": 6,
+      "text page (DS:A96A far pointer, 25 rows)": 3207
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "noop_visit_to_rename": {
+     "changed_bytes_by_class": {
+      "back buffer (DS:A96E far pointer, 25 rows)": 22,
+      "held menu frame, BP-2": 1,
+      "initial of the player": 1,
+      "stack below the held SP (the editor's frames)": 76,
+      "surname record of the player": 6,
+      "text page (DS:A96A far pointer, 25 rows)": 22
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "reference_changes": {
+     "changed_bytes_by_class": {
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "initial of the player": 1,
+      "surname record of the player": 6,
+      "text page (DS:A96A far pointer, 25 rows)": 147
+     },
+     "unclassified_count": 490,
+     "unclassified_spans": [
+      [
+       "0x3affa",
+       "0x3affe"
+      ],
+      [
+       "0x3b000",
+       "0x3b004"
+      ],
+      [
+       "0x3b006",
+       "0x3b00d"
+      ],
+      [
+       "0x3b0fc",
+       "0x3b104"
+      ],
+      [
+       "0x3b106",
+       "0x3b106"
+      ],
+      [
+       "0x3b108",
+       "0x3b10d"
+      ],
+      [
+       "0x3b10f",
+       "0x3b11c"
+      ],
+      [
+       "0x3b202",
+       "0x3b208"
+      ],
+      [
+       "0x3b20a",
+       "0x3b20a"
+      ],
+      [
+       "0x3b20e",
+       "0x3b21a"
+      ],
+      [
+       "0x3b21c",
+       "0x3b21c"
+      ],
+      [
+       "0x3b21e",
+       "0x3b22e"
+      ],
+      [
+       "0x3b2cc",
+       "0x3b2d1"
+      ],
+      [
+       "0x3b2f0",
+       "0x3b2f8"
+      ],
+      [
+       "0x3b2fa",
+       "0x3b301"
+      ],
+      [
+       "0x3b303",
+       "0x3b306"
+      ],
+      [
+       "0x3b308",
+       "0x3b327"
+      ],
+      [
+       "0x3b329",
+       "0x3b32b"
+      ],
+      [
+       "0x3b41e",
+       "0x3b422"
+      ],
+      [
+       "0x3b424",
+       "0x3b428"
+      ],
+      [
+       "0x3b42a",
+       "0x3b526"
+      ],
+      [
+       "0x3b528",
+       "0x3b540"
+      ],
+      [
+       "0x3b62a",
+       "0x3b62a"
+      ],
+      [
+       "0x3b62c",
+       "0x3b62c"
+      ],
+      [
+       "0x3b62e",
+       "0x3b636"
+      ],
+      [
+       "0x3b638",
+       "0x3b63f"
+      ],
+      [
+       "0x3b641",
+       "0x3b64d"
+      ],
+      [
+       "0x3b741",
+       "0x3b74f"
+      ],
+      [
+       "0x3b751",
+       "0x3b754"
+      ],
+      [
+       "0x3b756",
+       "0x3b756"
+      ],
+      [
+       "0x3b758",
+       "0x3b758"
+      ]
+     ]
+    },
+    "regions": [
+     "58",
+     "055a6f72726f696368656c",
+     "01"
+    ],
+    "text": "X Zorro",
+    "word": 121
+   },
+   "seconds": 2.9,
+   "text": "X Zorro"
+  },
+  {
+   "domain": "bench",
+   "held_to_noop_visit_same_classes": true,
+   "held_to_rename_same_classes": true,
+   "noop_visit_to_rename_equal": true,
+   "original_under_unicorn": {
+    "domain": "bench",
+    "held": {
+     "BP": 16016,
+     "DS": 186944,
+     "SP": 15994,
+     "SS": 231248
+    },
+    "held_to_noop_visit": {
+     "changed_bytes_by_class": {
+      "DS:0C1B squad cursor": 1,
+      "DS:A976/A977 key and last key": 2,
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3224,
+      "held menu frame, BP-2": 1,
+      "stack below the held SP (the editor's frames)": 502,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "text page (DS:A96A far pointer, 25 rows)": 3224
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "held_to_rename": {
+     "changed_bytes_by_class": {
+      "DS:0C1B squad cursor": 1,
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3224,
+      "held menu frame, BP-2": 1,
+      "initial of the player": 1,
+      "stack below the held SP (the editor's frames)": 533,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "surname record of the player": 3,
+      "text page (DS:A96A far pointer, 25 rows)": 3224
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "noop_visit_to_rename": {
+     "changed_bytes_by_class": {
+      "DS:A976/A977 key and last key": 2,
+      "back buffer (DS:A96E far pointer, 25 rows)": 12,
+      "initial of the player": 1,
+      "stack below the held SP (the editor's frames)": 64,
+      "surname record of the player": 3,
+      "text page (DS:A96A far pointer, 25 rows)": 12
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "regions": [
+     "5a",
+     "022d796f6768656e6e0000",
+     "01"
+    ],
+    "text": "z-y",
+    "word": 132
+   },
+   "port": {
+    "domain": "bench",
+    "held": {
+     "BP": 16016,
+     "DS": 186944,
+     "SP": 15994,
+     "SS": 231248
+    },
+    "held_to_noop_visit": {
+     "changed_bytes_by_class": {
+      "DS:0C1B squad cursor": 1,
+      "DS:A976/A977 key and last key": 2,
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3208,
+      "held menu frame, BP-2": 1,
+      "stack below the held SP (the editor's frames)": 502,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "text page (DS:A96A far pointer, 25 rows)": 3208
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "held_to_rename": {
+     "changed_bytes_by_class": {
+      "DS:0C1B squad cursor": 1,
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3208,
+      "held menu frame, BP-2": 1,
+      "initial of the player": 1,
+      "stack below the held SP (the editor's frames)": 533,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "surname record of the player": 3,
+      "text page (DS:A96A far pointer, 25 rows)": 3208
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "noop_visit_to_rename": {
+     "changed_bytes_by_class": {
+      "DS:A976/A977 key and last key": 2,
+      "back buffer (DS:A96E far pointer, 25 rows)": 12,
+      "initial of the player": 1,
+      "stack below the held SP (the editor's frames)": 64,
+      "surname record of the player": 3,
+      "text page (DS:A96A far pointer, 25 rows)": 12
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "reference_changes": {
+     "changed_bytes_by_class": {
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "initial of the player": 1,
+      "surname record of the player": 3,
+      "text page (DS:A96A far pointer, 25 rows)": 147
+     },
+     "unclassified_count": 469,
+     "unclassified_spans": [
+      [
+       "0x3affa",
+       "0x3affe"
+      ],
+      [
+       "0x3b000",
+       "0x3b004"
+      ],
+      [
+       "0x3b006",
+       "0x3b00d"
+      ],
+      [
+       "0x3b0fc",
+       "0x3b104"
+      ],
+      [
+       "0x3b106",
+       "0x3b106"
+      ],
+      [
+       "0x3b108",
+       "0x3b10d"
+      ],
+      [
+       "0x3b10f",
+       "0x3b11b"
+      ],
+      [
+       "0x3b202",
+       "0x3b208"
+      ],
+      [
+       "0x3b20a",
+       "0x3b20a"
+      ],
+      [
+       "0x3b20e",
+       "0x3b21a"
+      ],
+      [
+       "0x3b21c",
+       "0x3b21c"
+      ],
+      [
+       "0x3b21e",
+       "0x3b229"
+      ],
+      [
+       "0x3b2cc",
+       "0x3b2d1"
+      ],
+      [
+       "0x3b2f0",
+       "0x3b2f8"
+      ],
+      [
+       "0x3b2fa",
+       "0x3b301"
+      ],
+      [
+       "0x3b303",
+       "0x3b306"
+      ],
+      [
+       "0x3b308",
+       "0x3b327"
+      ],
+      [
+       "0x3b329",
+       "0x3b32b"
+      ],
+      [
+       "0x3b41e",
+       "0x3b422"
+      ],
+      [
+       "0x3b424",
+       "0x3b428"
+      ],
+      [
+       "0x3b42a",
+       "0x3b526"
+      ],
+      [
+       "0x3b528",
+       "0x3b53b"
+      ],
+      [
+       "0x3b62a",
+       "0x3b62a"
+      ],
+      [
+       "0x3b62c",
+       "0x3b62c"
+      ],
+      [
+       "0x3b62e",
+       "0x3b636"
+      ],
+      [
+       "0x3b638",
+       "0x3b63f"
+      ],
+      [
+       "0x3b641",
+       "0x3b648"
+      ],
+      [
+       "0x3b741",
+       "0x3b748"
+      ],
+      [
+       "0x3b74e",
+       "0x3b74f"
+      ],
+      [
+       "0x3b751",
+       "0x3b754"
+      ],
+      [
+       "0x3b756",
+       "0x3b756"
+      ],
+      [
+       "0x3b758",
+       "0x3b758"
+      ]
+     ]
+    },
+    "regions": [
+     "5a",
+     "022d796f6768656e6e0000",
+     "01"
+    ],
+    "text": "z-y",
+    "word": 132
+   },
+   "seconds": 3.1,
+   "text": "z-y"
+  },
+  {
+   "domain": "pool",
+   "held_to_noop_visit_same_classes": true,
+   "held_to_rename_same_classes": true,
+   "noop_visit_to_rename_equal": true,
+   "original_under_unicorn": {
+    "domain": "pool",
+    "held": {
+     "BP": 16016,
+     "DS": 186944,
+     "SP": 15994,
+     "SS": 231248
+    },
+    "held_to_noop_visit": {
+     "changed_bytes_by_class": {
+      "DS:A976/A977 key and last key": 2,
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3209,
+      "held menu frame, BP-2": 1,
+      "stack below the held SP (the editor's frames)": 688,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "text page (DS:A96A far pointer, 25 rows)": 3209
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "held_to_rename": {
+     "changed_bytes_by_class": {
+      "DS:A976/A977 key and last key": 2,
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3209,
+      "held menu frame, BP-2": 1,
+      "initial of the player": 1,
+      "stack below the held SP (the editor's frames)": 758,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "surname record of the player": 4,
+      "text page (DS:A96A far pointer, 25 rows)": 3209
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "noop_visit_to_rename": {
+     "changed_bytes_by_class": {
+      "initial of the player": 1,
+      "stack below the held SP (the editor's frames)": 70,
+      "surname record of the player": 4
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "regions": [
+     "50",
+     "03456c65686572676f6f64",
+     "01"
+    ],
+    "text": "Pele",
+    "word": 2564
+   },
+   "port": {
+    "domain": "pool",
+    "held": {
+     "BP": 16016,
+     "DS": 186944,
+     "SP": 15994,
+     "SS": 231248
+    },
+    "held_to_noop_visit": {
+     "changed_bytes_by_class": {
+      "DS:A976/A977 key and last key": 2,
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3209,
+      "held menu frame, BP-2": 1,
+      "stack below the held SP (the editor's frames)": 689,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "text page (DS:A96A far pointer, 25 rows)": 3209
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "held_to_rename": {
+     "changed_bytes_by_class": {
+      "DS:A976/A977 key and last key": 2,
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3209,
+      "held menu frame, BP-2": 1,
+      "initial of the player": 1,
+      "stack below the held SP (the editor's frames)": 759,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "surname record of the player": 4,
+      "text page (DS:A96A far pointer, 25 rows)": 3209
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "noop_visit_to_rename": {
+     "changed_bytes_by_class": {
+      "initial of the player": 1,
+      "stack below the held SP (the editor's frames)": 70,
+      "surname record of the player": 4
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "reference_changes": {
+     "changed_bytes_by_class": {
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "initial of the player": 1,
+      "surname record of the player": 4,
+      "text page (DS:A96A far pointer, 25 rows)": 147
+     },
+     "unclassified_count": 491,
+     "unclassified_spans": [
+      [
+       "0x3affa",
+       "0x3affe"
+      ],
+      [
+       "0x3b000",
+       "0x3b004"
+      ],
+      [
+       "0x3b006",
+       "0x3b00d"
+      ],
+      [
+       "0x3b0fc",
+       "0x3b104"
+      ],
+      [
+       "0x3b106",
+       "0x3b106"
+      ],
+      [
+       "0x3b108",
+       "0x3b10d"
+      ],
+      [
+       "0x3b10f",
+       "0x3b11c"
+      ],
+      [
+       "0x3b202",
+       "0x3b208"
+      ],
+      [
+       "0x3b20a",
+       "0x3b20a"
+      ],
+      [
+       "0x3b20e",
+       "0x3b21a"
+      ],
+      [
+       "0x3b21c",
+       "0x3b21c"
+      ],
+      [
+       "0x3b21e",
+       "0x3b22e"
+      ],
+      [
+       "0x3b2cc",
+       "0x3b2d1"
+      ],
+      [
+       "0x3b2f0",
+       "0x3b2f8"
+      ],
+      [
+       "0x3b2fa",
+       "0x3b301"
+      ],
+      [
+       "0x3b303",
+       "0x3b306"
+      ],
+      [
+       "0x3b308",
+       "0x3b327"
+      ],
+      [
+       "0x3b329",
+       "0x3b32b"
+      ],
+      [
+       "0x3b41e",
+       "0x3b422"
+      ],
+      [
+       "0x3b424",
+       "0x3b428"
+      ],
+      [
+       "0x3b42a",
+       "0x3b526"
+      ],
+      [
+       "0x3b528",
+       "0x3b540"
+      ],
+      [
+       "0x3b62a",
+       "0x3b62a"
+      ],
+      [
+       "0x3b62c",
+       "0x3b62c"
+      ],
+      [
+       "0x3b62e",
+       "0x3b636"
+      ],
+      [
+       "0x3b638",
+       "0x3b63f"
+      ],
+      [
+       "0x3b641",
+       "0x3b64d"
+      ],
+      [
+       "0x3b741",
+       "0x3b74f"
+      ],
+      [
+       "0x3b751",
+       "0x3b754"
+      ],
+      [
+       "0x3b756",
+       "0x3b756"
+      ],
+      [
+       "0x3b758",
+       "0x3b759"
+      ]
+     ]
+    },
+    "regions": [
+     "50",
+     "03456c65686572676f6f64",
+     "01"
+    ],
+    "text": "Pele",
+    "word": 2564
+   },
+   "seconds": 2.6,
+   "text": "Pele"
+  },
+  {
+   "domain": "keeper_bench",
+   "held_to_noop_visit_same_classes": true,
+   "held_to_rename_same_classes": true,
+   "noop_visit_to_rename_equal": true,
+   "original_under_unicorn": {
+    "domain": "keeper_bench",
+    "held": {
+     "BP": 16016,
+     "DS": 186944,
+     "SP": 15994,
+     "SS": 231248
+    },
+    "held_to_noop_visit": {
+     "changed_bytes_by_class": {
+      "DS:0C1B squad cursor": 1,
+      "DS:A976/A977 key and last key": 2,
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3274,
+      "held menu frame, BP-2": 1,
+      "stack below the held SP (the editor's frames)": 518,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "text page (DS:A96A far pointer, 25 rows)": 3274
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "held_to_rename": {
+     "changed_bytes_by_class": {
+      "DS:0C1B squad cursor": 1,
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3274,
+      "held menu frame, BP-2": 1,
+      "initial of the player": 1,
+      "stack below the held SP (the editor's frames)": 583,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "surname record of the player": 10,
+      "text page (DS:A96A far pointer, 25 rows)": 3274
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "noop_visit_to_rename": {
+     "changed_bytes_by_class": {
+      "DS:A976/A977 key and last key": 2,
+      "back buffer (DS:A96E far pointer, 25 rows)": 22,
+      "initial of the player": 1,
+      "stack below the held SP (the editor's frames)": 284,
+      "surname record of the player": 10,
+      "text page (DS:A96A far pointer, 25 rows)": 22
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "regions": [
+     "58",
+     "0a4162636465666768696a",
+     "01"
+    ],
+    "text": "XAbcdefghijk",
+    "word": 140
+   },
+   "port": {
+    "domain": "keeper_bench",
+    "held": {
+     "BP": 16016,
+     "DS": 186944,
+     "SP": 15994,
+     "SS": 231248
+    },
+    "held_to_noop_visit": {
+     "changed_bytes_by_class": {
+      "DS:0C1B squad cursor": 1,
+      "DS:A976/A977 key and last key": 2,
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3215,
+      "held menu frame, BP-2": 1,
+      "stack below the held SP (the editor's frames)": 517,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "text page (DS:A96A far pointer, 25 rows)": 3215
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "held_to_rename": {
+     "changed_bytes_by_class": {
+      "DS:0C1B squad cursor": 1,
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3215,
+      "held menu frame, BP-2": 1,
+      "initial of the player": 1,
+      "stack below the held SP (the editor's frames)": 582,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "surname record of the player": 10,
+      "text page (DS:A96A far pointer, 25 rows)": 3215
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "noop_visit_to_rename": {
+     "changed_bytes_by_class": {
+      "DS:A976/A977 key and last key": 2,
+      "back buffer (DS:A96E far pointer, 25 rows)": 22,
+      "initial of the player": 1,
+      "stack below the held SP (the editor's frames)": 284,
+      "surname record of the player": 10,
+      "text page (DS:A96A far pointer, 25 rows)": 22
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "reference_changes": {
+     "changed_bytes_by_class": {
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "initial of the player": 1,
+      "surname record of the player": 10,
+      "text page (DS:A96A far pointer, 25 rows)": 147
+     },
+     "unclassified_count": 490,
+     "unclassified_spans": [
+      [
+       "0x3affa",
+       "0x3affe"
+      ],
+      [
+       "0x3b000",
+       "0x3b004"
+      ],
+      [
+       "0x3b006",
+       "0x3b00d"
+      ],
+      [
+       "0x3b0fc",
+       "0x3b104"
+      ],
+      [
+       "0x3b106",
+       "0x3b106"
+      ],
+      [
+       "0x3b108",
+       "0x3b10d"
+      ],
+      [
+       "0x3b10f",
+       "0x3b11c"
+      ],
+      [
+       "0x3b202",
+       "0x3b208"
+      ],
+      [
+       "0x3b20a",
+       "0x3b20a"
+      ],
+      [
+       "0x3b20e",
+       "0x3b21a"
+      ],
+      [
+       "0x3b21c",
+       "0x3b21c"
+      ],
+      [
+       "0x3b21e",
+       "0x3b22e"
+      ],
+      [
+       "0x3b2cc",
+       "0x3b2d1"
+      ],
+      [
+       "0x3b2f0",
+       "0x3b2f8"
+      ],
+      [
+       "0x3b2fa",
+       "0x3b301"
+      ],
+      [
+       "0x3b303",
+       "0x3b306"
+      ],
+      [
+       "0x3b308",
+       "0x3b327"
+      ],
+      [
+       "0x3b329",
+       "0x3b32b"
+      ],
+      [
+       "0x3b41e",
+       "0x3b422"
+      ],
+      [
+       "0x3b424",
+       "0x3b428"
+      ],
+      [
+       "0x3b42a",
+       "0x3b526"
+      ],
+      [
+       "0x3b528",
+       "0x3b540"
+      ],
+      [
+       "0x3b62a",
+       "0x3b62a"
+      ],
+      [
+       "0x3b62c",
+       "0x3b62c"
+      ],
+      [
+       "0x3b62e",
+       "0x3b636"
+      ],
+      [
+       "0x3b638",
+       "0x3b63f"
+      ],
+      [
+       "0x3b641",
+       "0x3b64d"
+      ],
+      [
+       "0x3b741",
+       "0x3b74f"
+      ],
+      [
+       "0x3b751",
+       "0x3b754"
+      ],
+      [
+       "0x3b756",
+       "0x3b756"
+      ],
+      [
+       "0x3b758",
+       "0x3b758"
+      ]
+     ]
+    },
+    "regions": [
+     "58",
+     "0a4162636465666768696a",
+     "01"
+    ],
+    "text": "XAbcdefghijk",
+    "word": 140
+   },
+   "seconds": 3.6,
+   "text": "XAbcdefghijk"
+  },
+  {
+   "domain": "xi",
+   "held_to_noop_visit_same_classes": true,
+   "held_to_rename_same_classes": true,
+   "noop_visit_to_rename_equal": true,
+   "original_under_unicorn": {
+    "domain": "xi",
+    "held": {
+     "BP": 16016,
+     "DS": 186944,
+     "SP": 15994,
+     "SS": 231248
+    },
+    "held_to_noop_visit": {
+     "changed_bytes_by_class": {
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3209,
+      "held menu frame, BP-2": 1,
+      "stack below the held SP (the editor's frames)": 452,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "text page (DS:A96A far pointer, 25 rows)": 3209
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "held_to_rename": {
+     "changed_bytes_by_class": {
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3209,
+      "held menu frame, BP-2": 1,
+      "stack below the held SP (the editor's frames)": 525,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "text page (DS:A96A far pointer, 25 rows)": 3209
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "noop_visit_to_rename": {
+     "changed_bytes_by_class": {
+      "held menu frame, BP-2": 1,
+      "stack below the held SP (the editor's frames)": 73
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "regions": [
+     "50",
+     "0a5363686d65696368656c",
+     "01"
+    ],
+    "text": "P Schmeichel",
+    "word": 121
+   },
+   "port": {
+    "domain": "xi",
+    "held": {
+     "BP": 16016,
+     "DS": 186944,
+     "SP": 15994,
+     "SS": 231248
+    },
+    "held_to_noop_visit": {
+     "changed_bytes_by_class": {
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3209,
+      "held menu frame, BP-2": 1,
+      "stack below the held SP (the editor's frames)": 453,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "text page (DS:A96A far pointer, 25 rows)": 3209
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "held_to_rename": {
+     "changed_bytes_by_class": {
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "back buffer (DS:A96E far pointer, 25 rows)": 3209,
+      "held menu frame, BP-2": 1,
+      "stack below the held SP (the editor's frames)": 526,
+      "stack from the held SP up 0x40 (the visit moved the hold point from the team menu to SELECT TEAM)": 36,
+      "text page (DS:A96A far pointer, 25 rows)": 3209
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "noop_visit_to_rename": {
+     "changed_bytes_by_class": {
+      "held menu frame, BP-2": 1,
+      "stack below the held SP (the editor's frames)": 73
+     },
+     "unclassified_count": 0,
+     "unclassified_spans": []
+    },
+    "reference_changes": {
+     "changed_bytes_by_class": {
+      "DS:AAB2 crt_text_attr (display state)": 1,
+      "text page (DS:A96A far pointer, 25 rows)": 147
+     },
+     "unclassified_count": 481,
+     "unclassified_spans": [
+      [
+       "0x3affa",
+       "0x3affe"
+      ],
+      [
+       "0x3b000",
+       "0x3b004"
+      ],
+      [
+       "0x3b006",
+       "0x3b00d"
+      ],
+      [
+       "0x3b0fc",
+       "0x3b104"
+      ],
+      [
+       "0x3b106",
+       "0x3b106"
+      ],
+      [
+       "0x3b108",
+       "0x3b10d"
+      ],
+      [
+       "0x3b10f",
+       "0x3b11c"
+      ],
+      [
+       "0x3b202",
+       "0x3b208"
+      ],
+      [
+       "0x3b20a",
+       "0x3b20a"
+      ],
+      [
+       "0x3b20e",
+       "0x3b21a"
+      ],
+      [
+       "0x3b21c",
+       "0x3b21c"
+      ],
+      [
+       "0x3b21e",
+       "0x3b22e"
+      ],
+      [
+       "0x3b2cc",
+       "0x3b2d1"
+      ],
+      [
+       "0x3b2f0",
+       "0x3b2f8"
+      ],
+      [
+       "0x3b2fa",
+       "0x3b301"
+      ],
+      [
+       "0x3b303",
+       "0x3b306"
+      ],
+      [
+       "0x3b308",
+       "0x3b327"
+      ],
+      [
+       "0x3b329",
+       "0x3b32b"
+      ],
+      [
+       "0x3b42a",
+       "0x3b526"
+      ],
+      [
+       "0x3b528",
+       "0x3b540"
+      ],
+      [
+       "0x3b62a",
+       "0x3b62a"
+      ],
+      [
+       "0x3b62c",
+       "0x3b62c"
+      ],
+      [
+       "0x3b62e",
+       "0x3b63f"
+      ],
+      [
+       "0x3b641",
+       "0x3b64d"
+      ],
+      [
+       "0x3b741",
+       "0x3b74f"
+      ],
+      [
+       "0x3b751",
+       "0x3b754"
+      ],
+      [
+       "0x3b756",
+       "0x3b756"
+      ],
+      [
+       "0x3b758",
+       "0x3b758"
+      ]
+     ]
+    },
+    "regions": [
+     "50",
+     "0a5363686d65696368656c",
+     "01"
+    ],
+    "text": "P Schmeichel",
+    "word": 121
+   },
+   "seconds": 3.6,
+   "text": "P Schmeichel"
+  }
+ ],
+ "classes": "tests/test_player_rename_t145.py: classes()",
+ "inputs": {
+  "entry_state_sha256": "c2376b657edf3cc2c2e87bfa5aaf8d89822aece4076db7a407c8af28d1eff757",
+  "state_asset": "f8b22081eeb072e5-e006-1337-r0004.sav",
+  "state_asset_sha256": "f8b22081eeb072e5b371a5b36628a745cc359efcfdabf6dc2cdaab4ebc66263c",
+  "tables_sha256": {
+   "code_data": "3325b696a32433cc403673ff5f54b99038af39beef94d4a9ffd63fd7df467a17",
+   "ds": "049efefc6274a87f2e3484b571898fb7ec104aedf8c59e319b8e159b059797f5"
+  }
+ }
+}

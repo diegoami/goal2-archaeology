@@ -290,7 +290,7 @@ for exact scope, prepared keeper control and default compatibility.
 
 | context | when | substitutions | other answers |
 | --- | --- | --- | --- |
-| `half_time` | after the half-time board | made now | tactics, positions, marking, own tactics, quick, speed |
+| `half_time` | after the half-time board | made now | tactics, positions, marking, own tactics, quick, speed; `names` with `edit_only` (T145, below) |
 | `substitution` | at a stoppage after an injury to your player, or after you asked for one | made now; the default is what you asked for | as above |
 | `pause` | when you call `m.pause()` | asked for: the original offers them at its next stoppage | made now |
 | `extra_time` | before each extra-time half (`half` 1 or 2) of a decider level after 90 minutes | made now | as above |

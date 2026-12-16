@@ -4,7 +4,6 @@ The reference is T341's route (goal2 native_player_name.py, read only): the orig
 private PortMachine copy of the state, the typed characters and Enter supplied at the editor's key site 214B:112B.
 Original bytes stay private; the entry state comes from the published E040-r0004 state (tests/test_route_sealed.py).
 """
-import hashlib
 import json
 import sys
 import unittest
@@ -120,41 +119,6 @@ def region_bytes(machine, player):
             bytes(machine.read(machine.DS * 16 + FLAG, 1)))
 
 
-def region_ranges(machine, player):
-    ds = machine.DS * 16
-    return sorted([(machine.far(INITIALS) + player, machine.far(INITIALS) + player + 1),
-                   (machine.far(SURNAMES) + 11 * player, machine.far(SURNAMES) + 11 * player + 11),
-                   (ds + FLAG, ds + FLAG + 1)])
-
-
-def diff_spans(before, after, gap=8):
-    """Changed byte runs of two equal-length memories as [start, end] (inclusive), runs closer than `gap` joined."""
-    spans = []
-    for i in (i for i in range(len(before)) if before[i] != after[i]):
-        if spans and i - spans[-1][1] <= gap:
-            spans[-1][1] = i
-        else:
-            spans.append([i, i])
-    return spans
-
-
-def _outside(spans, ranges):
-    """The changed bytes of `spans`' memory not inside `ranges` (half-open) is computed by the caller on bytes; here the
-    spans clipped to what lies outside every range."""
-    out = []
-    for a, b in spans:
-        cur = a
-        for s, e in sorted(ranges):
-            if e <= cur or s > b:
-                continue
-            if s > cur:
-                out.append([cur, s - 1])
-            cur = max(cur, e)
-        if cur <= b:
-            out.append([cur, b])
-    return out
-
-
 def reference_run(state, tables, player, text, preparation=None):
     """T341's script on a private copy of the state: the original's edit_player_name on a PortMachine, the typed text and
     Enter at the editor's key site. preparation: the squad screen's PREPARE (1771:52CC) and EXIT (1771:5532) around it, for a
@@ -191,35 +155,6 @@ def next_decision(m, events=None):
         if ev.kind == 'decision':
             return ev.data
     raise AssertionError('no decision')
-
-
-def prematch_visit(state, tables, fixture, context, answers, text_player=None):
-    """A fresh Match at its pre_match decision, then each answer (edit_only) in turn: the memory at the decision before,
-    after each answer, and the regions of `text_player` after."""
-    m = entry_match(state, tables, fixture, context)
-    events = []
-    d = next_decision(m, events)
-    memories = [m.m.read(0, MEM_SIZE)]
-    out = dict(decision=d, regions=[], keys=[], events=events, memory=memories)
-    previous = m._key_for
-
-    def key(site):
-        v = previous(site)
-        if v is not None:
-            out['keys'].append([site, v])
-        return v
-    m._key_for = key
-    for answer in answers:
-        answer = answer(d) if callable(answer) else answer
-        m.answer(edit_only=True, **answer)
-        d = next_decision(m, events)
-        memories.append(m.m.read(0, MEM_SIZE))
-        if text_player is not None:
-            out['regions'].append(region_bytes(m.m, text_player(d) if callable(text_player) else text_player))
-    out['final_decision'] = d
-    out['ranges'] = None
-    out['m'] = None
-    return out
 
 
 # -- the synthetic coordinator: validation, contexts, recording, the plans' keys (no original bytes) -----------------------

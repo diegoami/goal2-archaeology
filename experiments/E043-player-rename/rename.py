@@ -50,8 +50,9 @@ def spans(addresses, gap=1):
 def pack(result):
     """A measure_visit result with the unclassified bytes as spans, hex strings."""
     out = {k: v for k, v in result.items() if not isinstance(v, tuple)}
+    out["regions"] = [r.hex() for r in result["regions"]]          # the initial, the 11-byte surname record, DS:0C1A
     for key, value in result.items():
-        if isinstance(value, tuple) and len(value) == 2 and isinstance(value[0], dict):
+        if key != "regions" and isinstance(value, tuple) and len(value) == 2 and isinstance(value[0], dict):
             counts, other = value
             out[key] = {"changed_bytes_by_class": counts, "unclassified_spans": [[hex(a), hex(b)] for a, b in spans(other)],
                         "unclassified_count": len(other)}
