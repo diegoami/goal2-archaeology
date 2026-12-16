@@ -1,0 +1,1132 @@
+{
+ "draws_equal_rename_vs_plain": {
+  "original": true,
+  "port": true
+ },
+ "inputs": {
+  "entry_state_sha256": "c2376b657edf3cc2c2e87bfa5aaf8d89822aece4076db7a407c8af28d1eff757",
+  "state_asset": "f8b22081eeb072e5-e006-1337-r0004.sav",
+  "state_asset_sha256": "f8b22081eeb072e5b371a5b36628a745cc359efcfdabf6dc2cdaab4ebc66263c",
+  "tables_sha256": {
+   "code_data": "3325b696a32433cc403673ff5f54b99038af39beef94d4a9ffd63fd7df467a17",
+   "ds": "049efefc6274a87f2e3484b571898fb7ec104aedf8c59e319b8e159b059797f5"
+  }
+ },
+ "match": {
+  "first": 7,
+  "index": 3,
+  "kind": 8,
+  "second": 27,
+  "seed": 5,
+  "substitution_control": true,
+  "substitutions": 2
+ },
+ "original_plain": {
+  "contexts": [
+   [
+    "pre_match",
+    0
+   ],
+   [
+    "half_time",
+    46
+   ],
+   [
+    "pause",
+    56
+   ],
+   [
+    "pause",
+    56
+   ],
+   [
+    "substitution_opportunity",
+    60
+   ],
+   [
+    "substitution",
+    60
+   ],
+   [
+    "substitution_opportunity",
+    70
+   ],
+   [
+    "substitution_opportunity",
+    74
+   ],
+   [
+    "substitution_opportunity",
+    81
+   ],
+   [
+    "substitution_opportunity",
+    84
+   ],
+   [
+    "substitution_opportunity",
+    86
+   ],
+   [
+    "substitution_opportunity",
+    87
+   ],
+   [
+    "substitution_opportunity",
+    87
+   ],
+   [
+    "substitution_opportunity",
+    89
+   ],
+   [
+    "extra_time",
+    89
+   ],
+   [
+    "substitution_opportunity",
+    89
+   ],
+   [
+    "substitution_opportunity",
+    95
+   ],
+   [
+    "substitution_opportunity",
+    97
+   ],
+   [
+    "substitution_opportunity",
+    99
+   ],
+   [
+    "substitution_opportunity",
+    102
+   ],
+   [
+    "substitution_opportunity",
+    104
+   ],
+   [
+    "extra_time",
+    105
+   ],
+   [
+    "substitution_opportunity",
+    105
+   ],
+   [
+    "substitution_opportunity",
+    106
+   ],
+   [
+    "substitution_opportunity",
+    109
+   ],
+   [
+    "substitution_opportunity",
+    118
+   ],
+   [
+    "shootout_order",
+    120
+   ]
+  ],
+  "draws": 253353,
+  "draws_sha256": "429a219f7b74546dba2cd359b67f2a26e6728e63c0f8f9ff4170456b8cec7d67",
+  "events": 1807,
+  "events_sha256": "7fba7ff96a95f9b5980af17141335773ca7311e5a909a6fc13fa82292e96aec3",
+  "final": {
+   "121": "Schmeichel",
+   "122": "Olsen",
+   "123": "Piechnik",
+   "124": "Christofte",
+   "125": "Andersen",
+   "126": "Sivebaek"
+  },
+  "regions": {
+   "121": [
+    "50",
+    "0a5363686d65696368656c",
+    "01"
+   ],
+   "122": [
+    "4c",
+    "054f6c73656e61656b0000",
+    "01"
+   ],
+   "123": [
+    "54",
+    "0850696563686e696b0000",
+    "01"
+   ],
+   "124": [
+    "4b",
+    "0a4368726973746f667465",
+    "01"
+   ],
+   "125": [
+    "48",
+    "08416e64657273656e0000",
+    "01"
+   ],
+   "126": [
+    "4a",
+    "08536976656261656b0000",
+    "01"
+   ]
+  },
+  "replays": [],
+  "score": [
+   2,
+   4
+  ],
+  "seed": 14600,
+  "visits": [],
+  "wanted": {
+   "121": "q jones",
+   "122": "ab cd",
+   "123": "Pele",
+   "124": "z-y",
+   "125": "X Zorro",
+   "126": "x Yy"
+  }
+ },
+ "original_rename": {
+  "contexts": [
+   [
+    "pre_match",
+    0
+   ],
+   [
+    "pre_match",
+    0
+   ],
+   [
+    "half_time",
+    46
+   ],
+   [
+    "half_time",
+    46
+   ],
+   [
+    "pause",
+    56
+   ],
+   [
+    "pause",
+    56
+   ],
+   [
+    "pause",
+    56
+   ],
+   [
+    "substitution_opportunity",
+    60
+   ],
+   [
+    "substitution",
+    60
+   ],
+   [
+    "substitution",
+    60
+   ],
+   [
+    "substitution_opportunity",
+    70
+   ],
+   [
+    "substitution_opportunity",
+    74
+   ],
+   [
+    "substitution_opportunity",
+    81
+   ],
+   [
+    "substitution_opportunity",
+    84
+   ],
+   [
+    "substitution_opportunity",
+    86
+   ],
+   [
+    "substitution_opportunity",
+    87
+   ],
+   [
+    "substitution_opportunity",
+    87
+   ],
+   [
+    "substitution_opportunity",
+    89
+   ],
+   [
+    "extra_time",
+    89
+   ],
+   [
+    "extra_time",
+    89
+   ],
+   [
+    "substitution_opportunity",
+    89
+   ],
+   [
+    "substitution_opportunity",
+    95
+   ],
+   [
+    "substitution_opportunity",
+    97
+   ],
+   [
+    "substitution_opportunity",
+    99
+   ],
+   [
+    "substitution_opportunity",
+    102
+   ],
+   [
+    "substitution_opportunity",
+    104
+   ],
+   [
+    "extra_time",
+    105
+   ],
+   [
+    "extra_time",
+    105
+   ],
+   [
+    "substitution_opportunity",
+    105
+   ],
+   [
+    "substitution_opportunity",
+    106
+   ],
+   [
+    "substitution_opportunity",
+    109
+   ],
+   [
+    "substitution_opportunity",
+    118
+   ],
+   [
+    "shootout_order",
+    120
+   ]
+  ],
+  "draws": 253353,
+  "draws_sha256": "429a219f7b74546dba2cd359b67f2a26e6728e63c0f8f9ff4170456b8cec7d67",
+  "events": 1819,
+  "events_sha256": "c36741e26535fd07a6d4b0b6c6de62131304435435e1a6e12e2a7162d3e0693e",
+  "final": {
+   "121": "Jones",
+   "122": "B Cd",
+   "123": "Ele",
+   "124": "-y",
+   "125": "Zorro",
+   "126": "Yy"
+  },
+  "regions": {
+   "121": [
+    "51",
+    "054a6f6e6573696368656c",
+    "01"
+   ],
+   "122": [
+    "41",
+    "04422043646e61656b0000",
+    "01"
+   ],
+   "123": [
+    "50",
+    "03456c6563686e696b0000",
+    "01"
+   ],
+   "124": [
+    "5a",
+    "022d79726973746f667465",
+    "01"
+   ],
+   "125": [
+    "58",
+    "055a6f72726f73656e0000",
+    "01"
+   ],
+   "126": [
+    "58",
+    "02597976656261656b0000",
+    "01"
+   ]
+  },
+  "replays": [
+   [
+    "pre_match",
+    true
+   ],
+   [
+    "half_time",
+    true
+   ],
+   [
+    "pause",
+    true
+   ],
+   [
+    "substitution",
+    true
+   ],
+   [
+    "extra_time",
+    true
+   ],
+   [
+    "extra_time",
+    true
+   ]
+  ],
+  "score": [
+   2,
+   4
+  ],
+  "seed": 14600,
+  "visits": [
+   {
+    "before": [
+     "50",
+     "0a5363686d65696368656c",
+     "01"
+    ],
+    "context": "pre_match",
+    "minute": 0,
+    "name": "Jones",
+    "regions": [
+     "51",
+     "054a6f6e6573696368656c",
+     "01"
+    ],
+    "text": "q jones",
+    "ticks": [],
+    "word": 121
+   },
+   {
+    "before": [
+     "4c",
+     "054f6c73656e61656b0000",
+     "01"
+    ],
+    "context": "half_time",
+    "minute": 46,
+    "name": "B Cd",
+    "regions": [
+     "41",
+     "04422043646e61656b0000",
+     "01"
+    ],
+    "text": "ab cd",
+    "ticks": [],
+    "word": 122
+   },
+   {
+    "before": [
+     "54",
+     "0850696563686e696b0000",
+     "01"
+    ],
+    "context": "pause",
+    "minute": 56,
+    "name": "Ele",
+    "regions": [
+     "50",
+     "03456c6563686e696b0000",
+     "01"
+    ],
+    "text": "Pele",
+    "ticks": [],
+    "word": 123
+   },
+   {
+    "before": [
+     "4b",
+     "0a4368726973746f667465",
+     "01"
+    ],
+    "context": "substitution",
+    "minute": 60,
+    "name": "-y",
+    "regions": [
+     "5a",
+     "022d79726973746f667465",
+     "01"
+    ],
+    "text": "z-y",
+    "ticks": [],
+    "word": 124
+   },
+   {
+    "before": [
+     "48",
+     "08416e64657273656e0000",
+     "01"
+    ],
+    "context": "extra_time",
+    "minute": 89,
+    "name": "Zorro",
+    "regions": [
+     "58",
+     "055a6f72726f73656e0000",
+     "01"
+    ],
+    "text": "X Zorro",
+    "ticks": [],
+    "word": 125
+   },
+   {
+    "before": [
+     "4a",
+     "08536976656261656b0000",
+     "01"
+    ],
+    "context": "extra_time",
+    "minute": 105,
+    "name": "Yy",
+    "regions": [
+     "58",
+     "02597976656261656b0000",
+     "01"
+    ],
+    "text": "x Yy",
+    "ticks": [],
+    "word": 126
+   }
+  ],
+  "wanted": {
+   "121": "q jones",
+   "122": "ab cd",
+   "123": "Pele",
+   "124": "z-y",
+   "125": "X Zorro",
+   "126": "x Yy"
+  }
+ },
+ "port_equals_original": {
+  "plain": true,
+  "rename": true
+ },
+ "port_plain": {
+  "contexts": [
+   [
+    "pre_match",
+    0
+   ],
+   [
+    "half_time",
+    46
+   ],
+   [
+    "pause",
+    56
+   ],
+   [
+    "pause",
+    56
+   ],
+   [
+    "substitution_opportunity",
+    60
+   ],
+   [
+    "substitution",
+    60
+   ],
+   [
+    "substitution_opportunity",
+    70
+   ],
+   [
+    "substitution_opportunity",
+    74
+   ],
+   [
+    "substitution_opportunity",
+    81
+   ],
+   [
+    "substitution_opportunity",
+    84
+   ],
+   [
+    "substitution_opportunity",
+    86
+   ],
+   [
+    "substitution_opportunity",
+    87
+   ],
+   [
+    "substitution_opportunity",
+    87
+   ],
+   [
+    "substitution_opportunity",
+    89
+   ],
+   [
+    "extra_time",
+    89
+   ],
+   [
+    "substitution_opportunity",
+    89
+   ],
+   [
+    "substitution_opportunity",
+    95
+   ],
+   [
+    "substitution_opportunity",
+    97
+   ],
+   [
+    "substitution_opportunity",
+    99
+   ],
+   [
+    "substitution_opportunity",
+    102
+   ],
+   [
+    "substitution_opportunity",
+    104
+   ],
+   [
+    "extra_time",
+    105
+   ],
+   [
+    "substitution_opportunity",
+    105
+   ],
+   [
+    "substitution_opportunity",
+    106
+   ],
+   [
+    "substitution_opportunity",
+    109
+   ],
+   [
+    "substitution_opportunity",
+    118
+   ],
+   [
+    "shootout_order",
+    120
+   ]
+  ],
+  "draws": 253353,
+  "draws_sha256": "429a219f7b74546dba2cd359b67f2a26e6728e63c0f8f9ff4170456b8cec7d67",
+  "events": 1807,
+  "events_sha256": "7fba7ff96a95f9b5980af17141335773ca7311e5a909a6fc13fa82292e96aec3",
+  "final": {
+   "121": "Schmeichel",
+   "122": "Olsen",
+   "123": "Piechnik",
+   "124": "Christofte",
+   "125": "Andersen",
+   "126": "Sivebaek"
+  },
+  "regions": {
+   "121": [
+    "50",
+    "0a5363686d65696368656c",
+    "01"
+   ],
+   "122": [
+    "4c",
+    "054f6c73656e61656b0000",
+    "01"
+   ],
+   "123": [
+    "54",
+    "0850696563686e696b0000",
+    "01"
+   ],
+   "124": [
+    "4b",
+    "0a4368726973746f667465",
+    "01"
+   ],
+   "125": [
+    "48",
+    "08416e64657273656e0000",
+    "01"
+   ],
+   "126": [
+    "4a",
+    "08536976656261656b0000",
+    "01"
+   ]
+  },
+  "replays": [],
+  "score": [
+   2,
+   4
+  ],
+  "seed": 14600,
+  "visits": [],
+  "wanted": {
+   "121": "q jones",
+   "122": "ab cd",
+   "123": "Pele",
+   "124": "z-y",
+   "125": "X Zorro",
+   "126": "x Yy"
+  }
+ },
+ "port_rename": {
+  "contexts": [
+   [
+    "pre_match",
+    0
+   ],
+   [
+    "pre_match",
+    0
+   ],
+   [
+    "half_time",
+    46
+   ],
+   [
+    "half_time",
+    46
+   ],
+   [
+    "pause",
+    56
+   ],
+   [
+    "pause",
+    56
+   ],
+   [
+    "pause",
+    56
+   ],
+   [
+    "substitution_opportunity",
+    60
+   ],
+   [
+    "substitution",
+    60
+   ],
+   [
+    "substitution",
+    60
+   ],
+   [
+    "substitution_opportunity",
+    70
+   ],
+   [
+    "substitution_opportunity",
+    74
+   ],
+   [
+    "substitution_opportunity",
+    81
+   ],
+   [
+    "substitution_opportunity",
+    84
+   ],
+   [
+    "substitution_opportunity",
+    86
+   ],
+   [
+    "substitution_opportunity",
+    87
+   ],
+   [
+    "substitution_opportunity",
+    87
+   ],
+   [
+    "substitution_opportunity",
+    89
+   ],
+   [
+    "extra_time",
+    89
+   ],
+   [
+    "extra_time",
+    89
+   ],
+   [
+    "substitution_opportunity",
+    89
+   ],
+   [
+    "substitution_opportunity",
+    95
+   ],
+   [
+    "substitution_opportunity",
+    97
+   ],
+   [
+    "substitution_opportunity",
+    99
+   ],
+   [
+    "substitution_opportunity",
+    102
+   ],
+   [
+    "substitution_opportunity",
+    104
+   ],
+   [
+    "extra_time",
+    105
+   ],
+   [
+    "extra_time",
+    105
+   ],
+   [
+    "substitution_opportunity",
+    105
+   ],
+   [
+    "substitution_opportunity",
+    106
+   ],
+   [
+    "substitution_opportunity",
+    109
+   ],
+   [
+    "substitution_opportunity",
+    118
+   ],
+   [
+    "shootout_order",
+    120
+   ]
+  ],
+  "draws": 253353,
+  "draws_sha256": "429a219f7b74546dba2cd359b67f2a26e6728e63c0f8f9ff4170456b8cec7d67",
+  "events": 1819,
+  "events_sha256": "c36741e26535fd07a6d4b0b6c6de62131304435435e1a6e12e2a7162d3e0693e",
+  "final": {
+   "121": "Jones",
+   "122": "B Cd",
+   "123": "Ele",
+   "124": "-y",
+   "125": "Zorro",
+   "126": "Yy"
+  },
+  "regions": {
+   "121": [
+    "51",
+    "054a6f6e6573696368656c",
+    "01"
+   ],
+   "122": [
+    "41",
+    "04422043646e61656b0000",
+    "01"
+   ],
+   "123": [
+    "50",
+    "03456c6563686e696b0000",
+    "01"
+   ],
+   "124": [
+    "5a",
+    "022d79726973746f667465",
+    "01"
+   ],
+   "125": [
+    "58",
+    "055a6f72726f73656e0000",
+    "01"
+   ],
+   "126": [
+    "58",
+    "02597976656261656b0000",
+    "01"
+   ]
+  },
+  "replays": [
+   [
+    "half_time",
+    true
+   ],
+   [
+    "pause",
+    true
+   ],
+   [
+    "substitution",
+    true
+   ],
+   [
+    "extra_time",
+    true
+   ],
+   [
+    "extra_time",
+    true
+   ]
+  ],
+  "score": [
+   2,
+   4
+  ],
+  "seed": 14600,
+  "visits": [
+   {
+    "before": [
+     "50",
+     "0a5363686d65696368656c",
+     "01"
+    ],
+    "context": "pre_match",
+    "minute": 0,
+    "name": "Jones",
+    "regions": [
+     "51",
+     "054a6f6e6573696368656c",
+     "01"
+    ],
+    "text": "q jones",
+    "ticks": [],
+    "word": 121
+   },
+   {
+    "before": [
+     "4c",
+     "054f6c73656e61656b0000",
+     "01"
+    ],
+    "context": "half_time",
+    "minute": 46,
+    "name": "B Cd",
+    "regions": [
+     "41",
+     "04422043646e61656b0000",
+     "01"
+    ],
+    "text": "ab cd",
+    "ticks": [],
+    "word": 122
+   },
+   {
+    "before": [
+     "54",
+     "0850696563686e696b0000",
+     "01"
+    ],
+    "context": "pause",
+    "minute": 56,
+    "name": "Ele",
+    "regions": [
+     "50",
+     "03456c6563686e696b0000",
+     "01"
+    ],
+    "text": "Pele",
+    "ticks": [],
+    "word": 123
+   },
+   {
+    "before": [
+     "4b",
+     "0a4368726973746f667465",
+     "01"
+    ],
+    "context": "substitution",
+    "minute": 60,
+    "name": "-y",
+    "regions": [
+     "5a",
+     "022d79726973746f667465",
+     "01"
+    ],
+    "text": "z-y",
+    "ticks": [],
+    "word": 124
+   },
+   {
+    "before": [
+     "48",
+     "08416e64657273656e0000",
+     "01"
+    ],
+    "context": "extra_time",
+    "minute": 89,
+    "name": "Zorro",
+    "regions": [
+     "58",
+     "055a6f72726f73656e0000",
+     "01"
+    ],
+    "text": "X Zorro",
+    "ticks": [],
+    "word": 125
+   },
+   {
+    "before": [
+     "4a",
+     "08536976656261656b0000",
+     "01"
+    ],
+    "context": "extra_time",
+    "minute": 105,
+    "name": "Yy",
+    "regions": [
+     "58",
+     "02597976656261656b0000",
+     "01"
+    ],
+    "text": "x Yy",
+    "ticks": [],
+    "word": 126
+   }
+  ],
+  "wanted": {
+   "121": "q jones",
+   "122": "ab cd",
+   "123": "Pele",
+   "124": "z-y",
+   "125": "X Zorro",
+   "126": "x Yy"
+  }
+ },
+ "renames": [
+  [
+   "pre_match",
+   0,
+   0,
+   "q jones"
+  ],
+  [
+   "half_time",
+   46,
+   1,
+   "ab cd"
+  ],
+  [
+   "pause",
+   null,
+   2,
+   "Pele"
+  ],
+  [
+   "substitution",
+   null,
+   3,
+   "z-y"
+  ],
+  [
+   "extra_time",
+   89,
+   4,
+   "X Zorro"
+  ],
+  [
+   "extra_time",
+   105,
+   5,
+   "x Yy"
+  ]
+ ],
+ "replays": {
+  "original": [
+   [
+    "pre_match",
+    true
+   ],
+   [
+    "half_time",
+    true
+   ],
+   [
+    "pause",
+    true
+   ],
+   [
+    "substitution",
+    true
+   ],
+   [
+    "extra_time",
+    true
+   ],
+   [
+    "extra_time",
+    true
+   ]
+  ],
+  "port": [
+   [
+    "half_time",
+    true
+   ],
+   [
+    "pause",
+    true
+   ],
+   [
+    "substitution",
+    true
+   ],
+   [
+    "extra_time",
+    true
+   ],
+   [
+    "extra_time",
+    true
+   ]
+  ]
+ },
+ "rest_of_match_equals_plain_match_modulo_names": {
+  "original": true,
+  "port": true
+ },
+ "seconds": {
+  "original-plain": 41.8,
+  "original-rename": 40.5,
+  "port-plain": 247.6,
+  "port-rename": 706.6
+ },
+ "seed_after": {
+  "original": [
+   14600,
+   14600
+  ],
+  "port": [
+   14600,
+   14600
+  ]
+ }
+}
