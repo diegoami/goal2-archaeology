@@ -5,6 +5,7 @@ private PortMachine copy of the state, the typed characters and Enter supplied a
 Original bytes stay private; the entry state comes from the published E040-r0004 state (tests/test_route_sealed.py).
 """
 import json
+import re
 import sys
 import unittest
 from copy import deepcopy
@@ -853,8 +854,11 @@ class EveryContext(unittest.TestCase):
         self.assertEqual([masked(e) for e in shown], [masked(e) for e in plain['events']])
         differing = [e['kind'] for e, p in zip(shown, plain['events']) if e != p]
         self.assertEqual(set(differing), {'commentary', 'shootout_kick', 'full_time'})
-        # and the names are used from the visit on: the commentary and the full-time board
-        seen_after = 0
+        # and the names are used from the visit on: the commentary (a line names only the players its template uses, so a line
+        # that names the renamed player at all names the old surname before the visit and the new one after it) and the board
+        def names(text, name):
+            return re.search(r'(?<![A-Za-z])' + re.escape(name) + r'(?![A-Za-z])', text) is not None
+        seen_after = seen_before = 0
         marks = [i for i, e in enumerate(renamed['events']) if e['kind'] == 'player_name']
         self.assertEqual(len(marks), 6)
         for mark, visit in zip(marks, port['visits']):
@@ -862,16 +866,21 @@ class EveryContext(unittest.TestCase):
             old = visit['before'][1][1:1 + visit['before'][1][0]].decode('cp437')
             self.assertEqual(new, port['final'][visit['word']])
             for i, e in commentary_about(renamed['events'], visit['word']):
+                text = e['data']['text']
                 if i > mark:
-                    seen_after += 1
-                    self.assertIn(new, e['data']['text'])
+                    seen_after += names(text, new)
+                    self.assertFalse(names(text, old) and not names(text, new), (i, text))
                 else:
-                    self.assertIn(old, e['data']['text'])
+                    seen_before += names(text, old)
+                    self.assertFalse(names(text, new) and not names(text, old), (i, text))
         self.assertGreater(seen_after, 10)
-        self.assertNotEqual(renamed['events'][-1]['data'].get('screen_sha256'), plain['events'][-1]['data'].get('screen_sha256'))
+        self.assertGreater(seen_before, 10)
+        board = lambda result: next(e for e in result['events'] if e['kind'] == 'full_time')['data']
+        self.assertNotEqual(board(renamed)['screen_sha256'], board(plain)['screen_sha256'])
+        self.assertEqual(masked(board(renamed)), masked(board(plain)))
         print('T145_RECEIPT ' + json.dumps(dict(match='decider kind 8 seed 5', visits=[(v['context'], v['minute'], v['word'], v['text'], v['regions'][1].hex()) for v in port['visits']],
               events=len(renamed['events']), draws=len(renamed['draws']), seed=renamed['seed'], score=renamed['score'],
-              commentary_lines_with_new_names=seen_after, port_equals_original=True, rest_equals_plain_match=True), sort_keys=True), flush=True)
+              commentary_lines_with_new_names=seen_after, commentary_lines_with_old_names_before=seen_before, port_equals_original=True, rest_equals_plain_match=True), sort_keys=True), flush=True)
 
 
 
