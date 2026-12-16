@@ -11,7 +11,7 @@ scan code adjusted (Left -1, Right -2, End..PgDn -3) plus 0x64."""
 ENTER, ESC = 0x0D, 0x1B
 UP, DOWN, LEFT, RIGHT = 0xAC, 0xB1, 0xAE, 0xAF
 KEY_R, KEY_T = ord("R"), ord("T")     # upcased by 23E4:19B2 before E44F compares them
-# [confirmed: named/seg_0791_13.c E44F `cVar3 == -0x60`; 214B:08DD's code for an extended key is its scan code + 0x64
+# [confirmed: named/seg_0791_13.c E44F `cVar3 == -0x60`, code/seg_0791_22.asm E6DC `cmp al, 0xa0`; 214B:08DD's code for an extended key is its scan code + 0x64
 # (F2 = 0x3C, so 0xA0 = -0x60)] F2 on SELECT TEAM edits the highlighted player's name (1771:4859 edit_player_name).
 KEY_F2 = 0xA0
 NAME_MAX = 12           # [confirmed: 1771:4859 passes the editor 214B:1086 the limit 0xC] characters typed, the initial included

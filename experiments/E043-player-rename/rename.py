@@ -62,15 +62,13 @@ CASES = (("xi", "q jones"), ("xi", "X Zorro"), ("bench", "z-y"), ("pool", "Pele"
          ("xi", "P Schmeichel"))
 
 
-def stack(packed):
-    return packed["changed_bytes_by_class"].get("stack below the held SP (the editor's frames)", 0)
+def counts(packed):
+    return packed["changed_bytes_by_class"]
 
 
 def same_classes(a, b):
-    ignore = "stack below the held SP (the editor's frames)"
-    one = {k: v for k, v in a["changed_bytes_by_class"].items() if k != ignore}
-    two = {k: v for k, v in b["changed_bytes_by_class"].items() if k != ignore}
-    return one == two and a["unclassified_count"] == b["unclassified_count"] == 0 and (ignore in a["changed_bytes_by_class"]) == (ignore in b["changed_bytes_by_class"])
+    """The same classes changed, and no unclassified byte on either backend (the counts are not claimed equal: T80)."""
+    return set(counts(a)) == set(counts(b)) and a["unclassified_count"] == b["unclassified_count"] == 0
 
 
 def run_bytes(run):
@@ -82,13 +80,14 @@ def run_bytes(run):
         port = pack(call_in_pypy(MODULE, "candidate_measure", args=args + (domain, text)))
         native = pack(T.measure_visit(lambda: T.native_match(image, fixture, context), domain, text))
         rows.append({"domain": domain, "text": text, "port": port, "original_under_unicorn": native,
-                     # raw stack residue is not identical across the backends (T80: no cross-backend raw identity), here by a byte
-                     # in the stack below SP; every other class and the visit-against-visit comparison are equal
+                     # against the decision before the visit the hold point differs and the screen pages and stack residue differ by
+                     # a few cells and bytes across the backends (T80: no cross-backend raw identity): the same classes, not counts
                      "noop_visit_to_rename_equal": port["noop_visit_to_rename"] == native["noop_visit_to_rename"],
                      "held_to_rename_same_classes": same_classes(port["held_to_rename"], native["held_to_rename"]),
-                     "stack_residue_counts_held_to_rename": [stack(port["held_to_rename"]), stack(native["held_to_rename"])],
+                     "held_to_noop_visit_same_classes": same_classes(port["held_to_noop_visit"], native["held_to_noop_visit"]),
                      "seconds": round(time.time() - t, 1)})
-        print(domain, text, rows[-1]["noop_visit_to_rename_equal"], rows[-1]["held_to_rename_same_classes"], flush=True)
+        print(domain, text, rows[-1]["noop_visit_to_rename_equal"], rows[-1]["held_to_rename_same_classes"],
+              rows[-1]["held_to_noop_visit_same_classes"], flush=True)
     write("bytes", run, {"inputs": inputs(image), "classes": "tests/test_player_rename_t145.py: classes()", "cases": rows})
 
 

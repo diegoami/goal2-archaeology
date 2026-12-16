@@ -50,7 +50,7 @@ MENU_OWN = "1771:4C0A"         # 1771:4B61 a player's own tactics (4C05); 1560's
 OWN_TACTICS, PLAYER_STATUS = 0x0F, 0x10   # the man-marking row; player +0xF own tactic set, +0x10 status (F010)
 SITE_NAME_KEY = "214B:112B"    # 214B:1086's key read (the call of 08DD at 1128): the name editor F2 opens (T145)
 KP_NAME = "214B:0DB9"          # 214B:0D90's poll of 0723 (the call at 0DB6) in that editor's wait for a key
-NAME_EDIT, NAME_RETURN = "1771:4859", "0791:E700"   # edit_player_name; E44F's F2 case, which calls it and returns here
+NAME_EDIT, NAME_RETURN = "1771:4859", "0791:E700"   # edit_player_name; E44F's F2 case (E6DC) calls it at E6FB and returns here
 SITE_MESSAGE = "214B:098A"     # 214B:0983, the message routines' read (04F8, 1765)
 MESSAGE_IF = "214B:1765"       # message_if_flag(text far pointer at [SP+4], flag at [SP+8]): shows text when flag
 INITIALS_PTR = 0x9B70          # far pointer to the players' initials, one byte a word (1771:4859's `DS:9B70 + player`)
@@ -758,6 +758,12 @@ class Match:
         # E44F Enter changes the request, and 7FCF accepts/dismisses a timed notice.
         # Validate all new inputs before consuming the waiting decision/replay.
         context = self.st["waiting"]["context"]
+        # [designed: T145] A rename is an edit of a stopped menu, never a field of Play: the context is named in the
+        # refusal. The named contexts are those whose team menu opens SELECT TEAM (E44F), where F2 is ungated.
+        if names and (not edit_only or context not in NAME_CONTEXTS
+                      or (context == "pre_match" and not self.opts.get("pre_match_edits"))):
+            raise ValueError(f"names (F2) need edit_only at a stopped team menu of {', '.join(NAME_CONTEXTS)} "
+                             f"(pre_match only when configured), not at {context}")
         if context == "post_match" or post_match_exit is not None:
             # [designed: T139] Explicit review Exit is replayable and leaves
             # the completed match's gameplay decision history intact.
@@ -808,12 +814,6 @@ class Match:
                 raise ValueError("request_substitution needs a desired boolean at an opt-in ordinary paused edit")
         # [designed: #663, goal2#599] An edit is a real stopped-menu visit without Play.
         # Default answers and the legacy in-play request API retain their existing behavior.
-        # [designed: T145] A rename is an edit of a stopped menu, never a field of Play: the context is named in the
-        # refusal. The named contexts are those whose team menu opens SELECT TEAM (E44F), where F2 is ungated.
-        if names and (not edit_only or context not in NAME_CONTEXTS
-                      or (context == "pre_match" and not self.opts.get("pre_match_edits"))):
-            raise ValueError(f"names (F2) need edit_only at a stopped team menu of {', '.join(NAME_CONTEXTS)} "
-                             f"(pre_match only when configured), not at {context}")
         if edit_only:
             context = self.st["waiting"]["context"]
             # [designed: goal2#610, #679] The original team-tactics menu is available
@@ -1030,15 +1030,16 @@ class Match:
                 self.st['national_roster']=changed
 
     def _on_name_entry(self, replay):
-        # [confirmed: 1771:4859 far entry: (word, row, column) pushed in that order, so the column is at SP+4; E44F calls it
-        # with (word, 8, 2); observed on the port and the original, measurements/T145]
+        # [confirmed: code/seg_0791_22.asm E6DC `cmp al, 0xa0`, E6E7-E6FB: E44F pushes the word, 8 and 2, in that order, and calls
+        # 1771:4859, so the column is at SP+4, the row at SP+6 and the word at SP+8 at its first instruction]
         # The witness that F2's own routine ran for the plan's job; never a guest write.
         observe = getattr(self._menu, "observe_name_entry", None)
         if not replay and observe is not None:
             observe(self.m.stack_word(8), self.m.stack_word(6) & 255, self.m.stack_word(4) & 255, self.m.rd(KEY, 1))
 
     def _on_name_return(self, replay):
-        # [confirmed: E44F's call at E6FA, retf 6] After the call the discarded word argument remains at stack-2.
+        # [confirmed: code/seg_0791_22.asm E6FB call far 1771:4859, E700 the return, `retf 6`] After the call the discarded word
+        # argument remains at stack-2.
         observe = getattr(self._menu, "observe_name_return", None)
         if not replay and observe is not None:
             observe(self.m.stack_word(-2))
