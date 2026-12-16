@@ -1,0 +1,5 @@
+case	segment	offset	length
+ordinary	0800	0100	3
+crossing	0800	1000	3
+wrap	0800	FFF0	3
+unaffected-neighbor	1800	0000	16

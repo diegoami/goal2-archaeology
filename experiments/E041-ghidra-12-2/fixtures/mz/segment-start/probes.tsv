@@ -1,0 +1,4 @@
+case	segment	offset	length
+segment-repair	0010	0000	16
+unaffected-neighbor	0020	0000	16
+ordinary	0020	0010	3

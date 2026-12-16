@@ -1,0 +1,121 @@
+{
+  "crossing": {
+    "source": "0x19000",
+    "listing": "0800:1000",
+    "expected": "0800:8F03",
+    "input_sha256": "303270ccb55b008762bb652d5213bf4ffe4bd40e1b87e6349ad967962802d651",
+    "provider": {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "version": "12.2"
+    },
+    "loader": "MzLoader",
+    "language": "x86:LE:16:Real Mode",
+    "compiler_spec": "default",
+    "address_coordinates": "linear-byte-offset",
+    "procedure": {
+      "address": "0x19000",
+      "name": "FUN_1800_1000",
+      "body": {
+        "available": true,
+        "provenance": "ghidra-function-body-address-set",
+        "ranges": [
+          {
+            "start": "0x19000",
+            "end": "0x19003"
+          }
+        ],
+        "total_bytes": 4,
+        "span_bytes": 4,
+        "non_contiguous": false,
+        "contains_entry": true
+      }
+    },
+    "observed_instruction": "0x19000: CALL 0x1000:0f03",
+    "raw_response_sha256": "1849071bb8901bf1aa5cb25e85261e3781d69088fdea067e4507d5a5420ce498"
+  },
+  "segment_load": {
+    "input_sha256": "9420af187b2d5132718be0913e383db478a7b357ce218cb408948da4241543c6",
+    "status": "verified",
+    "header_bytes": 48,
+    "module_bytes": 560,
+    "overlay_bytes": 0,
+    "entry": {
+      "relative_segment": 0,
+      "offset": 0,
+      "linear_address": "0x10000"
+    },
+    "mappings": [
+      {
+        "block": "CODE_0",
+        "start": "0x10000",
+        "end": "0x10106",
+        "address_space": "ram",
+        "initialized": true,
+        "loaded": true,
+        "overlay": false,
+        "readable": true,
+        "writable": true,
+        "executable": true,
+        "length": 263,
+        "source_file_index": 0,
+        "file_offset": 48,
+        "sha256": "e4611128ebb74f15d2207fda75876b9ee4799266254776fa7b5d093f91b2d61b"
+      },
+      {
+        "block": "CODE_1",
+        "start": "0x10107",
+        "end": "0x101ff",
+        "address_space": "ram",
+        "initialized": true,
+        "loaded": true,
+        "overlay": false,
+        "readable": true,
+        "writable": true,
+        "executable": true,
+        "length": 249,
+        "source_file_index": 0,
+        "file_offset": 311,
+        "sha256": "9fb3871386d4d5abf3149a8fce19470ba4385fdc156f5da4642ba86489f1414e"
+      },
+      {
+        "block": "CODE_2",
+        "start": "0x10200",
+        "end": "0x1022f",
+        "address_space": "ram",
+        "initialized": true,
+        "loaded": true,
+        "overlay": false,
+        "readable": true,
+        "writable": true,
+        "executable": true,
+        "length": 48,
+        "source_file_index": 0,
+        "file_offset": 560,
+        "sha256": "07cb7898540b966f811b590ddc148c19212b811021e7e354a662d48b7a5bc769"
+      },
+      {
+        "block": "HEADER",
+        "start": "HEADER:0x0",
+        "end": "HEADER:0x2f",
+        "address_space": "HEADER",
+        "initialized": true,
+        "loaded": false,
+        "overlay": true,
+        "readable": false,
+        "writable": false,
+        "executable": false,
+        "length": 48,
+        "source_file_index": 0,
+        "file_offset": 0,
+        "sha256": "09fee1313a797e6ba52c0aad0b39a4699e0438c15574e01ed6cc8e232014607c"
+      }
+    ],
+    "relocation_count": 2,
+    "entry_points": [
+      "0x10000"
+    ],
+    "failed_checks": [],
+    "raw_response_sha256": "6eef0da54c74b10c31e4837d5269b9a9826bc6c6eebc0057537ecaa66241ea83"
+  }
+}

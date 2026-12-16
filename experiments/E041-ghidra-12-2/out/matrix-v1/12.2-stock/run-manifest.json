@@ -1,0 +1,65 @@
+{
+  "status": "complete",
+  "case": "12.2-stock",
+  "mode": "stock",
+  "started": "2026-12-16T14:52:53.698215+00:00",
+  "finished": "2026-12-16T14:53:04.207253+00:00",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "ghidra": {
+    "home": "/home/diego/tools/ghidra_12.2_PUBLIC",
+    "version": "12.2",
+    "revision": "8ca9077040cc43cd790babcfccf19475622a3e9a",
+    "build_date": "2026-Oct-16 1220 UTC",
+    "archive": "ghidra_12.2_PUBLIC_20261016.zip",
+    "archive_sha256": "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67"
+  },
+  "jdk": {
+    "home": "/home/diego/tools/jdk-25.0.5.1+2",
+    "version_output": [
+      "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+      "OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)",
+      "OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)"
+    ],
+    "archive_sha256": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0"
+  },
+  "input": {
+    "packed_sha256": "a6928b0bb7cda0303ac8daf8690efc56ef1792dddaccb5c6f3d85af1f68d3664",
+    "packed_bytes": 92391,
+    "unpacked_sha256": "6fd8c5ef995358ff8e5e47d60de61dccd7bdf8e73f2f584018fcfe4c8c713188",
+    "unpacked_bytes": 193408
+  },
+  "loader": {
+    "name": "MzLoader",
+    "processor": "x86:LE:16:Real Mode",
+    "compiler_spec": "default",
+    "initial_segment": "1000",
+    "analysis": "Ghidra defaults",
+    "max_cpu": 2,
+    "fresh_project": true,
+    "delete_project": true
+  },
+  "scripts": {
+    "pre": [
+      "E041Load.java"
+    ],
+    "post": [
+      "E041Analysis.java (auto audit, then force only missing sources)"
+    ],
+    "canonical_sha256": {
+      "tools/static/ghidra/GoalSetup.java": "68e7e5d77c918633a860048e93b88cf9d8f76e6303125d53e213cd7b075b3971",
+      "tools/static/decompile.sh": "d534bff23dcd9bb7169749daac3ebd38d3d4a33d9ef19d7453641c5c6b4b25a0",
+      "static/goal-exe/decompiled/README.md": "2d0c51fe668d488293a5eee581fa2083e9df4100f19d6d2f04424f84e37673eb"
+    }
+  },
+  "raw_audit_sha256": {
+    "branches-auto.tsv": "4b6ad1b0b5f992bf801a95f66b40fe80d465d2dfb1bd01e6752d6d7bb4ecef09",
+    "branches-forced.tsv": "1cced45ff82033da0716a1ed8164a6058cf83d92c04034ef7fb4655637e1a997",
+    "load-blocks.tsv": "b88e8f256291d3d3d0a572b7228544a537fbe85f20a5dbc6b860647d350ee624",
+    "load-probes.tsv": "5b7b499d200d30d80d3409ae556ad80bb8146cbddff2c1aef350384cd25a71bd",
+    "load-summary.tsv": "43104df68a403b3ae3985a713acabe359f87d6be57f98a488ae454ee6f577e5e",
+    "routines-auto.tsv": "cdacb3a8ff14212bbbc4aff71bb79f8c0377c40c5b9be06016bafafcbbac5365",
+    "routines-forced.tsv": "8c3657795fc3930af45568d9a309dc537412ea2954c50c4cfc3d6ea61ae0d91d",
+    "ghidra.log": "7b2f96c253059a85d2881e8657b4b21959d721daf1eb069d474149c0a632bbec"
+  },
+  "summary_sha256": "bb8dc8182d16651cd1d74853d073d5151b7044bcc92250202e536a1a56eac2a2"
+}

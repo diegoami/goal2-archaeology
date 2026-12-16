@@ -1,0 +1,11 @@
+{
+  "command": "GHIDRA_HOME=$HOME/tools/ghidra_12.2_PUBLIC JAVA_HOME=$HOME/tools/jdk-25.0.5.1+2 bash tools/static/decompile.sh .cache/goal2/GOAL.EXE /tmp/opencode/should-not-generate",
+  "exit_code": 1,
+  "stderr": "decompile.sh: Ghidra 12.1.4 needed, /home/diego/tools/ghidra_12.2_PUBLIC is '12.2'",
+  "output_directory_created": false,
+  "canonical_sha256": {
+    "tools/static/ghidra/GoalSetup.java": "68e7e5d77c918633a860048e93b88cf9d8f76e6303125d53e213cd7b075b3971",
+    "tools/static/decompile.sh": "d534bff23dcd9bb7169749daac3ebd38d3d4a33d9ef19d7453641c5c6b4b25a0",
+    "static/goal-exe/decompiled/README.md": "2d0c51fe668d488293a5eee581fa2083e9df4100f19d6d2f04424f84e37673eb"
+  }
+}

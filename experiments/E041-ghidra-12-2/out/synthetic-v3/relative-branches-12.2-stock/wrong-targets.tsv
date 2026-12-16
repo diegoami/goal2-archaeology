@@ -1,0 +1,5 @@
+phase	mnemonic	listing_source	expected_listing	flows	flow_references	function_at_expected	functions_at_flows	ip_wrap
+auto	call	0800:1000	0800:8F03	1000:0f03	1000:0f03		1000:0f03=FUN_1000_0f03	0
+auto	call	0800:FFF0	0800:0013	2800:0013	2800:0013		2800:0013=FUN_2800_0013	1
+forced	call	0800:1000	0800:8F03	1000:0f03	1000:0f03		1000:0f03=FUN_1000_0f03	0
+forced	call	0800:FFF0	0800:0013	2800:0013	2800:0013		2800:0013=FUN_2800_0013	1

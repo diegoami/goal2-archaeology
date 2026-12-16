@@ -1,0 +1,130 @@
+{
+  "name": "relative-branches",
+  "description": "Stock load segment is 1800 (linear base 18000). Ordinary 0800:0100->0200 is correct. 0800:1000->8F03 crosses a linear 64 KiB boundary in Ghidra's rel16 calculation; the wrong stock destination is linear 10F03 instead of 20F03. 0800:FFF0->0013 wraps IP; the wrong stock destination is linear 28013 instead of 18013. Aligning block bases to 64 KiB makes all three destinations agree with CS:((IP+3+signed_disp) mod 65536).",
+  "authorship": "hand-authored for E041; no original-game input",
+  "sha256": "303270ccb55b008762bb652d5213bf4ffe4bd40e1b87e6349ad967962802d651",
+  "bytes": 98384,
+  "required_branches": [
+    "0800:0100",
+    "0800:1000",
+    "0800:FFF0"
+  ],
+  "required_routines": [
+    "0800:0100",
+    "0800:0200",
+    "0800:1000",
+    "0800:8F03",
+    "0800:FFF0",
+    "0800:0013",
+    "1800:0000"
+  ],
+  "branches": [
+    {
+      "opcode": "E8FD00",
+      "mnemonic": "call",
+      "segment": "0800",
+      "offset": "0100",
+      "length": 3,
+      "displacement": 253,
+      "target": "0200",
+      "ip_wrap": 0
+    },
+    {
+      "opcode": "E8007F",
+      "mnemonic": "call",
+      "segment": "0800",
+      "offset": "1000",
+      "length": 3,
+      "displacement": 32512,
+      "target": "8F03",
+      "ip_wrap": 0
+    },
+    {
+      "opcode": "E82000",
+      "mnemonic": "call",
+      "segment": "0800",
+      "offset": "FFF0",
+      "length": 3,
+      "displacement": 32,
+      "target": "0013",
+      "ip_wrap": 1
+    }
+  ],
+  "routines": [
+    {
+      "segment:offset": "0800:0100",
+      "segment": "0800",
+      "offset": "0100",
+      "name": "ordinary_source"
+    },
+    {
+      "segment:offset": "0800:0200",
+      "segment": "0800",
+      "offset": "0200",
+      "name": "ordinary_target"
+    },
+    {
+      "segment:offset": "0800:1000",
+      "segment": "0800",
+      "offset": "1000",
+      "name": "crossing_source"
+    },
+    {
+      "segment:offset": "0800:8F03",
+      "segment": "0800",
+      "offset": "8F03",
+      "name": "crossing_target"
+    },
+    {
+      "segment:offset": "0800:FFF0",
+      "segment": "0800",
+      "offset": "FFF0",
+      "name": "wrap_source"
+    },
+    {
+      "segment:offset": "0800:0013",
+      "segment": "0800",
+      "offset": "0013",
+      "name": "wrap_target"
+    },
+    {
+      "segment:offset": "1800:0000",
+      "segment": "1800",
+      "offset": "0000",
+      "name": "unaffected_neighbor"
+    }
+  ],
+  "probes": [
+    {
+      "case": "ordinary",
+      "segment": "0800",
+      "offset": "0100",
+      "length": 3
+    },
+    {
+      "case": "crossing",
+      "segment": "0800",
+      "offset": "1000",
+      "length": 3
+    },
+    {
+      "case": "wrap",
+      "segment": "0800",
+      "offset": "FFF0",
+      "length": 3
+    },
+    {
+      "case": "unaffected-neighbor",
+      "segment": "1800",
+      "offset": "0000",
+      "length": 16
+    }
+  ],
+  "header_bytes": 48,
+  "header": {
+    "pages": 193,
+    "bytes_in_last_page": 80,
+    "relocations": 4,
+    "entry": "0000:0000"
+  }
+}

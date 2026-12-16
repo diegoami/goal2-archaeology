@@ -1,0 +1,2 @@
+opcode	mnemonic	segment	offset	length	displacement	target	ip_wrap
+E80300	call	0020	0010	3	3	0016	0
