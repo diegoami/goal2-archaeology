@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'runtime'), str(ROOT / 'tools')]
 from original_match import route as R
+from original_match.assets import reference_image
 from original_match.image import Image, FIXTURES_PTR, GAME_PTR
 from original_match.machine import MEM_SIZE
 from original_match.port.tables import load as load_tables, to_record, from_record
@@ -224,9 +225,9 @@ class Matrix(unittest.TestCase):
     def setUpClass(cls):
         if unicorn is None:
             raise AssertionError("T146's oracle needs unicorn (pip install -r runtime/emul/requirements.txt)")
-        if not IMAGE.is_file() or hashlib.sha256(IMAGE.read_bytes()).hexdigest() != IMAGE_SHA:
-            raise AssertionError(f'{IMAGE} is missing or is not the published E006-r0001 state')
-        cls.data = IMAGE.read_bytes()
+        cls.data = reference_image(ROOT / '.cache' / 'dl')
+        if hashlib.sha256(cls.data).hexdigest() != IMAGE_SHA:
+            raise AssertionError(f'{IMAGE} is not the published E006-r0001 state')
         cls.tables = load_tables(ROOT / 'static/goal-exe/tables')
         cls.record = to_record(cls.tables)
         cls.results = {}

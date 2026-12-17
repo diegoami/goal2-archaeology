@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / 'runtime'), str(ROOT / 'tools')]
 from original_match import route as R
+from original_match.assets import reference_image
 from original_match.image import Image, FIXTURES_PTR, GAME_PTR
 from original_match.machine import MEM_SIZE
 from original_match.port.tables import load as load_tables, to_record, from_record
@@ -34,7 +35,7 @@ SEEDS = (0x7B62, 0x8336)                        # [confirmed: F004, F006] the ma
 
 def entry_state():
     """The published E006-r0001 manager-menu state as goal2's state, and the tables it was made against."""
-    data = IMAGE.read_bytes()
+    data = reference_image(ROOT / '.cache' / 'dl')
     if hashlib.sha256(data).hexdigest() != IMAGE_SHA:
         raise AssertionError(f'{IMAGE} is not the published E006-r0001 state')
     tables = load_tables(ROOT / 'static/goal-exe/tables')
