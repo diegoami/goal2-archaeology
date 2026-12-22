@@ -138,7 +138,8 @@ image's own fixture number; `kind` the fixture's kind byte, one the original's b
 seed=None, players=None, countries=None, substitutions=None, ticks=False, record_draws=False, delay_byte=None,
 timeout_s=60, set_piece=False)` (`managed` defaults to the image's human country, `captain` to the original's pick, `substitutions`
 to the original's budget; the last three are for the engine check); `m.events()`,
-`m.answer(...)`, `m.pause()`, `m.save()`, `Match.load(blob)`, `m.result()` (once `m.over`), `m.memory_component()`,
+`m.answer(...)`, `m.pause()`, `m.quick()` (T148: the original's R in play, the rest as a quick result, with or without a
+managed side), `m.save()`, `Match.load(blob)`, `m.result()` (once `m.over`), `m.memory_component()`,
 `m.image()`, `m.pitch()`, `m.screen_text()`, and the read-only `m.over`, `m.score`, `m.minute`, `m.waiting` (the
 decision the original waits on, or None). Errors: `MatchError` (the original or the state refuses; no decision
 waiting), `ValueError` (a bad argument, another build), `GuestError` (the original did something the kit does not declare) and `ScreenError` (a screen did not move as
@@ -342,7 +343,7 @@ What the kind changes, all the original's own code (E034 notes):
 - **The full-time board after a shoot-out** passes without a key: the order screen (9B93) pushes a Down key back after
   each pick and the board reads the last one (the in-play poll's 214B:0723 asks the BIOS only, so no kick takes
   it). The `full_time` event comes at the board all the same.
-- **No pause in the shoot-out**: `pause()` at the `shootout` event raises `MatchError` (a kit rule: the kicks poll
+- **No pause or R in the shoot-out**: `pause()` or `quick()` at the `shootout` event raises `MatchError` (a kit rule: the kicks poll
   keys, 9372 from 9564, but what the original's team menu does mid-kick is not checked). After the order's answer
   the kicks run to the board in one stretch, so their events come together.
 
@@ -404,7 +405,7 @@ changed or stopped; a step a port stops FAILs and the next steps still run).
   a ported callee runs as its port, and the port resumes, with the callee's AX, when the guest reaches `ret_to` with the
   stack where the call left it. A decision the kit stops for inside the call stops the match as anywhere else
   (`Match.port_frames()` names the waiting frames) and the match goes on exactly once it is answered.
-  Saving a live port frame includes an initial checkpoint and the sequence of public `answer()` and `pause()` calls
+  Saving a live port frame includes an initial checkpoint and the sequence of public `answer()`, `pause()` and `quick()` calls
   at their event boundaries. Loading replays from that checkpoint to reconstruct the suspended Python generators;
   it repeats the match up to the save point, increasing load time and save size. It checks every memory byte,
   register, kit state and pending call against the saved state, raising `MatchError` on divergence. This requires
