@@ -1,0 +1,57 @@
+{
+ "chromium_with_c_module_full_career": {
+  "python": "3.14.2 cpython",
+  "import_and_tables": {
+   "s": 0.27
+  },
+  "new_game": {
+   "s": 2.74,
+   "hash": "95d830dc9ff1e607"
+  },
+  "open": {
+   "s": 0.02
+  },
+  "r1_press_to_match": {
+   "s": 0.64,
+   "presses": 1,
+   "status": "match"
+  },
+  "r1_match": {
+   "s": 163.17,
+   "quick": false,
+   "frames": 4493,
+   "events": 1190,
+   "first_frames": 0.57,
+   "ms_per_frame_median": 38.4,
+   "ms_per_frame_p95": 50.1,
+   "events_hash": "ce7907a4ab014530",
+   "frames_hash": "67d1f10add0c8de9"
+  },
+  "r1_rest_of_round": {
+   "s": 1.18,
+   "status": "complete",
+   "state_hash": "4af9728ae6130013"
+  },
+  "r2_press_to_match": {
+   "s": 0.25,
+   "presses": 1,
+   "status": "match"
+  },
+  "r2_match": {
+   "s": 3.51,
+   "quick": true,
+   "frames": 143,
+   "events": 113,
+   "first_frames": 0.79,
+   "ms_per_frame_median": 19.7,
+   "ms_per_frame_p95": 99.6,
+   "events_hash": "b77fa618eb386431",
+   "frames_hash": "210f7a4b48b42499"
+  },
+  "r2_rest_of_round": {
+   "s": 0.17,
+   "status": "complete",
+   "state_hash": "668270b23c44d2f2"
+  }
+ }
+}
