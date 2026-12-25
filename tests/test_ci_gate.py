@@ -6,6 +6,7 @@ notes/T304/deps-test_emul_match-20261017.json for the sixth),
 and the decision against fake diffs and fake check-run answers, never against the network."""
 import importlib.util
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -376,6 +377,20 @@ class Workflow(unittest.TestCase):
         self.assertIn("-r runtime/emul/requirements.txt", step[0])
         i = self.TEXT.index(step[0])
         self.assertIn("steps.gate.outputs.code == 'true'", self.TEXT[self.TEXT.rindex("- if:", 0, i):i])
+
+    def test_the_code_tier_installs_the_cython_the_build_tool_asks_for(self):
+        """T151: without it tests/test_fast_engine_t151.py skips and the compiled engine is never compared in CI."""
+        reqs = (ROOT / "tools/fast_engine_requirements.txt").read_text().split()
+        pin = re.search(r'^CYTHON = "(.+)"$', (ROOT / "tools/build_fast_engine.py").read_text(), re.M)[1]
+        self.assertEqual(reqs, [f"Cython=={pin}"])
+        step = [l for l in self.TEXT.splitlines() if l.strip().startswith("run: pip install")]
+        self.assertIn("-r tools/fast_engine_requirements.txt", step[0])
+
+    def test_the_human_sittings_get_the_pinned_dosbox_x(self):
+        """Issue #712: the runners' Ubuntu 26.04 packages 2026.01.02 only, which the recorder refuses (#117)."""
+        packages, pinned = self.TEXT.index("xvfb xserver-xephyr"), self.TEXT.index("bash setup/dosbox-x-2024.03.01.sh")
+        self.assertLess(packages, pinned)               # the bundle uses the libraries the package brings
+        self.assertLess(pinned, self.TEXT.index("ci_gate.py run-tests"))
 
     def test_the_merge_commit_of_a_research_pr_skips_quick_on_main(self):
         self.assertIn("!startsWith(github.event.head_commit.message, 'Merge pull request #')", self.TEXT)

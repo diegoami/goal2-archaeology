@@ -8,6 +8,7 @@ not an x86 interpreter. Unregistered execution addresses are refused.
 import time
 
 from ..machine import Machine, MEM_SIZE, DS_PARAGRAPH, REGS, NOOP
+from ._compiled import native
 from .mem import MachineMem, PortError
 
 
@@ -60,37 +61,15 @@ def _register(name):
         return _alias_of(name) + (lowered, lowered in ('ip','flags'))
 
 
-class _PortMemory(MachineMem):
-    """[T150] The port's view with direct access to the plain machine's bytes: a read of the port's own is never tapped, and
-    a write reaches a listener only where one is (`_watched`, kept by PortMachine._add_write)."""
+class _PlainMemory(MachineMem):
+    """What the port's view of the plain machine shares with the compiled one: the registers and the whole reads."""
     def __init__(self, machine, keys=None):
         MachineMem.__init__(self, machine, keys)
-        self._M, self._W, self._ds = machine._memory, machine._watched, machine.DS * 16
+        self._M = machine._memory
 
     def read(self, linear, n):
         self.m._bounds(linear, n)
         return bytes(self._M[linear:linear+n])
-
-    def u8(self, linear):
-        if not 0 <= linear < MEM_SIZE:self.m._bounds(linear, 1)
-        return self._M[linear]
-
-    def u16(self, linear):
-        if not 0 <= linear < MEM_SIZE-1:self.m._bounds(linear, 2)
-        M = self._M
-        return M[linear] | M[linear+1] << 8
-
-    def ds8(self, off):
-        return self._M[self._ds + (off & 0xFFFF)]
-
-    def ds16(self, off):
-        M, linear = self._M, self._ds + (off & 0xFFFF)
-        return M[linear] | M[linear+1] << 8
-
-    def farptr(self, linear):
-        if not 0 <= linear < MEM_SIZE-3:self.m._bounds(linear, 4)
-        M = self._M
-        return M[linear] | M[linear+1] << 8, M[linear+2] | M[linear+3] << 8
 
     @property
     def plain_registers(self):
@@ -123,6 +102,47 @@ class _PortMemory(MachineMem):
                 return lin
         return MachineMem._at(self, at)
 
+    def set_reg(self, name, value):
+        m = self.m
+        if m.io_tap is None and _set_plain(m._registers, name, value):
+            return
+        m.set_reg(name, value)
+
+    def ss_lin(self, off):
+        m = self.m
+        if m.io_tap is None:
+            return (m._registers['ss'] & 0xFFFF) * 16 + (off & 0xFFFF)
+        return m.reg("ss") * 16 + (off & 0xFFFF)
+
+
+class _PortMemory(_PlainMemory):
+    """[T150] The port's view with direct access to the plain machine's bytes: a read of the port's own is never tapped, and
+    a write reaches a listener only where one is (`_watched`, kept by PortMachine._add_write)."""
+    def __init__(self, machine, keys=None):
+        _PlainMemory.__init__(self, machine, keys)
+        self._W, self._ds = machine._watched, machine.DS * 16
+
+    def u8(self, linear):
+        if not 0 <= linear < MEM_SIZE:self.m._bounds(linear, 1)
+        return self._M[linear]
+
+    def u16(self, linear):
+        if not 0 <= linear < MEM_SIZE-1:self.m._bounds(linear, 2)
+        M = self._M
+        return M[linear] | M[linear+1] << 8
+
+    def ds8(self, off):
+        return self._M[self._ds + (off & 0xFFFF)]
+
+    def ds16(self, off):
+        M, linear = self._M, self._ds + (off & 0xFFFF)
+        return M[linear] | M[linear+1] << 8
+
+    def farptr(self, linear):
+        if not 0 <= linear < MEM_SIZE-3:self.m._bounds(linear, 4)
+        M = self._M
+        return M[linear] | M[linear+1] << 8, M[linear+2] | M[linear+3] << 8
+
     def w8(self, linear, value, at):
         if 0 <= linear < MEM_SIZE and not self._W[linear]:
             self._M[linear] = value & 0xFF
@@ -143,17 +163,13 @@ class _PortMemory(MachineMem):
     def wds16(self, off, value, at):
         self.w16(self._ds + (off & 0xFFFF), value, at)
 
-    def set_reg(self, name, value):
-        m = self.m
-        if m.io_tap is None and _set_plain(m._registers, name, value):
-            return
-        m.set_reg(name, value)
 
-    def ss_lin(self, off):
-        m = self.m
-        if m.io_tap is None:
-            return (m._registers['ss'] & 0xFFFF) * 16 + (off & 0xFFFF)
-        return m.reg("ss") * 16 + (off & 0xFFFF)
+if native is not None:
+    class _CompiledMemory(native.FastMem, _PlainMemory):
+        """T151: _PortMemory with its hot reads and writes as C."""
+        def __init__(self, machine, keys=None):
+            _PlainMemory.__init__(self, machine, keys)
+            self.bind(machine)
 
 
 class PortMachine(Machine):
@@ -162,7 +178,7 @@ class PortMachine(Machine):
         if len(memory) < MEM_SIZE:
             raise ValueError(f'the image holds {len(memory)} bytes; {MEM_SIZE} are needed')
         self._memory = bytearray(memory[:MEM_SIZE])
-        self._registers = {name.lower(): 0 for name in REGS}
+        self._registers = {name.lower(): 0 for name in REGS} if native is None else native.Registers()
         # x86 reserved flag bit1, independently checked against the reference API
         # by out/T78a/register-controls-v1.json; other supplied bits are retained.
         self._registers['eflags'] = 2
@@ -185,7 +201,7 @@ class PortMachine(Machine):
         self.running = False
 
     def port_memory(self, keys=None):
-        return _PortMemory(self, keys)
+        return _PortMemory(self, keys) if native is None else _CompiledMemory(self, keys)
 
     @staticmethod
     def _bounds(linear, n):
@@ -322,6 +338,9 @@ class PortMachine(Machine):
         registers, handlers, ports, frames = self._registers, self._handlers, self._ports, self.frames
         plain = self.io_tap is None and self.site_tap is None
         try:
+            if plain and native is not None:
+                native.loop(self, until, timeout_s, NOOP, time.monotonic, time.process_time)
+                return self.stop_reason
             while plain:                # T150: the loop below in one frame, for a machine nobody taps
                 pc = (registers['cs'] & 0xFFFF)*16 + (registers['eip'] & 0xFFFF) if self._pc_override is None else self._pc_override
                 if pc==until:return self.stop_reason

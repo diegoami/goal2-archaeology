@@ -30,6 +30,7 @@ flag is left as it came: a difference there is counted as scratch by the proof, 
 import struct
 
 from . import Registry
+from ._compiled import native
 from .mem import PortError, s16
 from .pilot import rand
 
@@ -57,6 +58,33 @@ def args(mem, n):
     """The first n words of the stack arguments of the routine running (arg 0 nearest the return address): one read."""
     sp, far = mem._entries[-1]
     return struct.unpack("<%dH" % n, mem.read(mem.ss_lin(sp + (4 if far else 2)), 2 * n))
+
+
+def write_runs(mem, pend):
+    """The stack words collected in `pend`, written to memory in order (later writes win), one write per run of bytes."""
+    at = mem._at(STACK_AT)
+    if len(pend) == 1:
+        addr, data = pend[0]
+        mem._write(addr, len(data), int.from_bytes(data, "little"), at)
+    else:
+        lo = min(a for a, _ in pend)
+        hi = max(a + len(d) for a, d in pend)
+        buf = bytearray(hi - lo)
+        seen = bytearray(hi - lo)
+        for a, d in pend:
+            buf[a - lo:a - lo + len(d)] = d
+            seen[a - lo:a - lo + len(d)] = b"\x01" * len(d)
+        i, n = 0, hi - lo
+        while i < n:
+            if seen[i]:
+                j = i
+                while j < n and seen[j]:
+                    j += 1
+                mem._write(lo + i, j - i, int.from_bytes(buf[i:j], "little"), at)
+                i = j
+            else:
+                i += 1
+    del pend[:]
 
 
 class Regs:
@@ -171,34 +199,9 @@ class Regs:
             self._pending.append((a, data))
 
     def flush(self):
-        """The stack words collected so far, written to memory in order (later writes win), one write per run of bytes."""
-        pend = self._pending
-        if not pend:
-            return
-        mem = self._mem
-        at = mem._at(STACK_AT)
-        if len(pend) == 1:
-            addr, data = pend[0]
-            mem._write(addr, len(data), int.from_bytes(data, "little"), at)
-        else:
-            lo = min(a for a, _ in pend)
-            hi = max(a + len(d) for a, d in pend)
-            buf = bytearray(hi - lo)
-            seen = bytearray(hi - lo)
-            for a, d in pend:
-                buf[a - lo:a - lo + len(d)] = d
-                seen[a - lo:a - lo + len(d)] = b"\x01" * len(d)
-            i, n = 0, hi - lo
-            while i < n:
-                if seen[i]:
-                    j = i
-                    while j < n and seen[j]:
-                        j += 1
-                    mem._write(lo + i, j - i, int.from_bytes(buf[i:j], "little"), at)
-                    i = j
-                else:
-                    i += 1
-        del pend[:]
+        """The stack words collected so far, written to memory."""
+        if self._pending:
+            write_runs(self._mem, self._pending)
 
     # -- flags
     def cld(self):
@@ -355,6 +358,11 @@ class Regs:
     def bp(self, value):
         self._bp = value & 0xFFFF
         self._dirty |= 256
+
+
+PythonRegs = Regs
+if native is not None:            # T151: the same registers as C data
+    Regs = native.Regs
 
 
 def invoke(mem, R, cs_paragraph, ret_ip, core, *args, pushes=()):

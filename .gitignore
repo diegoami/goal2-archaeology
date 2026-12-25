@@ -3,3 +3,7 @@ scratch/
 __pycache__/
 .claude/settings.local.json*
 hs_err_pid*.log
+
+# The engine's optional compiled part (T151), built where it is wanted
+_fast.*.so
+_fast.*.pyd

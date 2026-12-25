@@ -98,13 +98,14 @@ jobs:
       # The static tools need capstone, and the released-file tests the artifact fetched above.
       # The emulator tests (tests/test_emul_*.py and the other modules that import unicorn) need unicorn,
       # pinned at the 2.1.4 the engine work and E018's records use (issue #304): without it they skip.
+      # tests/test_fast_engine_t151.py builds the engine's optional compiled part with the pinned Cython (T151): without it they skip.
       - if: steps.gate.outputs.code == 'true'
         uses: actions/cache@v4
         with:
           path: ~/.cache/pip
-          key: pip-${{ runner.os }}-${{ hashFiles('tools/static/requirements.txt', 'runtime/emul/requirements.txt') }}
+          key: pip-${{ runner.os }}-${{ hashFiles('tools/static/requirements.txt', 'runtime/emul/requirements.txt', 'tools/fast_engine_requirements.txt') }}
       - if: steps.gate.outputs.code == 'true'
-        run: pip install -r tools/static/requirements.txt -r runtime/emul/requirements.txt
+        run: pip install -r tools/static/requirements.txt -r runtime/emul/requirements.txt -r tools/fast_engine_requirements.txt
       - if: steps.gate.outputs.code == 'true' && matrix.group == 'general'
         run: python3 -m unittest discover -s tests/static -v
       # T34: the human-recorder tests need a nested X display stack (Xephyr inside Xvfb) and the
@@ -127,6 +128,8 @@ jobs:
           sudo apt-get install -y -o Dir::Cache::Archives="$HOME/apt-archives" \
             xvfb xserver-xephyr xinput xdotool x11-utils ffmpeg dosbox-x
           sudo chown -R "$(id -u):$(id -g)" ~/apt-archives
+          # The pinned DOSBox-X beside the runner's own (#117, #712): Ubuntu 26.04 packages 2026.01.02 only.
+          bash setup/dosbox-x-2024.03.01.sh
       # The record tools, their tests and fixtures (the fetched checker and artifact stay in .cache/).
       # The six slow modules (tools/ci_gate.py SLOW) run only when the gate names them.
       - if: steps.gate.outputs.code == 'true'
