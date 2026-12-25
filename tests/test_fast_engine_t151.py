@@ -30,7 +30,7 @@ def problem():
     if sys.implementation.name != "cpython":
         return "the compiled part is for CPython and Pyodide"
     if importlib.util.find_spec("Cython") is None:
-        return "Cython not installed"
+        return "Cython not installed (pip install -r tools/fast_engine_requirements.txt)"
     return None if shutil.which("cc") or shutil.which("gcc") else "no C compiler"
 
 
