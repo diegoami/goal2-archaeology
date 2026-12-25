@@ -128,6 +128,8 @@ jobs:
           sudo apt-get install -y -o Dir::Cache::Archives="$HOME/apt-archives" \
             xvfb xserver-xephyr xinput xdotool x11-utils ffmpeg dosbox-x
           sudo chown -R "$(id -u):$(id -g)" ~/apt-archives
+          # The pinned DOSBox-X beside the runner's own (#117, #712): Ubuntu 26.04 packages 2026.01.02 only.
+          bash setup/dosbox-x-2024.03.01.sh
       # The record tools, their tests and fixtures (the fetched checker and artifact stay in .cache/).
       # The six slow modules (tools/ci_gate.py SLOW) run only when the gate names them.
       - if: steps.gate.outputs.code == 'true'

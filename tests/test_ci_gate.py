@@ -386,6 +386,12 @@ class Workflow(unittest.TestCase):
         step = [l for l in self.TEXT.splitlines() if l.strip().startswith("run: pip install")]
         self.assertIn("-r tools/fast_engine_requirements.txt", step[0])
 
+    def test_the_human_sittings_get_the_pinned_dosbox_x(self):
+        """Issue #712: the runners' Ubuntu 26.04 packages 2026.01.02 only, which the recorder refuses (#117)."""
+        packages, pinned = self.TEXT.index("xvfb xserver-xephyr"), self.TEXT.index("bash setup/dosbox-x-2024.03.01.sh")
+        self.assertLess(packages, pinned)               # the bundle uses the libraries the package brings
+        self.assertLess(pinned, self.TEXT.index("ci_gate.py run-tests"))
+
     def test_the_merge_commit_of_a_research_pr_skips_quick_on_main(self):
         self.assertIn("!startsWith(github.event.head_commit.message, 'Merge pull request #')", self.TEXT)
 
