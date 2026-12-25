@@ -217,3 +217,4 @@ exists.
 - [T146](T146.md): the fixture list for goal2's v0.2: a ticked fixture of two computer sides is asked once and played with no managed side on the sealed route (#570), and cancelling or rearranging one's own friendly through `1771:7BA2` is proved against the original under Unicorn with its key scripts and its effect on the next Play (#571); F041, E044 (goal2's request, owner 2026-12-16).
 - [T148](T148.md): `Match.quick()`, the original's R in play without a decision and without a managed side, so a watched computer match can go to the quick result (#756; goal2 #1177).
 - [T149](T149.md): the port's time limit counts work, so a computer that slept or was busy does not end a match (#758; goal2 #565).
+- [T150](T150.md): a faster engine, part 1: shorter paths for the port's registers, memory and calls, the results unchanged (#760; goal2 #1130).

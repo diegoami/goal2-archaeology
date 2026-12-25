@@ -61,20 +61,50 @@ def _register(name):
 
 
 class _PortMemory(MachineMem):
-    def read(self, linear, n):
-        # As MachineMem's native read, a port's own read is not a kit IO-tap read.
-        self.m._bounds(linear, n)
-        return bytes(self.m._memory[linear:linear+n])
+    """[T150] The port's view with direct access to the plain machine's bytes: a read of the port's own is never tapped, and
+    a write reaches a listener only where one is (`_watched`, kept by PortMachine._add_write)."""
+    def __init__(self, machine, keys=None):
+        MachineMem.__init__(self, machine, keys)
+        self._M, self._W, self._ds = machine._memory, machine._watched, machine.DS * 16
 
-    # T117: the view's hottest reads, one call each. A read of the port's own is never tapped (above),
-    # so u8/u16 need no tap check; a register read takes the machine's path whenever an io_tap listens.
+    def read(self, linear, n):
+        self.m._bounds(linear, n)
+        return bytes(self._M[linear:linear+n])
+
     def u8(self, linear):
-        self.m._bounds(linear, 1)
-        return self.m._memory[linear]
+        if not 0 <= linear < MEM_SIZE:self.m._bounds(linear, 1)
+        return self._M[linear]
 
     def u16(self, linear):
-        self.m._bounds(linear, 2)
-        return int.from_bytes(self.m._memory[linear:linear+2], "little")
+        if not 0 <= linear < MEM_SIZE-1:self.m._bounds(linear, 2)
+        M = self._M
+        return M[linear] | M[linear+1] << 8
+
+    def ds8(self, off):
+        return self._M[self._ds + (off & 0xFFFF)]
+
+    def ds16(self, off):
+        M, linear = self._M, self._ds + (off & 0xFFFF)
+        return M[linear] | M[linear+1] << 8
+
+    def farptr(self, linear):
+        if not 0 <= linear < MEM_SIZE-3:self.m._bounds(linear, 4)
+        M = self._M
+        return M[linear] | M[linear+1] << 8, M[linear+2] | M[linear+3] << 8
+
+    @property
+    def plain_registers(self):
+        m = self.m
+        return m._registers if m.io_tap is None else None
+
+    def stack_raw(self):
+        """(SS, the memory when nothing listens on the stack's segment, else None)."""
+        m = self.m
+        ss = self.reg("ss")
+        clear = m._clear.get(ss)
+        if clear is None:
+            clear = m._clear[ss] = not any(b <= ss*16+0x10000 and e >= ss*16 for b, e, _, _ in m._writes)
+        return ss, self._M if clear else None
 
     def reg(self, name):
         m = self.m
@@ -85,8 +115,6 @@ class _PortMemory(MachineMem):
                 return m._registers[base] >> shift & mask
         return m.reg(name)
 
-    # T117: Mem's write path in one layer (Mem.w8/w16 -> _write -> Machine.write_as), the
-    # instruction's address from the same cache.
     def _at(self, at):
         cache = self.__dict__.get("_at_cache")
         if cache is not None:
@@ -96,10 +124,24 @@ class _PortMemory(MachineMem):
         return MachineMem._at(self, at)
 
     def w8(self, linear, value, at):
-        self.m.write_as(linear, 1, value & 0xFF, self._at(at))
+        if 0 <= linear < MEM_SIZE and not self._W[linear]:
+            self._M[linear] = value & 0xFF
+        else:
+            self.m.write_as(linear, 1, value & 0xFF, self._at(at))
 
     def w16(self, linear, value, at):
-        self.m.write_as(linear, 2, value & 0xFFFF, self._at(at))
+        if 0 <= linear < MEM_SIZE-1 and not self._W[linear]:
+            M = self._M
+            M[linear] = value & 0xFF
+            M[linear+1] = value >> 8 & 0xFF
+        else:
+            self.m.write_as(linear, 2, value & 0xFFFF, self._at(at))
+
+    def wds8(self, off, value, at):
+        self.w8(self._ds + (off & 0xFFFF), value, at)
+
+    def wds16(self, off, value, at):
+        self.w16(self._ds + (off & 0xFFFF), value, at)
 
     def set_reg(self, name, value):
         m = self.m
@@ -132,6 +174,9 @@ class PortMachine(Machine):
         self._handlers, self._ports = {}, {}
         self._resume_lin = self._pc_override = self.no_replay_at = None
         self._writes, self.frames = [], []
+        self._watched = bytearray(MEM_SIZE)   # T150: 1 where a write that starts there reaches a listener
+        self._clear = {}
+        self._calls = {}
         self._writes_now = ()       # T117: _writes as a tuple, replaced (never changed) by _add_write,
         self._writes_span = (1, 0)  # and the lowest begin/highest end of all of them (none: empty)
         self.muted = False
@@ -190,6 +235,9 @@ class PortMachine(Machine):
     def _add_write(self, begin, end, fn, recorder):
         self._writes.append((begin, end, fn, recorder))
         self._writes_now = tuple(self._writes)
+        lo, hi = max(0, begin), min(MEM_SIZE-1, end)
+        self._watched[lo:hi+1] = b'\x01' * (hi+1-lo)
+        self._clear.clear()
         self._writes_span = (min(w[0] for w in self._writes), max(w[1] for w in self._writes))
 
     def write_as(self, linear, size, value, at):
@@ -271,7 +319,34 @@ class PortMachine(Machine):
         # up; over it, the process's own processor time decides, so neither has a computer busy with something else.
         spent, last, started = 0.0, time.monotonic(), time.process_time()
         self.running = True
+        registers, handlers, ports, frames = self._registers, self._handlers, self._ports, self.frames
+        plain = self.io_tap is None and self.site_tap is None
         try:
+            while plain:                # T150: the loop below in one frame, for a machine nobody taps
+                pc = (registers['cs'] & 0xFFFF)*16 + (registers['eip'] & 0xFFFF) if self._pc_override is None else self._pc_override
+                if pc==until:return self.stop_reason
+                now = time.monotonic()
+                spent += now-last if now-last < 1.0 else 1.0
+                last = now
+                if spent > timeout_s:
+                    spent = time.process_time()-started
+                    if spent > timeout_s:raise PortError('plain dispatch time limit exceeded')
+                here = handlers.get(pc)
+                if here and (len(here) > 1 or here[0] is not NOOP):self._dispatch(pc)
+                else:
+                    self._resume_lin = None
+                    runner = ports.get(pc)
+                    if runner is not None:runner(self)
+                    else:
+                        frame = frames[-1] if frames else None
+                        if frame is not None and frame.ret_lin==pc and frame.returned(self):
+                            frames.pop();frame.resume(self)
+                        else:raise PortError('no registered port/return at '+self.where(self.reg('cs'), self.reg('ip')))
+                    if self.stop_reason is not None:self.no_replay_at = self.pc()
+                if self.error is not None:
+                    error, self.error = self.error, None
+                    raise error
+                if self.stop_reason is not None:return self.stop_reason
             while True:
                 # T117: pc() once a step; an io_tap is told of both calls, as before.
                 pc = self.pc()
