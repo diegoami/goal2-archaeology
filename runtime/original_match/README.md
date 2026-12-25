@@ -52,6 +52,13 @@ match, and the kit's check, are the original's from a state and the tables
 
     python3 -m goal2.engine.original_match.check --engine port --no-unicorn --state STATE.json --tables DIR --family
 
+## The optional compiled part (T151)
+
+`port/_fast.pyx` does the plain engine's registers, memory view, port frames and loop as C data, and nothing of the game's rules. It is not needed and
+not committed built: `python3 tools/build_fast_engine.py` (goal2-archaeology) makes it beside its source, for this Python or, with `--wasm`, for
+Pyodide. `port/_compiled.py` loads it when it is there; `GOAL2_ENGINE_PYTHON=1` keeps the Python, which is the reference and gives the same results.
+It is for CPython and the browser: PyPy never loads it.
+
 ## Get it (once)
 
 1. **Vendor** this folder byte for byte into `goal2/engine/original_match/` and add a PROVENANCE row per file
