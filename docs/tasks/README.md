@@ -219,3 +219,4 @@ exists.
 - [T149](T149.md): the port's time limit counts work, so a computer that slept or was busy does not end a match (#758; goal2 #565).
 - [T150](T150.md): a faster engine, part 1: shorter paths for the port's registers, memory and calls, the results unchanged (#760; goal2 #1130).
 - [T151](T151.md): a faster engine, part 2: the same machinery as an optional C module, for goal2's web build (#760; goal2 #1130).
+- [T152](T152.md): a player's position at an ordinary pause (#763; goal2 #1223).
