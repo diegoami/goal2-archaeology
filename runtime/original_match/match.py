@@ -428,7 +428,8 @@ class Match:
     def configure_route_entry(self, *, captain=None, substitutions=None, ticks=False,
                               record_draws=False, set_piece=False, live_players=False,
                               substitution_control=False, pre_match_edits=False, extra_players=None,
-                              post_match_review=False, headless_debug=False, debug_run_id=None):
+                              post_match_review=False, headless_debug=False, debug_run_id=None,
+                              debug_controllers=None):
         """Configure this actual held route Match exactly once, before events run.
 
         Configuration changes no guest memory, CPU, fixture, setup or RNG. The
@@ -444,6 +445,8 @@ class Match:
         can give a local harness one opponent defence-system intervention. The
         harness supplies a unique debug_run_id and uses the headless_debug view
         before independently answering Play with the normal managed-side API.
+        debug_controllers [Goal2 Lab #14] opts into setup for both fixture sides.
+        Its pair of native/script assignments is in fixture-slot order.
         """
         entry = getattr(self, '_route_entry', None)
         if (type(self) is not Match or entry is None or entry[0] is not self
@@ -463,8 +466,8 @@ class Match:
             if (self.engine != 'port' or self.side is None or not pre_match_edits
                     or type(debug_run_id) is not str or not debug_run_id.strip()):
                 raise ValueError('headless debug requires a managed port entry, pre_match_edits and a run ID')
-        elif debug_run_id is not None:
-            raise ValueError('debug_run_id requires headless_debug=True')
+        elif debug_run_id is not None or debug_controllers is not None:
+            raise ValueError('debug_run_id and debug_controllers require headless_debug=True')
         if captain is not None and (type(captain) is not int or not 1 <= captain <= 3060
                 or self.side is None or captain not in self._squad(self.opts['managed'])[:11]):
             raise ValueError('route entry captain must belong to the current managed eleven')
@@ -482,8 +485,12 @@ class Match:
         if extended:
             options["extra_players"]=list(extra_players)
         if headless_debug:
-            from .headless_debug import HeadlessDebug
-            self._headless_debug = HeadlessDebug(self, debug_run_id)
+            if debug_controllers is None:
+                from .headless_debug import HeadlessDebug
+                self._headless_debug = HeadlessDebug(self, debug_run_id)
+            else:
+                from .headless_setup import HeadlessSetup
+                self._headless_debug = HeadlessSetup(self, debug_run_id, debug_controllers, extended)
         self.opts = options
         if extended:
             self.st["national_roster"]=extended
