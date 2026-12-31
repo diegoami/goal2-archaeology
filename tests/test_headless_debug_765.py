@@ -27,7 +27,13 @@ HOLLAND, EIRE = 20, 8
 
 
 def digest(value):
-    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    def encode(raw):
+        if isinstance(raw, bytes):
+            return {"bytes_hex": raw.hex()}
+        raise TypeError(f"cannot hash trace value of type {type(raw).__name__}")
+
+    encoded = json.dumps(value, sort_keys=True, separators=(",", ":"), default=encode)
+    return hashlib.sha256(encoded.encode()).hexdigest()
 
 
 def fixture_input():
