@@ -32,12 +32,14 @@ def _words(values):
 class HeadlessSetup:
     """One validated setup transaction per scripted side, in fixture-slot order."""
 
+    admitted_kinds = (1,)
+
     def __init__(self, match, run_id, controllers, extended):
         if (type(controllers) not in (tuple, list) or len(controllers) != 2
                 or any(label not in ("native", "script") for label in controllers)):
             raise ValueError("debug controllers need native/script for each fixture slot")
-        if match.opts["kind"] != 1 or extended:
-            raise ValueError("two-sided setup currently admits original friendlies with ordinary squads")
+        if match.opts["kind"] not in self.admitted_kinds or extended:
+            raise ValueError("fixture kind or squad is outside the admitted two-sided setup routes")
         self._match = match
         self._run_id = run_id
         self._fixture = tuple(match.opts[key] for key in ("index", "kind", *TEAM_KEYS))

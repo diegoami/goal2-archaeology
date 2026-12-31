@@ -778,3 +778,35 @@ policy applies after review.
 [confirmed: F329–F347 in `static/goal-exe/code/seg_0791_23.asm`]
 The quick-result flag gates the summary save prompt separately from the review
 callback. Managed quick results can reach the same review stop.
+
+### Local live decisions
+
+[Goal2 Lab #15](https://github.com/diegoami/Goal2-lab/issues/15) extends the
+managed Python route with `debug_live=True`. This requires two explicitly
+assigned controllers and native substitution control. The admitted fixture
+kinds are ordinary friendlies (1) and the cup route (200), with no expanded
+squad. `Match.debug_fixture` provides the same local authority on a disposable
+synthetic start. Its image supplies the initial random state unless the caller
+provides a seed.
+
+1. Complete setup or hold separately for each scripted side.
+2. On each live decision, read `live_view()`. Submit an advertised action
+   or hold for each listed side in order, then call `advance_live(decision)`.
+3. Read the official result after draining the events. Engine-level save and
+   restore stay disabled for debug matches. Repeat from the pinned input.
+
+Both sides can edit defence, individual tactic overrides and marking at
+eligible menu stops. The fixed defence action declares an inclusive minute
+window and a list of eligible stops. The engine reapplies it at those stops
+and records its effective readback. The native AI runs between stops. Native
+tactic-byte writes remain visible through `native_changes`.
+
+At half-time and extra-time stops, either scripted side can exchange two
+eligible players. The native exchange at 0791:C88D and 0791:C5DC owns the
+pitch update, withdrawal status and allowance decrement. At an accepted
+substitution notice, the same exchange is offered to the side whose bench
+is open. The native selected side also owns paused position edits,
+substitution requests and cancellations, and eligible set-piece and
+shootout prompts. A scripted controller on the other side uses those
+choices only when the original exposes that side's prompt. Current
+coverage does not include an opposing-side pause request or expanded squads.
