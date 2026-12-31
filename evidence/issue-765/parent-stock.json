@@ -1,0 +1,72 @@
+{
+  "before": {
+    "captain_input": 381,
+    "clock": [
+      0,
+      0
+    ],
+    "lineups_sha256": "0378691a5439a84f4050136f13a76a9a33e9ee63345659dbb463429a8f00a41f",
+    "masks": {
+      "8": 71,
+      "20": 241
+    },
+    "score": [
+      0,
+      0
+    ],
+    "seed": 8457
+  },
+  "captain_accepted": 381,
+  "decisions": [
+    "pre_match",
+    "half_time"
+  ],
+  "draws": 192438,
+  "draws_sha256": "43c3c669ce72e430cc019ce712d6ee7c2605b6d418ca7092b6b945bf49fb2550",
+  "effective": {
+    "8": {
+      "minute": 0,
+      "player": 147,
+      "site": "0791:4689",
+      "subtick": 0,
+      "ticks": 48,
+      "value": 0
+    },
+    "20": {
+      "minute": 1,
+      "player": 381,
+      "site": "0791:4689",
+      "subtick": 32,
+      "ticks": 53,
+      "value": 1
+    }
+  },
+  "events_sha256": "441f086ee058add8ec40460bed5a94ac70c9329a81c5b57db120e771b1935e49",
+  "final_state_sha256": "cc13f151f6c642f96dc5f2fda80b7df1f73a8ad1389ae39dce966755c5c08105",
+  "first_tick": {
+    "masks": {
+      "8": 71,
+      "20": 241
+    },
+    "minute": 0,
+    "pitch_sha256": "794b26f44853112766cded47c940f8d2a48ed027e6c6567f59527ec1bce9f71a",
+    "subtick": 0
+  },
+  "immediate": {
+    "8": 71,
+    "20": 241
+  },
+  "match_result_sha256": "0bebc3cd4239cfd062f5b2a7e3820782ee59fc998ed60101f26a9b2c92566746",
+  "official_fixture": {
+    "first": 8,
+    "fixture": 9,
+    "kind": 1,
+    "score": [
+      0,
+      1
+    ],
+    "second": 20,
+    "winner_flag": 1
+  },
+  "prefix_sha256": "e8b862f0610766ecbe628b1ccb3d332fa8d516a927e5d4a970e677f287e970f3"
+}

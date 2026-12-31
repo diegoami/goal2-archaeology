@@ -1,0 +1,1164 @@
+{
+  "backend": "port",
+  "date": "1990-12-25",
+  "goal_dat_sha256": "bc5e5c04434d31f350eb7803afc3810333393e049d50dde559797a5b068c60ca",
+  "rules": "original friendly",
+  "runs": [
+    {
+      "fixture": [
+        9,
+        1,
+        8,
+        20
+      ],
+      "managed": 20,
+      "mode": "stock",
+      "native_changes": [],
+      "receipt": null,
+      "refusals": [
+        {
+          "case": "stock opponent input",
+          "error": "Match.answer() got an unexpected keyword argument 'country'"
+        }
+      ],
+      "source_sha256": "229769ca8f6d3507da7d08fc5ff4bd5ac7194f3607a56faa1172beb026c028c4",
+      "target": 8,
+      "trace": {
+        "before": {
+          "captain_input": 381,
+          "clock": [
+            0,
+            0
+          ],
+          "lineups_sha256": "0378691a5439a84f4050136f13a76a9a33e9ee63345659dbb463429a8f00a41f",
+          "masks": {
+            "8": 71,
+            "20": 241
+          },
+          "score": [
+            0,
+            0
+          ],
+          "seed": 8457
+        },
+        "captain_accepted": 381,
+        "decisions": [
+          "pre_match",
+          "half_time"
+        ],
+        "draws": 192438,
+        "draws_sha256": "43c3c669ce72e430cc019ce712d6ee7c2605b6d418ca7092b6b945bf49fb2550",
+        "effective": {
+          "8": {
+            "minute": 0,
+            "player": 147,
+            "site": "0791:4689",
+            "subtick": 0,
+            "ticks": 48,
+            "value": 0
+          },
+          "20": {
+            "minute": 1,
+            "player": 381,
+            "site": "0791:4689",
+            "subtick": 32,
+            "ticks": 53,
+            "value": 1
+          }
+        },
+        "events_sha256": "441f086ee058add8ec40460bed5a94ac70c9329a81c5b57db120e771b1935e49",
+        "final_state_sha256": "cc13f151f6c642f96dc5f2fda80b7df1f73a8ad1389ae39dce966755c5c08105",
+        "first_tick": {
+          "masks": {
+            "8": 71,
+            "20": 241
+          },
+          "minute": 0,
+          "pitch_sha256": "794b26f44853112766cded47c940f8d2a48ed027e6c6567f59527ec1bce9f71a",
+          "subtick": 0
+        },
+        "immediate": {
+          "8": 71,
+          "20": 241
+        },
+        "match_result_sha256": "0bebc3cd4239cfd062f5b2a7e3820782ee59fc998ed60101f26a9b2c92566746",
+        "official_fixture": {
+          "first": 8,
+          "fixture": 9,
+          "kind": 1,
+          "score": [
+            0,
+            1
+          ],
+          "second": 20,
+          "winner_flag": 1
+        },
+        "prefix_sha256": "e8b862f0610766ecbe628b1ccb3d332fa8d516a927e5d4a970e677f287e970f3"
+      }
+    },
+    {
+      "fixture": [
+        9,
+        1,
+        8,
+        20
+      ],
+      "managed": 20,
+      "mode": "hold",
+      "native_changes": [],
+      "receipt": {
+        "after": {
+          "minute": 0,
+          "subtick": 0,
+          "teams": [
+            {
+              "controller": "cpu",
+              "defence_system": "half_pitch",
+              "eleven": [
+                152,
+                143,
+                142,
+                144,
+                145,
+                155,
+                147,
+                148,
+                156,
+                158,
+                159
+              ],
+              "slot": 0,
+              "tactics": 71,
+              "team": 8
+            },
+            {
+              "controller": "managed",
+              "defence_system": "full_pitch",
+              "eleven": [
+                381,
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389,
+                390,
+                391
+              ],
+              "slot": 1,
+              "tactics": 241,
+              "team": 20
+            }
+          ],
+          "ticks": 0
+        },
+        "applications": 0,
+        "before": {
+          "minute": 0,
+          "subtick": 0,
+          "teams": [
+            {
+              "controller": "cpu",
+              "defence_system": "half_pitch",
+              "eleven": [
+                152,
+                143,
+                142,
+                144,
+                145,
+                155,
+                147,
+                148,
+                156,
+                158,
+                159
+              ],
+              "slot": 0,
+              "tactics": 71,
+              "team": 8
+            },
+            {
+              "controller": "managed",
+              "defence_system": "full_pitch",
+              "eleven": [
+                381,
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389,
+                390,
+                391
+              ],
+              "slot": 1,
+              "tactics": 241,
+              "team": 20
+            }
+          ],
+          "ticks": 0
+        },
+        "command": {
+          "action": "hold",
+          "action_id": "decision-1",
+          "decision": 1,
+          "fixture": [
+            9,
+            1,
+            8,
+            20
+          ],
+          "phase": "pre_match",
+          "revision": 1,
+          "run_id": "765-20-hold",
+          "slot": 0,
+          "tactic": null,
+          "team": 8,
+          "value": null
+        },
+        "revision": 2,
+        "status": "held"
+      },
+      "refusals": [
+        {
+          "case": "invalid opt-in",
+          "error": "headless debug requires a managed port entry, pre_match_edits and a run ID"
+        },
+        {
+          "case": "identical duplicate",
+          "returned_original_receipt": true
+        },
+        {
+          "case": "contradictory duplicate",
+          "error": "headless debug action ID already used with a different payload"
+        },
+        {
+          "case": "second action",
+          "error": "stale or consumed headless debug revision"
+        },
+        {
+          "case": "actual later stop",
+          "error": "headless debug requires the retained pre_match stop"
+        }
+      ],
+      "source_sha256": "229769ca8f6d3507da7d08fc5ff4bd5ac7194f3607a56faa1172beb026c028c4",
+      "target": 8,
+      "trace": {
+        "before": {
+          "captain_input": 381,
+          "clock": [
+            0,
+            0
+          ],
+          "lineups_sha256": "0378691a5439a84f4050136f13a76a9a33e9ee63345659dbb463429a8f00a41f",
+          "masks": {
+            "8": 71,
+            "20": 241
+          },
+          "score": [
+            0,
+            0
+          ],
+          "seed": 8457
+        },
+        "captain_accepted": 381,
+        "decisions": [
+          "pre_match",
+          "half_time"
+        ],
+        "draws": 192438,
+        "draws_sha256": "43c3c669ce72e430cc019ce712d6ee7c2605b6d418ca7092b6b945bf49fb2550",
+        "effective": {
+          "8": {
+            "minute": 0,
+            "player": 147,
+            "site": "0791:4689",
+            "subtick": 0,
+            "ticks": 48,
+            "value": 0
+          },
+          "20": {
+            "minute": 1,
+            "player": 381,
+            "site": "0791:4689",
+            "subtick": 32,
+            "ticks": 53,
+            "value": 1
+          }
+        },
+        "events_sha256": "441f086ee058add8ec40460bed5a94ac70c9329a81c5b57db120e771b1935e49",
+        "final_state_sha256": "cc13f151f6c642f96dc5f2fda80b7df1f73a8ad1389ae39dce966755c5c08105",
+        "first_tick": {
+          "masks": {
+            "8": 71,
+            "20": 241
+          },
+          "minute": 0,
+          "pitch_sha256": "794b26f44853112766cded47c940f8d2a48ed027e6c6567f59527ec1bce9f71a",
+          "subtick": 0
+        },
+        "immediate": {
+          "8": 71,
+          "20": 241
+        },
+        "match_result_sha256": "0bebc3cd4239cfd062f5b2a7e3820782ee59fc998ed60101f26a9b2c92566746",
+        "official_fixture": {
+          "first": 8,
+          "fixture": 9,
+          "kind": 1,
+          "score": [
+            0,
+            1
+          ],
+          "second": 20,
+          "winner_flag": 1
+        },
+        "prefix_sha256": "e8b862f0610766ecbe628b1ccb3d332fa8d516a927e5d4a970e677f287e970f3"
+      }
+    },
+    {
+      "fixture": [
+        9,
+        1,
+        8,
+        20
+      ],
+      "managed": 20,
+      "mode": "set",
+      "native_changes": [
+        {
+          "after": "half_pitch",
+          "before": "full_pitch",
+          "country": 8,
+          "minute": 39,
+          "phase": "play",
+          "subtick": 36,
+          "writer": 79151
+        },
+        {
+          "after": "full_pitch",
+          "before": "half_pitch",
+          "country": 8,
+          "minute": 84,
+          "phase": "play",
+          "subtick": 4,
+          "writer": 139592
+        },
+        {
+          "after": "half_pitch",
+          "before": "full_pitch",
+          "country": 8,
+          "minute": 92,
+          "phase": "post_match",
+          "subtick": 36,
+          "writer": 79151
+        }
+      ],
+      "receipt": {
+        "after": {
+          "minute": 0,
+          "subtick": 0,
+          "teams": [
+            {
+              "controller": "cpu",
+              "defence_system": "full_pitch",
+              "eleven": [
+                152,
+                143,
+                142,
+                144,
+                145,
+                155,
+                147,
+                148,
+                156,
+                158,
+                159
+              ],
+              "slot": 0,
+              "tactics": 87,
+              "team": 8
+            },
+            {
+              "controller": "managed",
+              "defence_system": "full_pitch",
+              "eleven": [
+                381,
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389,
+                390,
+                391
+              ],
+              "slot": 1,
+              "tactics": 241,
+              "team": 20
+            }
+          ],
+          "ticks": 0
+        },
+        "applications": 1,
+        "before": {
+          "minute": 0,
+          "subtick": 0,
+          "teams": [
+            {
+              "controller": "cpu",
+              "defence_system": "half_pitch",
+              "eleven": [
+                152,
+                143,
+                142,
+                144,
+                145,
+                155,
+                147,
+                148,
+                156,
+                158,
+                159
+              ],
+              "slot": 0,
+              "tactics": 71,
+              "team": 8
+            },
+            {
+              "controller": "managed",
+              "defence_system": "full_pitch",
+              "eleven": [
+                381,
+                382,
+                383,
+                384,
+                385,
+                386,
+                387,
+                388,
+                389,
+                390,
+                391
+              ],
+              "slot": 1,
+              "tactics": 241,
+              "team": 20
+            }
+          ],
+          "ticks": 0
+        },
+        "command": {
+          "action": "set_team_tactic",
+          "action_id": "decision-1",
+          "decision": 1,
+          "fixture": [
+            9,
+            1,
+            8,
+            20
+          ],
+          "phase": "pre_match",
+          "revision": 1,
+          "run_id": "765-20-set",
+          "slot": 0,
+          "tactic": "defence_system",
+          "team": 8,
+          "value": "full_pitch"
+        },
+        "revision": 2,
+        "status": "applied"
+      },
+      "refusals": [
+        {
+          "case": "invalid opt-in",
+          "error": "headless debug requires a managed port entry, pre_match_edits and a run ID"
+        },
+        {
+          "case": "play without action",
+          "error": "submit a headless debug action before answering pre-match"
+        },
+        {
+          "case": "implicit resume",
+          "error": "answer the headless debug pre-match stop explicitly"
+        },
+        {
+          "case": "run",
+          "error": "headless debug command names a different run, fixture or decision"
+        },
+        {
+          "case": "fixture",
+          "error": "headless debug command names a different run, fixture or decision"
+        },
+        {
+          "case": "decision",
+          "error": "headless debug command names a different run, fixture or decision"
+        },
+        {
+          "case": "stale",
+          "error": "stale or consumed headless debug revision"
+        },
+        {
+          "case": "wrong-side",
+          "error": "headless debug command must target the opponent slot and country"
+        },
+        {
+          "case": "crossed-slot",
+          "error": "headless debug command must target the opponent slot and country"
+        },
+        {
+          "case": "wrong-phase",
+          "error": "headless debug requires the retained pre_match stop"
+        },
+        {
+          "case": "illegal",
+          "error": "only defence_system with half_pitch or full_pitch is supported"
+        },
+        {
+          "case": "wrong-type",
+          "error": "invalid headless debug command"
+        },
+        {
+          "case": "unsupported",
+          "error": "only defence_system with half_pitch or full_pitch is supported"
+        },
+        {
+          "case": "unsupported action",
+          "error": "unsupported headless debug action"
+        },
+        {
+          "case": "identical duplicate",
+          "returned_original_receipt": true
+        },
+        {
+          "case": "contradictory duplicate",
+          "error": "headless debug action ID already used with a different payload"
+        },
+        {
+          "case": "second action",
+          "error": "stale or consumed headless debug revision"
+        },
+        {
+          "case": "actual later stop",
+          "error": "headless debug requires the retained pre_match stop"
+        }
+      ],
+      "source_sha256": "229769ca8f6d3507da7d08fc5ff4bd5ac7194f3607a56faa1172beb026c028c4",
+      "target": 8,
+      "trace": {
+        "before": {
+          "captain_input": 381,
+          "clock": [
+            0,
+            0
+          ],
+          "lineups_sha256": "0378691a5439a84f4050136f13a76a9a33e9ee63345659dbb463429a8f00a41f",
+          "masks": {
+            "8": 71,
+            "20": 241
+          },
+          "score": [
+            0,
+            0
+          ],
+          "seed": 8457
+        },
+        "captain_accepted": 381,
+        "decisions": [
+          "pre_match",
+          "half_time"
+        ],
+        "draws": 193775,
+        "draws_sha256": "34bdd7ef7df89782299d9ea612804808742edc8b1db9b51e4dcb4f96936a8b83",
+        "effective": {
+          "8": {
+            "minute": 0,
+            "player": 147,
+            "site": "0791:4689",
+            "subtick": 0,
+            "ticks": 48,
+            "value": 1
+          },
+          "20": {
+            "minute": 1,
+            "player": 381,
+            "site": "0791:4689",
+            "subtick": 32,
+            "ticks": 53,
+            "value": 1
+          }
+        },
+        "events_sha256": "2bf56fe2e75b0c2b5999e416d0a6cf42a7bc7c54740db9f29bf340da67701072",
+        "final_state_sha256": "8645a91e73442095a5b1b77fc0763eb4f2ccc429ca318d09e34f3a1559ebcb49",
+        "first_tick": {
+          "masks": {
+            "8": 87,
+            "20": 241
+          },
+          "minute": 0,
+          "pitch_sha256": "794b26f44853112766cded47c940f8d2a48ed027e6c6567f59527ec1bce9f71a",
+          "subtick": 0
+        },
+        "immediate": {
+          "8": 87,
+          "20": 241
+        },
+        "match_result_sha256": "d1e1cdf61fbfe08689b11af1fe544cc6a16a1810ed61f5b349bad1165246cbec",
+        "official_fixture": {
+          "first": 8,
+          "fixture": 9,
+          "kind": 1,
+          "score": [
+            0,
+            3
+          ],
+          "second": 20,
+          "winner_flag": 1
+        },
+        "prefix_sha256": "e8b862f0610766ecbe628b1ccb3d332fa8d516a927e5d4a970e677f287e970f3"
+      }
+    },
+    {
+      "fixture": [
+        9,
+        1,
+        8,
+        20
+      ],
+      "managed": 8,
+      "mode": "hold",
+      "native_changes": [
+        {
+          "after": "half_pitch",
+          "before": "full_pitch",
+          "country": 20,
+          "minute": 81,
+          "phase": "play",
+          "subtick": 21,
+          "writer": 139634
+        },
+        {
+          "after": "full_pitch",
+          "before": "half_pitch",
+          "country": 20,
+          "minute": 92,
+          "phase": "post_match",
+          "subtick": 36,
+          "writer": 79151
+        }
+      ],
+      "receipt": {
+        "after": {
+          "minute": 0,
+          "subtick": 0,
+          "teams": [
+            {
+              "controller": "managed",
+              "defence_system": "half_pitch",
+              "eleven": [
+                141,
+                142,
+                143,
+                144,
+                145,
+                146,
+                147,
+                148,
+                149,
+                150,
+                151
+              ],
+              "slot": 0,
+              "tactics": 71,
+              "team": 8
+            },
+            {
+              "controller": "cpu",
+              "defence_system": "full_pitch",
+              "eleven": [
+                381,
+                382,
+                384,
+                394,
+                396,
+                386,
+                387,
+                398,
+                389,
+                390,
+                399
+              ],
+              "slot": 1,
+              "tactics": 241,
+              "team": 20
+            }
+          ],
+          "ticks": 0
+        },
+        "applications": 0,
+        "before": {
+          "minute": 0,
+          "subtick": 0,
+          "teams": [
+            {
+              "controller": "managed",
+              "defence_system": "half_pitch",
+              "eleven": [
+                141,
+                142,
+                143,
+                144,
+                145,
+                146,
+                147,
+                148,
+                149,
+                150,
+                151
+              ],
+              "slot": 0,
+              "tactics": 71,
+              "team": 8
+            },
+            {
+              "controller": "cpu",
+              "defence_system": "full_pitch",
+              "eleven": [
+                381,
+                382,
+                384,
+                394,
+                396,
+                386,
+                387,
+                398,
+                389,
+                390,
+                399
+              ],
+              "slot": 1,
+              "tactics": 241,
+              "team": 20
+            }
+          ],
+          "ticks": 0
+        },
+        "command": {
+          "action": "hold",
+          "action_id": "decision-1",
+          "decision": 1,
+          "fixture": [
+            9,
+            1,
+            8,
+            20
+          ],
+          "phase": "pre_match",
+          "revision": 1,
+          "run_id": "765-8-hold",
+          "slot": 1,
+          "tactic": null,
+          "team": 20,
+          "value": null
+        },
+        "revision": 2,
+        "status": "held"
+      },
+      "refusals": [
+        {
+          "case": "invalid opt-in",
+          "error": "headless debug requires a managed port entry, pre_match_edits and a run ID"
+        },
+        {
+          "case": "identical duplicate",
+          "returned_original_receipt": true
+        },
+        {
+          "case": "contradictory duplicate",
+          "error": "headless debug action ID already used with a different payload"
+        },
+        {
+          "case": "second action",
+          "error": "stale or consumed headless debug revision"
+        },
+        {
+          "case": "actual later stop",
+          "error": "headless debug requires the retained pre_match stop"
+        }
+      ],
+      "source_sha256": "d955254fbb30459b5c4747e37080f7ace88d61a4f9da7d1ac37174226f67765b",
+      "target": 20,
+      "trace": {
+        "before": {
+          "captain_input": 141,
+          "clock": [
+            0,
+            0
+          ],
+          "lineups_sha256": "6250c7fff525cc464f383c85a7cbfe20d5117a0714354b7f545625b8dadda5d5",
+          "masks": {
+            "8": 71,
+            "20": 241
+          },
+          "score": [
+            0,
+            0
+          ],
+          "seed": 4083
+        },
+        "captain_accepted": 141,
+        "decisions": [
+          "pre_match",
+          "half_time"
+        ],
+        "draws": 195136,
+        "draws_sha256": "f8698ac883b4ae0df74bce9d36ffdb482ff2fc5cb244ccde6f0907956a6a77e4",
+        "effective": {
+          "8": {
+            "minute": 0,
+            "player": 147,
+            "site": "0791:4689",
+            "subtick": 0,
+            "ticks": 48,
+            "value": 0
+          },
+          "20": {
+            "minute": 1,
+            "player": 381,
+            "site": "0791:4689",
+            "subtick": 32,
+            "ticks": 53,
+            "value": 1
+          }
+        },
+        "events_sha256": "d6cc9c963b1f484422af5a3a3c9756a5ad4e940deef26124f69dab7cb82a89bd",
+        "final_state_sha256": "1f5f0e46d04f44bdd0aed5320ae5551acee8215ba00f7eb915a5f86e7c646221",
+        "first_tick": {
+          "masks": {
+            "8": 71,
+            "20": 241
+          },
+          "minute": 0,
+          "pitch_sha256": "f950370b90373269ed8396f230b0958ffc4c96d5a3538104d2bb05a1817e0ebb",
+          "subtick": 0
+        },
+        "immediate": {
+          "8": 71,
+          "20": 241
+        },
+        "match_result_sha256": "0b63d489c45eda5d1b28cd10e2fe2369c4e60ec3347128bb2e47cdba66242f2d",
+        "official_fixture": {
+          "first": 8,
+          "fixture": 9,
+          "kind": 1,
+          "score": [
+            0,
+            2
+          ],
+          "second": 20,
+          "winner_flag": 1
+        },
+        "prefix_sha256": "60a3bb804746c66b2620698bf0c9ba6ed4e056b013e479bc0ace40574a34dff5"
+      }
+    },
+    {
+      "fixture": [
+        9,
+        1,
+        8,
+        20
+      ],
+      "managed": 8,
+      "mode": "set",
+      "native_changes": [
+        {
+          "after": "full_pitch",
+          "before": "half_pitch",
+          "country": 20,
+          "minute": 36,
+          "phase": "play",
+          "subtick": 17,
+          "writer": 79151
+        }
+      ],
+      "receipt": {
+        "after": {
+          "minute": 0,
+          "subtick": 0,
+          "teams": [
+            {
+              "controller": "managed",
+              "defence_system": "half_pitch",
+              "eleven": [
+                141,
+                142,
+                143,
+                144,
+                145,
+                146,
+                147,
+                148,
+                149,
+                150,
+                151
+              ],
+              "slot": 0,
+              "tactics": 71,
+              "team": 8
+            },
+            {
+              "controller": "cpu",
+              "defence_system": "half_pitch",
+              "eleven": [
+                381,
+                382,
+                384,
+                394,
+                396,
+                386,
+                387,
+                398,
+                389,
+                390,
+                399
+              ],
+              "slot": 1,
+              "tactics": 225,
+              "team": 20
+            }
+          ],
+          "ticks": 0
+        },
+        "applications": 1,
+        "before": {
+          "minute": 0,
+          "subtick": 0,
+          "teams": [
+            {
+              "controller": "managed",
+              "defence_system": "half_pitch",
+              "eleven": [
+                141,
+                142,
+                143,
+                144,
+                145,
+                146,
+                147,
+                148,
+                149,
+                150,
+                151
+              ],
+              "slot": 0,
+              "tactics": 71,
+              "team": 8
+            },
+            {
+              "controller": "cpu",
+              "defence_system": "full_pitch",
+              "eleven": [
+                381,
+                382,
+                384,
+                394,
+                396,
+                386,
+                387,
+                398,
+                389,
+                390,
+                399
+              ],
+              "slot": 1,
+              "tactics": 241,
+              "team": 20
+            }
+          ],
+          "ticks": 0
+        },
+        "command": {
+          "action": "set_team_tactic",
+          "action_id": "decision-1",
+          "decision": 1,
+          "fixture": [
+            9,
+            1,
+            8,
+            20
+          ],
+          "phase": "pre_match",
+          "revision": 1,
+          "run_id": "765-8-set",
+          "slot": 1,
+          "tactic": "defence_system",
+          "team": 20,
+          "value": "half_pitch"
+        },
+        "revision": 2,
+        "status": "applied"
+      },
+      "refusals": [
+        {
+          "case": "invalid opt-in",
+          "error": "headless debug requires a managed port entry, pre_match_edits and a run ID"
+        },
+        {
+          "case": "play without action",
+          "error": "submit a headless debug action before answering pre-match"
+        },
+        {
+          "case": "implicit resume",
+          "error": "answer the headless debug pre-match stop explicitly"
+        },
+        {
+          "case": "run",
+          "error": "headless debug command names a different run, fixture or decision"
+        },
+        {
+          "case": "fixture",
+          "error": "headless debug command names a different run, fixture or decision"
+        },
+        {
+          "case": "decision",
+          "error": "headless debug command names a different run, fixture or decision"
+        },
+        {
+          "case": "stale",
+          "error": "stale or consumed headless debug revision"
+        },
+        {
+          "case": "wrong-side",
+          "error": "headless debug command must target the opponent slot and country"
+        },
+        {
+          "case": "crossed-slot",
+          "error": "headless debug command must target the opponent slot and country"
+        },
+        {
+          "case": "wrong-phase",
+          "error": "headless debug requires the retained pre_match stop"
+        },
+        {
+          "case": "illegal",
+          "error": "only defence_system with half_pitch or full_pitch is supported"
+        },
+        {
+          "case": "wrong-type",
+          "error": "invalid headless debug command"
+        },
+        {
+          "case": "unsupported",
+          "error": "only defence_system with half_pitch or full_pitch is supported"
+        },
+        {
+          "case": "unsupported action",
+          "error": "unsupported headless debug action"
+        },
+        {
+          "case": "identical duplicate",
+          "returned_original_receipt": true
+        },
+        {
+          "case": "contradictory duplicate",
+          "error": "headless debug action ID already used with a different payload"
+        },
+        {
+          "case": "second action",
+          "error": "stale or consumed headless debug revision"
+        },
+        {
+          "case": "actual later stop",
+          "error": "headless debug requires the retained pre_match stop"
+        }
+      ],
+      "source_sha256": "d955254fbb30459b5c4747e37080f7ace88d61a4f9da7d1ac37174226f67765b",
+      "target": 20,
+      "trace": {
+        "before": {
+          "captain_input": 141,
+          "clock": [
+            0,
+            0
+          ],
+          "lineups_sha256": "6250c7fff525cc464f383c85a7cbfe20d5117a0714354b7f545625b8dadda5d5",
+          "masks": {
+            "8": 71,
+            "20": 241
+          },
+          "score": [
+            0,
+            0
+          ],
+          "seed": 4083
+        },
+        "captain_accepted": 141,
+        "decisions": [
+          "pre_match",
+          "half_time"
+        ],
+        "draws": 192310,
+        "draws_sha256": "02dcb8a2c22ad799a88fdd57203eea810f881eeebff6040ee76e94e93b039b70",
+        "effective": {
+          "8": {
+            "minute": 0,
+            "player": 147,
+            "site": "0791:4689",
+            "subtick": 0,
+            "ticks": 48,
+            "value": 0
+          },
+          "20": {
+            "minute": 1,
+            "player": 381,
+            "site": "0791:4689",
+            "subtick": 32,
+            "ticks": 53,
+            "value": 0
+          }
+        },
+        "events_sha256": "4b39b2629a112907110f6bf8ef0d76871dca23924770741aecf3a23036a9b475",
+        "final_state_sha256": "0896febf32a05e77af370b2a9cb8d12b889d00ba1ee7469939021209ae7a8beb",
+        "first_tick": {
+          "masks": {
+            "8": 71,
+            "20": 225
+          },
+          "minute": 0,
+          "pitch_sha256": "f950370b90373269ed8396f230b0958ffc4c96d5a3538104d2bb05a1817e0ebb",
+          "subtick": 0
+        },
+        "immediate": {
+          "8": 71,
+          "20": 225
+        },
+        "match_result_sha256": "ede9a3768b4c8e829dea455a9a908b3ea011302c4872349bfc8c98786410abf5",
+        "official_fixture": {
+          "first": 8,
+          "fixture": 9,
+          "kind": 1,
+          "score": [
+            2,
+            0
+          ],
+          "second": 20,
+          "winner_flag": 0
+        },
+        "prefix_sha256": "60a3bb804746c66b2620698bf0c9ba6ed4e056b013e479bc0ace40574a34dff5"
+      }
+    }
+  ],
+  "runtime": "3.11.17 (ec82f20141cf, Oct 13 2026, 15:02:27)",
+  "time": [
+    8,
+    0,
+    0,
+    0
+  ]
+}

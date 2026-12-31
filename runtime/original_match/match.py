@@ -428,7 +428,7 @@ class Match:
     def configure_route_entry(self, *, captain=None, substitutions=None, ticks=False,
                               record_draws=False, set_piece=False, live_players=False,
                               substitution_control=False, pre_match_edits=False, extra_players=None,
-                              post_match_review=False):
+                              post_match_review=False, headless_debug=False, debug_run_id=None):
         """Configure this actual held route Match exactly once, before events run.
 
         Configuration changes no guest memory, CPU, fixture, setup or RNG. The
@@ -440,6 +440,10 @@ class Match:
         swap pairs and pool exchanges, edit_only=True, or an empty answer
         to play) instead of the harness playing it unseen; the swaps are
         pressed through the original's own DEA6 route (route_team.PreMatchPlan).
+        headless_debug [#765]: a disposable, managed port match with pre_match_edits
+        can give a local harness one opponent defence-system intervention. The
+        harness supplies a unique debug_run_id and uses the headless_debug view
+        before independently answering Play with the normal managed-side API.
         """
         entry = getattr(self, '_route_entry', None)
         if (type(self) is not Match or entry is None or entry[0] is not self
@@ -453,8 +457,14 @@ class Match:
         flags = dict(ticks=ticks, record_draws=record_draws, set_piece=set_piece,
                      live_players=live_players, substitution_control=substitution_control,
                      pre_match_edits=pre_match_edits, post_match_review=post_match_review)
-        if any(type(value) is not bool for value in flags.values()):
+        if type(headless_debug) is not bool or any(type(value) is not bool for value in flags.values()):
             raise ValueError('route entry flags must be booleans')
+        if headless_debug:
+            if (self.engine != 'port' or self.side is None or not pre_match_edits
+                    or type(debug_run_id) is not str or not debug_run_id.strip()):
+                raise ValueError('headless debug requires a managed port entry, pre_match_edits and a run ID')
+        elif debug_run_id is not None:
+            raise ValueError('debug_run_id requires headless_debug=True')
         if captain is not None and (type(captain) is not int or not 1 <= captain <= 3060
                 or self.side is None or captain not in self._squad(self.opts['managed'])[:11]):
             raise ValueError('route entry captain must belong to the current managed eleven')
@@ -471,6 +481,9 @@ class Match:
         options.update({k: v for k, v in flags.items() if v and k not in ('ticks', 'record_draws')})
         if extended:
             options["extra_players"]=list(extra_players)
+        if headless_debug:
+            from .headless_debug import HeadlessDebug
+            self._headless_debug = HeadlessDebug(self, debug_run_id)
         self.opts = options
         if extended:
             self.st["national_roster"]=extended
@@ -699,21 +712,31 @@ class Match:
         """The decision the original waits on (its event data), or None."""
         return self.st["waiting"]
 
+    @property
+    def headless_debug(self):
+        """The local intervention capability of an explicitly configured entry, if enabled."""
+        return getattr(self, "_headless_debug", None)
+
     def events(self):
         """The match's events as they happen. A `decision` event means the original stopped and asks the
-        manager: call answer() before taking the next event (taking it without an answer plays on)."""
+        manager. Stock decisions default to Play. A debug pre-match stop requires an explicit answer."""
+        debug = self.headless_debug
         self._replay_start()
         while True:
             if self._queue:
                 ev = self._queue.pop(0)
                 if ev.kind == "decision":
                     self.st["waiting"] = dict(ev.data)
+                    if debug is not None:
+                        debug._retain()
                 self._replay_events = getattr(self, "_replay_events", 0) + 1
                 yield ev
                 continue
             if self.st["over"]:
                 return
             if self.st["waiting"] is not None:
+                if debug is not None and self.st["waiting"]["context"] == "pre_match":
+                    raise MatchError("answer the headless debug pre-match stop explicitly")
                 self.answer()
             self._advance()
 
@@ -760,6 +783,9 @@ class Match:
         # E44F Enter changes the request, and 7FCF accepts/dismisses a timed notice.
         # Validate all new inputs before consuming the waiting decision/replay.
         context = self.st["waiting"]["context"]
+        debug = self.headless_debug
+        if debug is not None:
+            debug._check_answer()
         # [designed: T145] A rename is an edit of a stopped menu, never a field of Play: the context is named in the
         # refusal. The named contexts are those whose team menu opens SELECT TEAM (E44F), where F2 is ungated.
         if names and (not edit_only or context not in NAME_CONTEXTS
@@ -2146,6 +2172,8 @@ class Match:
     def save(self):
         """The whole match now (guest memory, registers, the kit's state) as bytes; Match.load() resumes it.
         Call it between events."""
+        if self.headless_debug is not None:
+            raise MatchError("headless debug matches are disposable; replay from the original start")
         if self._menu is not None and not self.st["over"]:
             raise MatchError("save between events, not while the kit drives a screen")
         if self.m.frames and getattr(self, "_replay_origin", None) is None:
