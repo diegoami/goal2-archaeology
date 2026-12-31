@@ -1,0 +1,51 @@
+name: Issue 765 focused verification
+on:
+  push:
+    branches: [claude/issue-765-verification]
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GOAL2_ENGINE_PYTHON: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-python@v5
+        id: pypy
+        with:
+          python-version: 'pypy3.11'
+          update-environment: false
+      - run: python3 tools/fetch_artifact.py goal2-67cf27d6
+      - name: Compare parent stock, candidate stock, hold and treatment
+        env:
+          PYPY: ${{ steps.pypy.outputs.python-path }}
+        run: |
+          set -o pipefail
+          output="$RUNNER_TEMP/issue765"
+          mkdir -p "$output/base"
+          git archive 2dac08a4992e77663b412a923a4698a4ca2ffcd4 runtime/original_match | tar -x -C "$output/base"
+          PYTHONPATH="$output/base/runtime" tools/heavy.sh issue-765-stock -- "$PYPY" -m tests.test_headless_debug_765 stock > "$output/stock.json"
+          tools/heavy.sh issue-765-pairs -- "$PYPY" -m unittest -v tests.test_headless_debug_765 | tee "$output/experiment.log"
+          python3 - "$output" <<'PY'
+          import json, pathlib, sys
+          output = pathlib.Path(sys.argv[1])
+          base = json.loads((output / 'stock.json').read_text())
+          line, = [line for line in (output / 'experiment.log').read_text().splitlines() if line.startswith('ISSUE765 ')]
+          report = json.loads(line.removeprefix('ISSUE765 '))
+          assert base == report['runs'][0]['trace'], 'parent stock trace differed'
+          (output / 'paired-traces.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
+          print('ISSUE765_BASELINE ' + json.dumps(base, sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: issue-765-headless
+          path: |
+            ${{ runner.temp }}/issue765/stock.json
+            ${{ runner.temp }}/issue765/paired-traces.json
