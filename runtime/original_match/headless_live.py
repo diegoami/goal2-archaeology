@@ -4,11 +4,13 @@ from collections import Counter
 from copy import deepcopy
 import json
 
+from . import screens as S
 from .headless_debug import DEFENCE_BIT, VALUES
 from .headless_setup import HeadlessSetup, _pairs
+from .headless_opponent import BENCH, STOPS, OpponentChoices
 from .image import PLAYER_SIZE, PLAYERS_PTR, TACTICS
 from .machine import REGS
-from .match import OWN_TACTICS, PLAYER_STATUS, SENT_OFF, SUBSTITUTED_OFF, MatchError
+from .match import KEY, OWN_TACTICS, PLAYER_POSITION, PLAYER_STATUS, SENT_OFF, SUBSTITUTED_OFF, MatchError
 
 
 TACTIC_STOPS = ("half_time", "pause", "substitution", "extra_time")
@@ -32,21 +34,46 @@ class HeadlessLive(HeadlessSetup):
         self._choice = {}
         self._advancing = False
         self._bench_pick = None
+        self._opponent_choices = None
+        self._opponent_choices_enabled = False
         match.m.at("0791:C909", self._pick_incoming)
+
+    def enable_opponent_choices(self):
+        """Opt into the additional port choice sites before entering the fixture."""
+        if not self._match.st["fresh"] or self._opponent_choices_enabled:
+            raise ValueError("opposing choices must be enabled once before starting the match")
+        self._opponent_choices_enabled = True
+        if self._controllers[1 - self._match.side] == "script":
+            self._opponent_choices = OpponentChoices(self)
+
+    @property
+    def opponent_choices(self):
+        return deepcopy(self._opponent_choices.answers) if self._opponent_choices else []
+
+    def _plan(self, slot, setup, teams):
+        writes, captain = super()._plan(slot, setup, teams)
+        opposing = self._opponent_choices
+        if opposing and slot == opposing.slot and "eleven" in setup:
+            if opposing.selected_captain is not None and opposing.selected_captain not in setup["eleven"]:
+                raise ValueError("the selected opposing captain must remain in the starting eleven")
+        return writes, captain
 
     def _retain(self):
         super()._retain()
         waiting = self._match.waiting
         phase = waiting["context"]
-        if phase not in TACTIC_STOPS + MANAGED_STOPS or self._live_stop is waiting:
+        if phase not in TACTIC_STOPS + MANAGED_STOPS + STOPS or self._live_stop is waiting:
             return
         self._number += 1
         self._live_stop = waiting
         self._choice = {}
-        self._live_pending = [
-            slot for slot, owner in enumerate(self._controllers)
-            if owner == "script" and (phase in TACTIC_STOPS or slot == self._match.side)
-        ]
+        if phase in STOPS:
+            self._live_pending = [waiting["choice_slot"]]
+        else:
+            self._live_pending = [
+                slot for slot, owner in enumerate(self._controllers)
+                if owner == "script" and (phase in TACTIC_STOPS or slot == self._match.side)
+            ]
         for slot, profile in sorted(self._fixed.items()):
             self._apply_fixed(slot, profile)
 
@@ -99,6 +126,12 @@ class HeadlessLive(HeadlessSetup):
             if phase == "pause" and managed and not self._live_stop.get("substitutions_now"):
                 actions.update(request_substitution={"pending": self._live_stop["request_substitution"]},
                                position={})
+        opposing = self._opponent_choices
+        if opposing is not None and slot == opposing.slot:
+            if phase == "pause":
+                actions.update(opponent_request_substitution={"pending": opposing.requested}, opponent_position={})
+            elif phase in STOPS:
+                actions.update(opposing.actions(phase))
         if phase == "substitution_opportunity":
             actions["offer"] = {"keeper_unavailable": self._live_stop["keeper_unavailable"],
                                 "values": ["accept", "dismiss", "timeout"]}
@@ -133,6 +166,7 @@ class HeadlessLive(HeadlessSetup):
             raise ValueError("hold takes no value")
         writes = self._edit_plan(slot, mine, other, value) if action == "edit" else []
         exchange = self._exchange_plan(mine, value) if action == "exchange" else None
+        positions = self._position_plan(mine, value) if action in ("position", "opponent_position") else {}
         choice = self._choice_plan(action, value, mine)
         profile = self._fixed_plan(value) if action == "fixed_defence_system" else None
         self._failed = self._applying = True
@@ -141,6 +175,8 @@ class HeadlessLive(HeadlessSetup):
                 self._match._declare("headless live: country " + str(team), address, raw)
             if exchange:
                 self._exchange(slot, *exchange)
+            if action == "opponent_position":
+                self._opponent_positions(positions)
             if profile:
                 self._fixed[slot] = profile
                 self._apply_fixed(slot, profile)
@@ -151,6 +187,8 @@ class HeadlessLive(HeadlessSetup):
                 self._check_exchange(slot, mine, after["teams"][slot], value)
                 self._match._flush()
             self._choice.update(choice)
+            if phase == BENCH and exchange:
+                self._choice["opponent_choice"] = list(value)
             self._live_pending.pop(0)
             receipt = dict(command=command, status="queued" if choice else "held" if action == "hold" else "applied",
                            before=mine, after=after["teams"][slot], ticks=after["ticks"])
@@ -225,6 +263,12 @@ class HeadlessLive(HeadlessSetup):
         return writes
 
     def _choice_plan(self, action, value, mine):
+        if action in STOPS and action != BENCH:
+            return self._opponent_choices.select(action, value)
+        if action == "opponent_request_substitution":
+            if type(value) is not bool or value and not mine["substitutions_left"]:
+                raise ValueError("an opposing request takes a boolean and needs allowance when enabled")
+            return {"opponent_request_substitution": value}
         if action == "offer":
             if type(value) is not str or value not in ("accept", "dismiss", "timeout"):
                 raise ValueError("an offer takes accept, dismiss or timeout")
@@ -234,17 +278,7 @@ class HeadlessLive(HeadlessSetup):
                 raise ValueError("a substitution request takes a boolean and needs allowance when enabled")
             return dict(request_substitution=value, edit_only=True)
         if action == "position":
-            change = _pairs(value, "position")
-            if not change or any(w not in mine["eleven"] + mine["bench"] or not w
-                                 or type(pos) is not int or not 1 <= pos <= 13 for w, pos in change.items()):
-                raise ValueError("position takes word/role pairs for registered outfield players")
-            players = {row["player"]: row for row in mine["players"]}
-            if any(not players[w]["available"] or not players[w]["position"] for w in change):
-                raise ValueError("position takes available outfield players")
-            projected = Counter(change.get(w, players[w]["position"]) for w in mine["eleven"])
-            if any(count > 3 for role, count in projected.items() if role):
-                raise ValueError("position would exceed the original formation limit")
-            return dict(positions=change, edit_only=True)
+            return dict(positions=dict(value), edit_only=True)
         if action == "set_piece":
             if type(value) is not int or value not in self._live_stop["available"]:
                 raise ValueError("taker must be available")
@@ -255,6 +289,19 @@ class HeadlessLive(HeadlessSetup):
                 raise ValueError("shootout order takes distinct available words")
             return {"shootout_order": value}
         return {}
+
+    def _position_plan(self, mine, value):
+        change = _pairs(value, "position")
+        if not change or any(w not in mine["eleven"] + mine["bench"] or not w
+                             or type(pos) is not int or not 1 <= pos <= 13 for w, pos in change.items()):
+            raise ValueError("position takes word/role pairs for registered outfield players")
+        players = {row["player"]: row for row in mine["players"]}
+        if any(not players[w]["available"] or not players[w]["position"] for w in change):
+            raise ValueError("position takes available outfield players")
+        projected = Counter(change.get(w, players[w]["position"]) for w in mine["eleven"])
+        if any(count > 3 for role, count in projected.items() if role):
+            raise ValueError("position would exceed the original formation limit")
+        return change
 
     def _exchange_plan(self, team, value):
         if (type(value) is not list or len(value) != 2 or any(type(w) is not int or not w for w in value)
@@ -282,25 +329,51 @@ class HeadlessLive(HeadlessSetup):
         m = match.m
         seg, offset = divmod(match._country(self._countries[slot]), 16)
         absolute_slot = m.rd(0x0668 + slot, 1) + out_index + 1
+        self._bench_pick = pick
+        try:
+            self._call_stopped("0791:C88D", [0, slot, absolute_slot, offset, seg])
+        finally:
+            self._bench_pick = None
+
+    def _opponent_positions(self, positions):
+        # [confirmed: 1771:4952] R cycles the argument player's role through
+        # 4925. The same edit sets the native rebuild flag and updates marks.
+        match = self._match
+        machine = match.m
+        key = machine.DS * 16 + KEY
+        saved_key = machine.read(key, 1)
+        try:
+            for word, desired in positions.items():
+                current = match._player(word, PLAYER_POSITION)
+                for _ in range((desired - current) % S.N_POSITIONS):
+                    match._declare("headless opposing position key", key, b"R")
+                    self._call_stopped("1771:4952", [word], far=True)
+                if match._player(word, PLAYER_POSITION) != desired:
+                    raise MatchError("opposing role readback differs from the accepted position")
+        finally:
+            match._declare("restore held key after opposing position", key, saved_key)
+
+    def _call_stopped(self, address, args, *, far=False):
+        match = self._match
+        m = match.m
         regs = {reg: m.reg(reg) for reg in REGS}
         depth = len(m.frames)
         resume = m.no_replay_at, m._resume_lin, m.stop_reason
-        sentinel = 0xFFFE
-        args = [sentinel, 0, slot, absolute_slot, offset, seg]
-        sp = (m.reg("sp") - 2 * len(args)) & 0xFFFF
+        sentinel = "0791:FFFE"
+        segment, ip = (int(value, 16) for value in address.split(":"))
+        words = [0xFFFE, m.seg(0x0791), *args] if far else [0xFFFE, *args]
+        sp = (m.reg("sp") - 2 * len(words)) & 0xFFFF
         stack = m.reg("ss") * 16 + sp
-        saved = m.read(stack, 2 * len(args))
-        self._bench_pick = pick
+        saved = m.read(stack, 2 * len(words))
         try:
-            for i, word in enumerate(args):
+            for i, word in enumerate(words):
                 m.write(stack + i * 2, word.to_bytes(2, "little"))
             m.set_reg("sp", sp)
-            m.set_reg("cs", m.seg(0x0791))
-            m.set_reg("ip", 0xC88D)
-            if m.run(m.lin("0791:FFFE"), timeout_s=match.timeout_s, fresh=True) or len(m.frames) != depth:
-                raise MatchError("native exchange did not return to the held stop")
+            m.set_reg("cs", m.seg(segment))
+            m.set_reg("ip", ip)
+            if m.run(m.lin(sentinel), timeout_s=match.timeout_s, fresh=True) or len(m.frames) != depth:
+                raise MatchError("native operation did not return to the held stop")
         finally:
-            self._bench_pick = None
             m.write(stack, saved)
             for reg, word in regs.items():
                 m.set_reg(reg, word)
@@ -318,7 +391,14 @@ class HeadlessLive(HeadlessSetup):
         if (self._failed or not self._at_live_stop() or type(decision) is not int
                 or decision != self._number or self._live_pending):
             raise ValueError("advance requires the current live decision with all side inputs accepted")
-        choice = self._choice
+        choice = dict(self._choice)
+        opposing = self._opponent_choices
+        if self._live_stop["context"] in STOPS:
+            opposing.finish(choice)
+            return
+        request = choice.pop("opponent_request_substitution", None)
+        if request is not None:
+            opposing.requested = request
         if not choice and self._live_stop["context"] == "substitution_opportunity":
             choice = {"opportunity": "timeout"}
         self._advancing = True
