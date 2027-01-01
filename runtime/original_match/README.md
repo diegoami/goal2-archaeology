@@ -810,3 +810,25 @@ substitution requests and cancellations, and eligible set-piece and
 shootout prompts. A scripted controller on the other side uses those
 choices only when the original exposes that side's prompt. Current
 coverage does not include an opposing-side pause request or expanded squads.
+
+#### Optional choices for the opposing fixture side
+
+A local live debug caller can invoke `enable_opponent_choices()` once before
+reading the first event. A scripted opposing side then has these additional
+operations at native call sites.
+
+| Stop | Action and effective read |
+| --- | --- |
+| Opposing captain selection | Submit an eligible starter before the original records its captain. The accepted word survives any pre-kickoff formation rebuild and is read back as play begins. A later setup cannot withdraw the selected captain. |
+| Ordinary pause | Submit an opposing position edit through the original 1771:4952 role editor. The original rebuilds the pitch when play resumes. |
+| Ordinary pause | Queue or cancel the opposing substitution request. The managed side retains its own request and native notice. |
+| Opposing substitution check | Exchange an eligible pair at the opposing side's 0791:8062 branch, or hold and let the computer scan run. The ordinary native exchange updates the lineup and allowance. |
+| Opposing set piece | Replace the candidate from 0791:1FDD after it has selected a taker. Confirm the player used by the original restart. |
+| Opposing shootout order | Move distinct eligible players to the front of the side's native order. The original runs the kicks from that order. |
+
+The extra phases require the explicit side-bound advance. Hold keeps the
+native default. The computer retains its automatic injury handling and
+mid-match captain selection. Its optional substitution request is surfaced
+as a retained debug choice at the native stoppage, without the managed
+side's timed notice. The ordinary worker and existing local live debug modes
+keep their previous capabilities. [Engine issue #769](https://github.com/diegoami/goal2-archaeology/issues/769)
