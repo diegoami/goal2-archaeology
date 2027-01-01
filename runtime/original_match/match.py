@@ -425,11 +425,29 @@ class Match:
         self._route_entry_configured = False
         return self
 
+    @classmethod
+    def debug_fixture(cls, image, fixture, *, managed, seed, delay_byte, controllers, run_id,
+                      substitutions=None, ticks=False):
+        """Start a disposable local trial from the ordinary fixture constructor."""
+        if cls is not Match or managed not in (fixture.first, fixture.second):
+            raise ValueError("a local debug fixture needs a declared native managed side")
+        if type(run_id) is not str or not run_id.strip():
+            raise ValueError("a local debug fixture needs a run ID")
+        if seed is not None and (type(seed) is not int or not 0 <= seed <= 65535):
+            raise ValueError("a debug fixture seed must be a word or use the image seed")
+        match = cls(image, fixture, managed=managed, engine="port", seed=seed, delay_byte=delay_byte,
+                    substitutions=substitutions, ticks=ticks, set_piece=True, live_players=True,
+                    substitution_control=True, record_draws=True)
+        from .headless_live import HeadlessLive
+        match._headless_debug = HeadlessLive(match, run_id, controllers, match.opts.get("extra_players"))
+        match.opts["pre_match_edits"] = True
+        return match
+
     def configure_route_entry(self, *, captain=None, substitutions=None, ticks=False,
                               record_draws=False, set_piece=False, live_players=False,
                               substitution_control=False, pre_match_edits=False, extra_players=None,
                               post_match_review=False, headless_debug=False, debug_run_id=None,
-                              debug_controllers=None):
+                              debug_controllers=None, debug_live=False):
         """Configure this actual held route Match exactly once, before events run.
 
         Configuration changes no guest memory, CPU, fixture, setup or RNG. The
@@ -447,6 +465,7 @@ class Match:
         before independently answering Play with the normal managed-side API.
         debug_controllers [Goal2 Lab #14] opts into setup for both fixture sides.
         Its pair of native/script assignments is in fixture-slot order.
+        debug_live additionally authorizes side commands at supported native stops.
         """
         entry = getattr(self, '_route_entry', None)
         if (type(self) is not Match or entry is None or entry[0] is not self
@@ -460,8 +479,10 @@ class Match:
         flags = dict(ticks=ticks, record_draws=record_draws, set_piece=set_piece,
                      live_players=live_players, substitution_control=substitution_control,
                      pre_match_edits=pre_match_edits, post_match_review=post_match_review)
-        if type(headless_debug) is not bool or any(type(value) is not bool for value in flags.values()):
+        if type(headless_debug) is not bool or type(debug_live) is not bool or any(type(value) is not bool for value in flags.values()):
             raise ValueError('route entry flags must be booleans')
+        if debug_live and (not headless_debug or debug_controllers is None or not substitution_control):
+            raise ValueError("live debug requires two-side setup and native substitution control")
         if headless_debug:
             if (self.engine != 'port' or self.side is None or not pre_match_edits
                     or type(debug_run_id) is not str or not debug_run_id.strip()):
@@ -490,7 +511,11 @@ class Match:
                 self._headless_debug = HeadlessDebug(self, debug_run_id)
             else:
                 from .headless_setup import HeadlessSetup
-                self._headless_debug = HeadlessSetup(self, debug_run_id, debug_controllers, extended)
+                if debug_live:
+                    from .headless_live import HeadlessLive
+                    self._headless_debug = HeadlessLive(self, debug_run_id, debug_controllers, extended)
+                else:
+                    self._headless_debug = HeadlessSetup(self, debug_run_id, debug_controllers, extended)
         self.opts = options
         if extended:
             self.st["national_roster"]=extended
