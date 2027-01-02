@@ -208,7 +208,54 @@ def cup_proof(path):
     return dict(chosen=chosen, kicks=kicks, score=match.result()["shootout"]["score"])
 
 
+def native_handoff():
+    dat, tables = fixture_input()
+    state = route.new_game(dat, tables, date=DATE, time=TIME, country=HOLLAND, manager_name="K Ees")
+    match = route.play_action(state, tables).match
+    match.configure_route_entry(pre_match_edits=True, substitution_control=True, set_piece=True,
+                                headless_debug=True, debug_run_id="native-handoff",
+                                debug_controllers=("script", "native"), debug_live=True)
+    debug = match.headless_debug
+    debug.enable_opponent_choices()
+    checked = set()
+    for event in match.events():
+        if event.kind != "decision":
+            continue
+        phase = event.data["context"]
+        if phase == "pre_match":
+            setup(match)
+            continue
+        view = debug.live_view()
+        held = match.waiting
+        if view["identity"] is not None:
+            assert view["identity"]["slot"] != match.side
+            debug.submit_live(**view["identity"], action_id=str(view["decision"]), action="hold")
+            assert match.waiting is held
+        if phase in STOPS:
+            with unittest.TestCase().assertRaisesRegex(ValueError, "native manager"):
+                debug.advance_live(view["decision"], native_answer={})
+            assert match.waiting is held
+            debug.advance_live(view["decision"])
+        else:
+            answer = {}
+            if phase == "set_piece":
+                answer = {"taker": event.data["available"][-1]}
+            if phase == "substitution_opportunity":
+                answer = {"opportunity": "timeout"}
+            debug.advance_live(view["decision"], native_answer=answer)
+            checked.add(phase)
+    assert {"half_time", "set_piece"} <= checked and match.over
+    assert any(row["answer"].get("taker") is not None for row in match.result()["decisions"])
+
+
 class TestHeadlessOpponent(unittest.TestCase):
+    def test_native_manager_retains_human_answer(self):
+        if sys.implementation.name == "pypy":
+            native_handoff()
+        else:
+            from port_test_runtime import call_in_pypy
+            call_in_pypy("test_headless_opponent", "native_handoff")
+
     def test_retained_both_orientations_and_official_results(self):
         if sys.implementation.name == "pypy":
             friendly_proof()
