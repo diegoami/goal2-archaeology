@@ -387,22 +387,31 @@ class HeadlessLive(HeadlessSetup):
                 or not any(row["player"] == out and row["withdrawn"] for row in after["players"])):
             raise MatchError(f"side {slot} substitution readback differs from the accepted exchange")
 
-    def advance_live(self, decision):
+    def advance_live(self, decision, *, native_answer=None):
+        """[designed: Goal2 Lab #7] Continue a retained stop with its native manager's answer."""
         if (self._failed or not self._at_live_stop() or type(decision) is not int
                 or decision != self._number or self._live_pending):
             raise ValueError("advance requires the current live decision with all side inputs accepted")
         choice = dict(self._choice)
         opposing = self._opponent_choices
-        if self._live_stop["context"] in STOPS:
+        phase = self._live_stop["context"]
+        if native_answer is not None and (type(native_answer) is not dict or phase in STOPS
+                                          or self._controllers[self._match.side] != "native"):
+            raise ValueError("a native answer requires the native manager's held stop")
+        if phase in STOPS:
             opposing.finish(choice)
             return
         request = choice.pop("opponent_request_substitution", None)
-        if request is not None:
-            opposing.requested = request
-        if not choice and self._live_stop["context"] == "substitution_opportunity":
+        if native_answer is not None:
+            if choice:
+                raise ValueError("a scripted choice cannot replace the native manager's answer")
+            choice = native_answer
+        elif not choice and phase == "substitution_opportunity":
             choice = {"opportunity": "timeout"}
         self._advancing = True
         try:
             self._match.answer(**choice)
+            if request is not None:
+                opposing.requested = request
         finally:
             self._advancing = False
